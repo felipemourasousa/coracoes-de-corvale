@@ -8,6 +8,7 @@ import { NPC_DATA, TYPE_LABEL } from './data/npcs';
 import { LUGARES } from './data/lugares';
 import { cabecalhoEpisodio, emAberturas } from './paginas';
 import { atravessaCentro, slotDe } from './carrossel';
+import { urlAsset } from './assets';
 
 function elemento(id: string): HTMLElement {
   const el = document.getElementById(id);
@@ -87,7 +88,9 @@ function coverHTML(title: string, sub: string, back: boolean): string {
     '<div class="cover' +
     (back ? ' back' : '') +
     '">' +
-    '<img class="emblem" draggable="false" src="/assets/asset-08.webp" alt="Logo do canal Dados Críticos">' +
+    '<img class="emblem" draggable="false" src="' +
+    urlAsset('/assets/asset-08.webp') +
+    '" alt="Logo do canal Dados Críticos">' +
     '<h3>' +
     title +
     '</h3><p class="cover-sub">' +

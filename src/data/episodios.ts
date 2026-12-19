@@ -1,11 +1,12 @@
 // Episódios e crônica do diário.
 import type { Capitulo, Episodio } from './tipos';
+import { urlAsset } from '../assets';
 
 export const CHAPTERS: Capitulo[] = [
   {
     n: 1,
     title: 'Três viajantes na estrada de cevada',
-    art: '/assets/asset-20.webp',
+    art: urlAsset('/assets/asset-20.webp'),
     alt: 'Viajantes atravessando as colinas do vale',
     paras: [
       'A estrada cortava as plantações de cevada quando os três se encontraram, cada um vindo de um canto. Uller assobiou e Rudolph veio correndo pelo meio do campo. Althea chegou com os vidrinhos batendo no cinto, e logo atrás veio o barulho da carroça de Kelvis nas pedras, com o corvo pousado numa quina, grasnando até tirar o ferreiro dos próprios pensamentos.',
@@ -20,7 +21,7 @@ export const CHAPTERS: Capitulo[] = [
   {
     n: 2,
     title: 'Caldo de coelho, um ovo estranho e um chá de boldo',
-    art: '/assets/asset-21.webp',
+    art: urlAsset('/assets/asset-21.webp'),
     alt: 'Rio correndo entre pedras e mata no vale',
     paras: [
       'Perto do riacho, o grupo parou para limpar os coelhos e fazer um caldo. Enquanto Uller cuidava do fogo, Althea foi procurar ervas. Tirou da bolsa os amarradinhos de plantas que carrega, uns enrolados em tecido, outros pendurados para secar, e cortou cada um no lugar certo com uma faquinha. Muita daquilo serve para chá e remédio, e estava começando a florescer.',
@@ -33,7 +34,7 @@ export const CHAPTERS: Capitulo[] = [
   {
     n: 3,
     title: 'A casa dos Tubroot',
-    art: '/assets/asset-10.webp',
+    art: urlAsset('/assets/asset-10.webp'),
     alt: 'Casas de telhado de palha de uma vila do vale',
     paras: [
       'Depois do descanso no riacho, a estrada levou os três até a casa dos Tubroot, uma família grande, daquelas em que sempre tem criança correndo pelo quintal. As da casa logo fizeram amizade com Rudolph. Kelvis observava a brincadeira sorrindo, até o olhar se perder no horizonte. "Alegria da casa", comentou alguém.',
@@ -51,7 +52,7 @@ export const CHAPTERS: Capitulo[] = [
   {
     n: 4,
     title: 'Despedida e estrada outra vez',
-    art: '/assets/asset-23.webp',
+    art: urlAsset('/assets/asset-23.webp'),
     alt: 'Viajantes de mochila seguindo pela mata fechada e cheia de névoa, de volta à estrada',
     paras: [
       'Foram dias trabalhando com os Tubroot, e a despedida teve cara de família. Althea agradeceu e disse que as crianças eram adoráveis. Uller pediu perdão por qualquer vacilo, explicou que o rosto estava doendo e deixou registrada a queixa: "Suas crianças pintaram meu cachorro de vermelho." Tudo bem, muito obrigado.',

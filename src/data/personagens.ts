@@ -1,13 +1,14 @@
 // Personagens da comitiva. Episódio novo: atualizar nota/objetivos aqui.
 import type { Heroi } from './tipos';
+import { urlAsset } from '../assets';
 
 export const HEROES: Heroi[] = [
   {
     name: 'Uller',
     epithet: 'o caçador que cozinha',
     role: 'Caçador e cozinheiro',
-    art: '/assets/asset-29.webp',
-    icon: '/assets/asset-30.webp',
+    art: urlAsset('/assets/asset-29.webp'),
+    icon: urlAsset('/assets/asset-30.webp'),
     alt: 'Uller com arco, caça na mão e o cachorro Rudolph ao lado',
     caption: 'Uller e Rudolph, o melhor amigo dele',
     conceito:
@@ -25,8 +26,8 @@ export const HEROES: Heroi[] = [
     name: 'Althea',
     epithet: 'a viajante que cuida',
     role: 'Viajante e curandeira',
-    art: '/assets/asset-31.webp',
-    icon: '/assets/asset-32.webp',
+    art: urlAsset('/assets/asset-31.webp'),
+    icon: urlAsset('/assets/asset-32.webp'),
     alt: 'Althea de manto e capuz, com vidrinhos e ervas na bolsa',
     caption: 'Althea, vidrinhos batendo no cinto',
     conceito:
@@ -44,8 +45,8 @@ export const HEROES: Heroi[] = [
     name: 'Kelvis',
     epithet: 'o ferreiro da carroça',
     role: 'Ferreiro itinerante',
-    art: '/assets/asset-33.webp',
-    icon: '/assets/asset-34.webp',
+    art: urlAsset('/assets/asset-33.webp'),
+    icon: urlAsset('/assets/asset-34.webp'),
     alt: 'Kelvis com o martelo de ferreiro no ombro',
     caption: 'Kelvis, quase 1,90 m de ferreiro',
     conceito:

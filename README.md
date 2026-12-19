@@ -39,3 +39,11 @@ A pasta do Drive serve como cópia/backup do código-fonte, sem `node_modules` e
 3. Adicionar o card do episódio na timeline em `index.html`, com o número dele no botão do diário (`data-diary="2"`).
 4. Atualizar personagens, NPCs e lugares só com o que a sessão revelou.
 5. `npm test`, `npm run lint`, `npm run format:check` e `npm run build` limpos, e conferência visual desktop/celular.
+
+## Publicação (GitHub Pages)
+
+O site é publicado por `.github/workflows/deploy.yml` a cada push na `main`: roda `npm test`, `npm run lint` e `npm run build`, e publica a pasta `dist`. O endereço é `https://felipemourasousa.github.io/coracoes-de-corvale/`.
+
+- O `base` do Vite é `/coracoes-de-corvale/` no build e `/` no `npm run dev`. Se o repositório mudar de nome, trocar em `vite.config.ts`.
+- Imagens citadas em texto no TypeScript passam por `urlAsset()` (`src/assets.ts`), para respeitar o `base`. No HTML e no CSS o Vite ajusta sozinho.
+- Para conferir o build como ele fica no ar: `npm run build` e `npm run preview`.

@@ -1,4 +1,5 @@
 // Lugares do Mundo. Só entram lugares visitados/revelados em jogo.
+import { urlAsset } from '../assets';
 export interface Lugar {
   classe: string;
   img: string;
@@ -11,7 +12,7 @@ export interface Lugar {
 export const LUGARES: Lugar[] = [
   {
     classe: 'place reveal',
-    img: '/assets/asset-20.webp',
+    img: urlAsset('/assets/asset-20.webp'),
     alt: 'Estrada atravessando colinas verdes sob céu claro',
     selo: 'Visitado · Ep. 01',
     titulo: 'A estrada de cevada',
@@ -22,7 +23,7 @@ export const LUGARES: Lugar[] = [
   },
   {
     classe: 'place reveal',
-    img: '/assets/asset-21.webp',
+    img: urlAsset('/assets/asset-21.webp'),
     alt: 'Rio correndo entre pedras e mata no vale',
     selo: 'Visitado · Ep. 01',
     titulo: 'O riacho',
@@ -33,7 +34,7 @@ export const LUGARES: Lugar[] = [
   },
   {
     classe: 'place reveal',
-    img: '/assets/asset-10.webp',
+    img: urlAsset('/assets/asset-10.webp'),
     alt: 'Casas de telhado de palha de uma vila do vale',
     selo: 'Visitado · Ep. 01',
     titulo: 'A casa dos Tubroot',
@@ -44,7 +45,7 @@ export const LUGARES: Lugar[] = [
   },
   {
     classe: 'place reveal',
-    img: '/assets/asset-22.webp',
+    img: urlAsset('/assets/asset-22.webp'),
     alt: 'Árvore grande à beira de um lago tranquilo na mata',
     selo: 'Visitado · Ep. 01',
     titulo: 'As árvores da seiva',
@@ -56,7 +57,7 @@ export const LUGARES: Lugar[] = [
   },
   {
     classe: 'place reveal',
-    img: '/assets/asset-23.webp',
+    img: urlAsset('/assets/asset-23.webp'),
     alt: 'Mata fechada e úmida, com névoa entre as árvores',
     selo: 'Ao redor',
     titulo: 'A mata e a névoa',
@@ -68,7 +69,7 @@ export const LUGARES: Lugar[] = [
   },
   {
     classe: 'place mystery reveal',
-    img: '/assets/asset-24.webp',
+    img: urlAsset('/assets/asset-24.webp'),
     alt: 'Montanhas e floresta sob névoa, sem revelar o destino',
     selo: 'Ainda não visitada',
     titulo: 'A cidade de destino',
@@ -79,7 +80,7 @@ export const LUGARES: Lugar[] = [
   },
   {
     classe: 'place wide reveal',
-    img: '/assets/asset-25.webp',
+    img: urlAsset('/assets/asset-25.webp'),
     alt: 'Ilustração de um dragão verde enrolado numa pedra antiga',
     selo: 'Histórias de fogueira',
     titulo: 'O que o vale conta',

@@ -1,12 +1,13 @@
 import type { Npc, NoGrafo, TipoVinculo } from './tipos';
+import { urlAsset } from '../assets';
 
 // NPCs: background, mistério e grafo de vínculos. Só o que a mesa já revelou.
 type HeroiId = 'uller' | 'althea' | 'kelvis';
 function heroNode(id: HeroiId, x: number, y: number): NoGrafo {
   const faces = {
-    uller: { label: 'Uller', img: '/assets/asset-35.webp', pos: '50% 50%' },
-    althea: { label: 'Althea', img: '/assets/asset-36.webp', pos: '50% 50%' },
-    kelvis: { label: 'Kelvis', img: '/assets/asset-37.webp', pos: '50% 50%' },
+    uller: { label: 'Uller', img: urlAsset('/assets/asset-35.webp'), pos: '50% 50%' },
+    althea: { label: 'Althea', img: urlAsset('/assets/asset-36.webp'), pos: '50% 50%' },
+    kelvis: { label: 'Kelvis', img: urlAsset('/assets/asset-37.webp'), pos: '50% 50%' },
   };
   const f = faces[id];
   return { id: id, label: f.label, img: f.img, pos: f.pos, x: x, y: y };
@@ -29,7 +30,7 @@ export const NPC_DATA: Record<string, Npc> = {
       {
         id: 'cidade',
         label: 'Cidade de destino',
-        img: '/assets/asset-24.webp',
+        img: urlAsset('/assets/asset-24.webp'),
         pos: '50% 50%',
         x: 50,
         y: 13,
@@ -92,7 +93,7 @@ export const NPC_DATA: Record<string, Npc> = {
       {
         id: 'jade',
         label: 'Jade',
-        img: '/assets/asset-38.webp',
+        img: urlAsset('/assets/asset-38.webp'),
         pos: '50% 50%',
         center: true,
         x: 50,
@@ -160,7 +161,14 @@ export const NPC_DATA: Record<string, Npc> = {
       { id: 'lance', label: 'Lance Tubroot', initial: 'L', center: true, x: 50, y: 48 },
       heroNode('uller', 18, 26),
       heroNode('althea', 82, 26),
-      { id: 'jade', label: 'Jade', img: '/assets/asset-38.webp', pos: '50% 50%', x: 18, y: 76 },
+      {
+        id: 'jade',
+        label: 'Jade',
+        img: urlAsset('/assets/asset-38.webp'),
+        pos: '50% 50%',
+        x: 18,
+        y: 76,
+      },
       heroNode('kelvis', 82, 76),
     ],
     edges: [
