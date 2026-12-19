@@ -876,7 +876,7 @@ main {
     border-color: rgba(217, 108, 44, 0.4);
   }
 }
-/* Carrossel da comitiva: gira por clique, arrasto ou setas (classe posta pelo JS; sem ela, ou com movimento reduzido, vale a grade).
+/* Carrossel da comitiva: gira por clique no card lateral (classe posta pelo JS; sem ela, ou com movimento reduzido, vale a grade).
    Curva medida no vídeo de referência (pico de velocidade aos 38% do tempo); duração = a do livro. */
 .portraits.is-carousel {
   --tempo: 3s; /* mesmo ritmo da virada de página do livro */
@@ -917,17 +917,6 @@ main {
 }
 .portraits.is-carousel .portrait[data-slot='1'] {
   --x: 1;
-}
-.portraits.is-carousel {
-  cursor: grab;
-  touch-action: pan-y; /* rolar na vertical continua valendo; o horizontal é do arrasto */
-  user-select: none;
-}
-.portraits.is-carousel.is-dragging {
-  cursor: grabbing;
-}
-.portraits.is-carousel .portrait img {
-  -webkit-user-drag: none;
 }
 .closing {
   position: relative;
