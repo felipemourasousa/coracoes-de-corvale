@@ -44,8 +44,6 @@
 :root {
   color-scheme: light;
   --parchment: #f2e7cb;
-  --parchment-2: #eadbb6;
-  --parchment-3: #e2cf9f;
   --ink: #2c2115;
   --ink-soft: #55432c;
   --forest: #17352a;
@@ -92,16 +90,15 @@
   --container: 1240px;
   /* sistema de botoes: sm denso, md padrao, lg principal/menu;
      no celular o md e o sm sobem para o alvo de toque de 44px */
-  --btn-sm-h: 36px;
   --btn-md-h: 40px;
   --btn-lg-h: 48px;
   --btn-touch-h: 44px;
-  --btn-pad-sm: 8px 16px; /* pequeno: horizontal 2x o vertical */
   --btn-pad-md: 10px 18px; /* abas, controles, filtros */
   --btn-pad-lg: 12px 24px; /* CTA principal */
   --btn-gap: 8px;
   --btn-radius: 999px;
   --btn-leading: 1.25;
+  --btn-fire-bg: linear-gradient(180deg, #b84f16, #9c400e); /* texto claro a 4,5:1 */
   --btn-focus: #b6531c; /* anel sobre pergaminho */
   --btn-focus-dark: var(--fire-2); /* anel sobre verde escuro */
 }
@@ -522,7 +519,7 @@ main {
   min-height: var(--btn-lg-h);
   border: 1.5px solid transparent;
   border-radius: var(--btn-radius);
-  background: linear-gradient(180deg, #e07b39, #c65a1e);
+  background: var(--btn-fire-bg);
   box-shadow: 0 12px 26px -12px rgba(198, 90, 30, 0.85);
 }
 .scroll-hint svg {
@@ -861,7 +858,7 @@ main {
   line-height: var(--leading-small);
   letter-spacing: var(--tracking-eyebrow);
   text-transform: uppercase;
-  color: #b6531c;
+  color: var(--fire-ink);
   font-weight: 700;
 }
 /* hover suave da rodada 2: só elevação e sombra, 300ms ease nos dois sentidos */
@@ -1407,11 +1404,6 @@ main {
   width: 11cqw;
   height: 4.5cqw;
 }
-.pg-list ul li {
-  font-size: clamp(14px, 4.4cqw, 18px);
-  line-height: 1.6;
-  margin-bottom: 3.6cqw;
-}
 .pg-diary.drop .pg-head + p::first-letter {
   font-family: 'Texturina', serif;
   font-weight: 900;
@@ -1542,7 +1534,7 @@ main {
   object-fit: contain;
 }
 .hero-tabs button.active {
-  background: linear-gradient(180deg, #e07b39, #c65a1e);
+  background: var(--btn-fire-bg);
   border-color: var(--fire-2);
   color: #fff7e8;
   box-shadow: 0 10px 24px -10px rgba(217, 108, 44, 0.8);
@@ -1906,18 +1898,12 @@ main {
   line-height: var(--btn-leading);
   border: 1.5px solid transparent;
   border-radius: var(--btn-radius);
-  background: linear-gradient(180deg, #e07b39, #c65a1e);
+  background: var(--btn-fire-bg);
   color: #fff7e8;
   font-family: 'Texturina', serif;
   font-weight: 700;
   letter-spacing: var(--tracking-button);
   box-shadow: 0 12px 26px -12px rgba(198, 90, 30, 0.85);
-}
-.btn-fire[aria-expanded='true'] {
-  background: rgba(255, 250, 235, 0.45);
-  border-color: rgba(31, 70, 54, 0.5);
-  color: var(--forest);
-  box-shadow: none;
 }
 .btn-fire svg {
   width: 18px;
@@ -2055,9 +2041,6 @@ html.npc-lock body {
 }
 .diary-modal .pg-diary p {
   font-size: clamp(13px, 4cqw, 25px);
-}
-.diary-modal .pg-list ul li {
-  font-size: clamp(14px, 4.4cqw, 27px);
 }
 .diary-modal .pg h3 {
   font-size: clamp(27px, 6.8cqw, 40px);
@@ -2937,13 +2920,6 @@ nav button,
     transform: translateY(-1px);
     box-shadow: 0 16px 30px -12px rgba(198, 90, 30, 0.9);
   }
-  .btn-fire[aria-expanded='true']:hover {
-    filter: none;
-    background: rgba(31, 70, 54, 0.1);
-    border-color: var(--forest);
-    color: var(--forest);
-    box-shadow: none;
-  }
   .npc .npc-link:hover {
     color: #b6531c;
     text-decoration-color: currentColor;
@@ -2981,10 +2957,6 @@ nav button:active {
 .btn-fire:active {
   filter: brightness(0.92);
   box-shadow: 0 8px 18px -10px rgba(198, 90, 30, 0.85);
-}
-.btn-fire[aria-expanded='true']:active {
-  filter: none;
-  background: rgba(31, 70, 54, 0.18);
 }
 .portrait:active {
   transform: scale(0.99);

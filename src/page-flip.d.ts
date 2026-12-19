@@ -32,6 +32,7 @@ declare module 'page-flip' {
     flipNext(corner?: string): void;
     flipPrev(corner?: string): void;
     turnToPage(page: number): void;
+    getRender(): { finishAnimation(): void };
     getCurrentPageIndex(): number;
     getPageCount(): number;
     getOrientation(): string;

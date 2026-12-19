@@ -300,7 +300,7 @@
           </p>
         </div>
         <div class="hero-toolbar">
-          <div class="hero-tabs" role="tablist" aria-label="Escolher personagem">
+          <div class="hero-tabs" role="group" aria-label="Escolher personagem">
             <button data-hero-tab="0"><img src="/assets/asset-13.webp" alt="" />Uller</button>
             <button data-hero-tab="1"><img src="/assets/asset-15.webp" alt="" />Althea</button>
             <button data-hero-tab="2"><img src="/assets/asset-17.webp" alt="" />Kelvis</button>
@@ -379,10 +379,9 @@
                     <div class="tl-actions">
                       <button
                         class="btn-fire"
-                        id="toggle-diary"
+                        data-diary="1"
                         aria-haspopup="dialog"
                         aria-controls="diary-overlay"
-                        aria-expanded="false"
                       >
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                           <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z" />
@@ -741,8 +740,8 @@
       <div class="diary-modal" role="dialog" aria-modal="true" aria-labelledby="diary-modal-title">
         <div class="diary-modal-head">
           <div class="diary-head-title">
-            <h3 class="diary-title" id="diary-modal-title">Três viajantes a caminho da seiva</h3>
-            <p class="diary-sub">Diário do Episódio 01 · 11 de dezembro de 2026</p>
+            <h3 class="diary-title" id="diary-modal-title">Diário da campanha</h3>
+            <p class="diary-sub">Corações de Corvale</p>
           </div>
           <div class="book-controls" id="diary-controls"></div>
           <button class="book-btn diary-close" id="diary-close" type="button">
@@ -764,7 +763,7 @@
             id="diary-book"
             tabindex="0"
             role="region"
-            aria-label="Livro do diário do episódio 01. Arraste o canto da página, use os botões ou as setas do teclado para virar as folhas."
+            aria-label="Livro do diário da campanha. Arraste o canto da página, use os botões ou as setas do teclado para virar as folhas."
           ></div>
         </div>
         <p class="book-hint">

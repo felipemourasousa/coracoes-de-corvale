@@ -1,4 +1,4 @@
-// Episódios e crônica do diário. pageOffset: páginas dos episódios anteriores (numeração nunca reseta).
+// Episódios e crônica do diário.
 import type { Capitulo, Episodio } from './tipos';
 
 export const CHAPTERS: Capitulo[] = [
@@ -68,15 +68,11 @@ export const CHAPTERS: Capitulo[] = [
 
 /* Episódios do diário e a numeração das páginas: cada folha de conteúdo
    (imagem de abertura, texto, fechamento) conta uma página, esquerda e
-   direita separadas; capa e contracapa não têm número. A numeração
-   NUNCA reseta entre episódios: pageOffset é quantas páginas vieram
-   antes do episódio, e a primeira página dele é pageOffset + 1.
-   O Ep. 01 começa na página 1 e, na paginação atual, termina na 22
-   (11 aberturas). O Ep. 02 entra com pageOffset:22 e começa na 23,
-   seguindo daí infinitamente. Se o Ep. 01 ganhar ou perder páginas,
-   atualizar o pageOffset do episódio seguinte. */
+   direita separadas; capa e contracapa não têm número. A contagem é
+   automática e não reseta: o Ep. 01 vai da página 1 à 22 e o Ep. 02
+   começa na 23. */
 export const DIARY_EPISODES: Episodio[] = [
-  { n: 1, title: 'Três viajantes a caminho da seiva', pageOffset: 0, chapters: CHAPTERS },
+  { n: 1, title: 'Três viajantes a caminho da seiva', chapters: CHAPTERS },
 ];
 
 /* Momentos marcantes: fora do diário por enquanto (Felipe, 12/12/2026);

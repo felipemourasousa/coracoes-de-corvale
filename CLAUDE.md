@@ -17,7 +17,7 @@ Site da campanha de Legend in the Mist do Felipe (mesa Contos Críticos, Dados C
 - O site cresce conforme a mesa joga. **Nada de spoiler das páginas 308–420 do livro do cenário** (aventuras): só publicar o que já apareceu em jogo. Não inventar nome, rosto, ligação ou fato.
 - Crônica de episódio novo: storytelling com costura entre frases, sem encher linguiça e sem cara de relatório. Mandar capítulo a capítulo para o Felipe aprovar antes de subir.
 - **Humanizer em toda escrita:** nada de "Não é X, é Y", tríades forçadas, encerramento dramático de uma linha, palavra inflada ou em-dash como conector universal. Dizer o ponto direto, com detalhe concreto.
-- Numeração do diário contínua e sem reset entre episódios (`pageOffset` em `src/data/episodios.ts`). Ep. 01: páginas 1–22. Ep. 02 começa na 23.
+- Numeração do diário contínua e sem reset entre episódios (automática, em `src/main.ts`). Ep. 01: páginas 1–22. Ep. 02 começa na 23.
 - Imagens do site em WebP qualidade ~90; fontes em WOFF2. Não apagar originais do Felipe.
 
 ## Atualizar a cada episódio

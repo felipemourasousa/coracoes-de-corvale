@@ -26,7 +26,7 @@ A pasta do Drive serve como cópia/backup do código-fonte, sem `node_modules` e
 - `src/main.ts` — lógica: navegação, livros, overlays, timeline, grafos
 - `src/paginas.ts` — regras puras do diário (pares de páginas, cabeçalho), com teste em `tests/`
 - `src/style.css` — sistema visual inteiro (tokens em `DESIGN.md`)
-- `src/data/episodios.ts` — crônica e episódios do diário, com `pageOffset`
+- `src/data/episodios.ts` — crônica e episódios do diário
 - `src/data/personagens.ts` — heróis da comitiva
 - `src/data/npcs.ts` — NPCs, background e grafos de vínculos
 - `src/data/lugares.ts` — lugares do Mundo
@@ -35,7 +35,7 @@ A pasta do Drive serve como cópia/backup do código-fonte, sem `node_modules` e
 ## Episódio novo
 
 1. Escrever a crônica no estilo aprovado (storytelling, sem cara de relatório) e aprovar com o Felipe capítulo a capítulo antes de subir.
-2. Adicionar os capítulos e o episódio em `src/data/episodios.ts`, com `pageOffset` igual à última página do episódio anterior (Ep. 01 termina na página 22; Ep. 02 começa na 23). A numeração nunca reseta.
-3. Adicionar o card do episódio na timeline em `index.html`.
+2. Adicionar os capítulos e o episódio em `src/data/episodios.ts`. A numeração das páginas continua sozinha (Ep. 01 termina na 22; Ep. 02 começa na 23).
+3. Adicionar o card do episódio na timeline em `index.html`, com o número dele no botão do diário (`data-diary="2"`).
 4. Atualizar personagens, NPCs e lugares só com o que a sessão revelou.
 5. `npm test`, `npm run lint`, `npm run format:check` e `npm run build` limpos, e conferência visual desktop/celular.

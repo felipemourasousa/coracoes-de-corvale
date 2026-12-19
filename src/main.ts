@@ -299,16 +299,18 @@ function sceneLeft(art: string, alt: string, kicker: string, title: string, side
     '</h3></div></div>'
   );
 }
+/* página em que cada episódio abre, preenchida na montagem do diário */
+const PAGINA_DO_EPISODIO: Record<number, number> = {};
 function diarySpreads(): Abertura[] {
   /* monta a sequência de páginas do diário em fluxo contínuo: imagem de
      abertura do capítulo, páginas de texto cheias, próximo capítulo.
      Depois pareia em aberturas (esquerda/direita) na ordem, sem prancha
      de fechamento nem página em branco. A margem do lado da lombada e o
      indicador seguem a posição real de cada página na abertura.
-     Numeração: sequencial por folha de conteúdo, a partir do
-     pageOffset do episódio, sem resetar entre episódios */
+     Numeração: sequencial por folha de conteúdo, sem resetar entre episódios */
   const pages: PaginaDiario[] = [];
   DIARY_EPISODES.forEach(function (ep) {
+    PAGINA_DO_EPISODIO[ep.n] = pages.length + 1;
     ep.chapters.forEach(function (ch) {
       const name = 'Capítulo ' + ch.n;
       pages.push({
@@ -344,11 +346,8 @@ function diarySpreads(): Abertura[] {
       });
     });
   });
-  /* número de cada página: offset do primeiro episódio + posição na
-     sequência; episódio novo continua de onde o anterior terminou */
-  const firstPage = DIARY_EPISODES[0].pageOffset + 1;
   pages.forEach(function (page, i) {
-    page.num = firstPage + i;
+    page.num = i + 1;
   });
   function foot(page: PaginaDiario, side: string): string {
     return (
@@ -530,7 +529,6 @@ class FlipBook {
   }
   ensureInit() {
     if (this.pf) return true;
-    if (!PageFlip) return false;
     if (this.el.offsetWidth < 10) return false; /* área oculta: espera ficar visível */
     const o = this.opts;
     this.pf = new PageFlip(this.el, {
@@ -681,6 +679,8 @@ class FlipBook {
       this.ensureInit();
       return;
     }
+    /* virada que ficou no meio ao fechar terminaria depois do salto, uma folha adiante */
+    this.pf!.getRender().finishAnimation();
     this.pf!.turnToPage(page);
     this.current = this.pf!.getCurrentPageIndex();
     this.sync();
@@ -745,9 +745,7 @@ function finishNavTransition() {
 function goto(view: string | null, keepScroll?: boolean, fromHistory?: boolean): void {
   if (!view || VIEWS.indexOf(view) < 0) view = 'inicio';
   /* overlay aberto não sobrevive à troca de área (o Voltar também passa por aqui) */
-  if (diaryOpen) closeDiary(true);
-  if (mapOpen) closeMap();
-  if (npcOpen) closeNpc();
+  [diaryPanel, mapPanel, npcPanel].forEach((p) => p.close(true));
   const firstLoad = keepScroll === true;
   /* clique rápido durante uma troca: encerra a anterior na hora, sem travar */
   finishNavTransition();
@@ -868,7 +866,7 @@ const heroBook = new FlipBook(
     onSpread: function (idx) {
       heroTabs.forEach(function (t, i) {
         t.classList.toggle('active', i === idx);
-        t.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+        t.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
       });
     },
   },
@@ -877,14 +875,13 @@ const diaryBook = new FlipBook(
   elemento('diary-book'),
   elemento('diary-controls'),
   diarySpreads(),
-  'Diário do Episódio 01',
-  'Três viajantes a caminho da seiva · 11 de dezembro de 2026',
+  'Diário da campanha',
+  'Corações de Corvale',
   { width: 620, height: 955, minWidth: 330 },
 );
 /* chamado pela navegação quando uma área fica visível (ver goto) */
 function refreshBooks(view: string): void {
   if (view === 'personagens') heroBook.refresh();
-  if (view === 'campanha' && diaryOpen) diaryBook.refresh();
 }
 function openHero(i: number): void {
   goto('personagens');
@@ -916,197 +913,121 @@ document.querySelectorAll<HTMLElement>('[data-scrollto]').forEach(function (b) {
   });
 });
 
-/* ============ diário em tela maior (overlay) ============
-   Abre direto no capítulo 1, sem expandir na página nem passar pela capa.
-   Fecha no botão Fechar, no clique no fundo e no Esc, voltando à Campanha
-   no mesmo ponto de rolagem, com o foco devolvido ao botão que abriu. */
-const diaryOverlay = elemento('diary-overlay');
-const diaryCloseBtn = elemento('diary-close');
-const toggleDiary = elemento('toggle-diary');
-let diaryOpen = false;
-let diaryCloseTimer: ReturnType<typeof setTimeout> | undefined;
-function openDiary() {
-  if (diaryOpen) return;
-  diaryOpen = true;
-  clearTimeout(diaryCloseTimer);
-  diaryOverlay.hidden = false;
-  document.documentElement.classList.add('diary-lock'); /* trava a rolagem do fundo */
-  toggleDiary.setAttribute('aria-expanded', 'true');
-  /* mede e posiciona já no capítulo 1 antes do fade, sem piscar a capa */
-  diaryBook.refresh();
-  diaryBook.jumpToPage(1);
-  requestAnimationFrame(function () {
+/* ============ painéis em tela maior (overlays) ============
+   Diário, mapa e NPC abrem do mesmo jeito: fundo desfocado, foco preso no
+   painel, fecham no Fechar, no Esc e no clique fora, e devolvem o foco ao
+   botão que abriu. */
+function createPanel(name: string) {
+  const overlay = elemento(name + '-overlay');
+  const closeBtn = elemento(name + '-close');
+  let trigger: HTMLElement | null = null;
+  let isOpen = false;
+  let closeTimer: ReturnType<typeof setTimeout> | undefined;
+
+  function open(from: HTMLElement): void {
+    isOpen = true;
+    trigger = from;
+    clearTimeout(closeTimer);
+    overlay.hidden = false;
+    overlay.scrollTop = 0;
+    document.documentElement.classList.add(name + '-lock'); /* trava a rolagem do fundo */
     requestAnimationFrame(function () {
-      if (!diaryOpen) return;
-      diaryOverlay.classList.add('open');
-      /* mede de novo com o overlay assentado: na primeira abertura o
-         contêiner pode ainda estar se acomodando (barra de rolagem do
-         fundo saindo, fontes chegando) e a folha nasceria pequena */
-      diaryBook.refresh();
+      requestAnimationFrame(function () {
+        if (isOpen) overlay.classList.add('open');
+      });
     });
+    closeBtn.focus({ preventScroll: true });
+  }
+  function close(instant: boolean): void {
+    if (!isOpen) return;
+    isOpen = false;
+    overlay.classList.remove('open');
+    const finish = function () {
+      overlay.hidden = true;
+      document.documentElement.classList.remove(name + '-lock');
+    };
+    if (instant) {
+      finish();
+      return;
+    }
+    closeTimer = setTimeout(finish, MOVIMENTO_REDUZIDO ? 30 : 320);
+    trigger?.focus({ preventScroll: true });
+  }
+  closeBtn.addEventListener('click', function () {
+    close(false);
   });
-  setTimeout(function () {
-    if (diaryOpen) diaryBook.refresh();
-  }, 380);
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(function () {
-      if (diaryOpen) diaryBook.refresh();
-    });
-  }
-  diaryCloseBtn.focus({ preventScroll: true });
+  /* clique fora só fecha se o gesto inteiro acontecer no fundo: arrastar a
+     folha e soltar fora do painel também dispara clique no overlay */
+  let pressed = false,
+    released = false;
+  overlay.addEventListener('pointerdown', function (ev) {
+    pressed = ev.target === overlay;
+    released = false;
+  });
+  overlay.addEventListener('pointerup', function (ev) {
+    released = ev.target === overlay;
+  });
+  overlay.addEventListener('pointercancel', function () {
+    pressed = released = false;
+  });
+  overlay.addEventListener('click', function (ev) {
+    if (pressed && released && ev.target === overlay) close(false);
+    pressed = released = false;
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (!isOpen) return;
+    if (ev.key === 'Escape') {
+      ev.preventDefault();
+      close(false);
+      return;
+    }
+    if (ev.key !== 'Tab') return;
+    const focusables = overlay.querySelectorAll<HTMLElement>(
+      'button:not(:disabled), [tabindex="0"]',
+    );
+    const first = focusables[0],
+      last = focusables[focusables.length - 1];
+    if (ev.shiftKey && document.activeElement === first) {
+      ev.preventDefault();
+      last.focus();
+    } else if (!ev.shiftKey && document.activeElement === last) {
+      ev.preventDefault();
+      first.focus();
+    }
+  });
+  return { open, close };
 }
-function closeDiary(instant: boolean): void {
-  if (!diaryOpen) return;
-  diaryOpen = false;
-  diaryOverlay.classList.remove('open');
-  toggleDiary.setAttribute('aria-expanded', 'false');
-  clearTimeout(diaryCloseTimer);
-  const finish = function () {
-    diaryOverlay.hidden = true;
-    document.documentElement.classList.remove('diary-lock');
-  };
-  if (instant) finish();
-  else diaryCloseTimer = setTimeout(finish, MOVIMENTO_REDUZIDO ? 30 : 320);
-  if (!instant) toggleDiary.focus({ preventScroll: true });
+
+/* o diário abre direto no episódio do botão, sem passar pela capa */
+const diaryPanel = createPanel('diary');
+function openDiary(episode: number, trigger: HTMLElement): void {
+  diaryPanel.open(trigger);
+  const refresh = () => diaryBook.refresh();
+  refresh();
+  diaryBook.jumpToPage(PAGINA_DO_EPISODIO[episode]);
+  /* mede de novo com o overlay assentado e as fontes prontas: na primeira
+     abertura a folha pode nascer pequena */
+  setTimeout(refresh, 380);
+  document.fonts?.ready.then(refresh);
 }
-toggleDiary.addEventListener('click', openDiary);
-diaryCloseBtn.addEventListener('click', function () {
-  closeDiary(false);
-});
-/* clique fora só fecha se o gesto inteiro acontecer no fundo: pressionar
-   E soltar fora do painel verde. Arrastar a folha segurando o botão e
-   soltar fora do painel não fecha nunca, porque o clique que o navegador
-   dispara ao soltar cai no ancestral comum (o overlay) mesmo quando o
-   gesto começou dentro do livro. Vale mouse e toque (pointer events) */
-let diaryPressOnBackdrop = false,
-  diaryReleaseOnBackdrop = false;
-diaryOverlay.addEventListener('pointerdown', function (ev) {
-  diaryPressOnBackdrop = ev.target === diaryOverlay;
-  diaryReleaseOnBackdrop = false;
-});
-diaryOverlay.addEventListener('pointerup', function (ev) {
-  diaryReleaseOnBackdrop = ev.target === diaryOverlay;
-});
-diaryOverlay.addEventListener('pointercancel', function () {
-  diaryPressOnBackdrop = false;
-  diaryReleaseOnBackdrop = false;
-});
-diaryOverlay.addEventListener('click', function (ev) {
-  const genuineOutside =
-    diaryPressOnBackdrop && diaryReleaseOnBackdrop && ev.target === diaryOverlay;
-  diaryPressOnBackdrop = false;
-  diaryReleaseOnBackdrop = false;
-  if (genuineOutside) closeDiary(false);
-});
-document.addEventListener('keydown', function (ev) {
-  if (!diaryOpen) return;
-  if (ev.key === 'Escape') {
-    ev.preventDefault();
-    closeDiary(false);
-    return;
-  }
-  if (ev.key !== 'Tab') return;
-  /* foco preso dentro do overlay enquanto ele estiver aberto */
-  const focusables = diaryOverlay.querySelectorAll<HTMLElement>(
-    'button:not(:disabled), [tabindex="0"]',
-  );
-  if (!focusables.length) return;
-  const first = focusables[0],
-    last = focusables[focusables.length - 1];
-  if (ev.shiftKey && document.activeElement === first) {
-    ev.preventDefault();
-    last.focus();
-  } else if (!ev.shiftKey && document.activeElement === last) {
-    ev.preventDefault();
-    first.focus();
-  }
+document.querySelectorAll<HTMLElement>('[data-diary]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    openDiary(Number(b.getAttribute('data-diary')), b);
+  });
 });
 
-/* ============ mapa em tela maior (overlay) ============
-   Mesmo padrão do diário: fundo desfocado, abre suave, fecha no Fechar,
-   no Esc e no clique fora só quando o gesto inteiro acontece no fundo.
-   A imagem abre maior que a tela e o overlay rola para ler os nomes. */
-const mapOverlay = elemento('map-overlay');
+const mapPanel = createPanel('map');
 const mapOpenBtn = elemento('map-open');
-const mapCloseBtn = elemento('map-close');
-let mapOpen = false;
-let mapCloseTimer: ReturnType<typeof setTimeout> | undefined;
-function openMap() {
-  if (mapOpen) return;
-  mapOpen = true;
-  clearTimeout(mapCloseTimer);
-  mapOverlay.hidden = false;
-  mapOverlay.scrollTop = 0;
-  document.documentElement.classList.add('map-lock'); /* trava a rolagem do fundo */
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () {
-      if (mapOpen) mapOverlay.classList.add('open');
-    });
-  });
-  mapCloseBtn.focus({ preventScroll: true });
-}
-function closeMap() {
-  if (!mapOpen) return;
-  mapOpen = false;
-  mapOverlay.classList.remove('open');
-  clearTimeout(mapCloseTimer);
-  mapCloseTimer = setTimeout(
-    function () {
-      mapOverlay.hidden = true;
-      document.documentElement.classList.remove('map-lock');
-    },
-    MOVIMENTO_REDUZIDO ? 30 : 320,
-  );
-  mapOpenBtn.focus({ preventScroll: true });
-}
-mapOpenBtn.addEventListener('click', openMap);
-mapCloseBtn.addEventListener('click', closeMap);
-/* mesma regra do diário: pressionar dentro e soltar fora não fecha */
-let mapPressOnBackdrop = false,
-  mapReleaseOnBackdrop = false;
-mapOverlay.addEventListener('pointerdown', function (ev) {
-  mapPressOnBackdrop = ev.target === mapOverlay;
-  mapReleaseOnBackdrop = false;
-});
-mapOverlay.addEventListener('pointerup', function (ev) {
-  mapReleaseOnBackdrop = ev.target === mapOverlay;
-});
-mapOverlay.addEventListener('pointercancel', function () {
-  mapPressOnBackdrop = false;
-  mapReleaseOnBackdrop = false;
-});
-mapOverlay.addEventListener('click', function (ev) {
-  const genuineOutside = mapPressOnBackdrop && mapReleaseOnBackdrop && ev.target === mapOverlay;
-  mapPressOnBackdrop = false;
-  mapReleaseOnBackdrop = false;
-  if (genuineOutside) closeMap();
-});
-document.addEventListener('keydown', function (ev) {
-  if (!mapOpen) return;
-  if (ev.key === 'Escape') {
-    ev.preventDefault();
-    closeMap();
-    return;
-  }
-  /* o único foco do overlay é o Fechar: Tab fica nele */
-  if (ev.key === 'Tab') {
-    ev.preventDefault();
-    mapCloseBtn.focus();
-  }
+mapOpenBtn.addEventListener('click', function () {
+  mapPanel.open(mapOpenBtn);
 });
 
 /* ============ NPC: background e mapa de vinculos (overlay) ============
-   Mesmo padrao do diario e do mapa: fundo desfocado, abre suave, fecha
-   no Fechar, no Esc e no clique fora so com o gesto inteiro no fundo.
    O grafo mostra so o que o Ep. 01 revelou: linha laranja e ajuda,
    dourada e vinculo, lilas tracejada e misterio. Passar o mouse, focar
    ou tocar num no destaca as ligacoes dele e apaga o resto. */
-const npcOverlay = elemento('npc-overlay');
-const npcCloseBtn = elemento('npc-close');
+const npcPanel = createPanel('npc');
 const graphBoard = elemento('graph-board');
-let npcOpen = false;
-let npcCloseTimer: ReturnType<typeof setTimeout> | undefined;
-let npcTrigger: HTMLElement | null = null;
 let graphPinned: string | null = null;
 
 function renderNpcGraph(data: import('./data/tipos').Npc): void {
@@ -1268,10 +1189,7 @@ function renderNpcGraph(data: import('./data/tipos').Npc): void {
 }
 function openNpc(key: string | null, trigger: HTMLElement): void {
   const data = key ? NPC_DATA[key] : undefined;
-  if (!data || npcOpen) return;
-  npcOpen = true;
-  npcTrigger = trigger || null;
-  clearTimeout(npcCloseTimer);
+  if (!data) return;
   elemento('npc-modal-title').textContent = data.title;
   elemento('npc-modal-role').textContent = data.role;
   elemento('npc-modal-bg').innerHTML = data.bg
@@ -1281,29 +1199,7 @@ function openNpc(key: string | null, trigger: HTMLElement): void {
     .join('');
   elemento('npc-modal-mystery').textContent = data.mystery;
   renderNpcGraph(data);
-  npcOverlay.hidden = false;
-  npcOverlay.scrollTop = 0;
-  document.documentElement.classList.add('npc-lock');
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () {
-      if (npcOpen) npcOverlay.classList.add('open');
-    });
-  });
-  npcCloseBtn.focus({ preventScroll: true });
-}
-function closeNpc() {
-  if (!npcOpen) return;
-  npcOpen = false;
-  npcOverlay.classList.remove('open');
-  clearTimeout(npcCloseTimer);
-  npcCloseTimer = setTimeout(
-    function () {
-      npcOverlay.hidden = true;
-      document.documentElement.classList.remove('npc-lock');
-    },
-    MOVIMENTO_REDUZIDO ? 30 : 320,
-  );
-  if (npcTrigger) npcTrigger.focus({ preventScroll: true });
+  npcPanel.open(trigger);
 }
 document.querySelectorAll<HTMLElement>('[data-npc-open]').forEach(function (b) {
   b.addEventListener('click', function () {
@@ -1315,47 +1211,6 @@ document.querySelectorAll<HTMLElement>('.npc[data-npc]').forEach(function (card)
     if ((ev.target as Element).closest('[data-npc-open]')) return;
     openNpc(card.getAttribute('data-npc'), card.querySelector<HTMLElement>('[data-npc-open]')!);
   });
-});
-npcCloseBtn.addEventListener('click', closeNpc);
-/* mesma regra do diario: pressionar dentro e soltar fora nao fecha */
-let npcPressOnBackdrop = false,
-  npcReleaseOnBackdrop = false;
-npcOverlay.addEventListener('pointerdown', function (ev) {
-  npcPressOnBackdrop = ev.target === npcOverlay;
-  npcReleaseOnBackdrop = false;
-});
-npcOverlay.addEventListener('pointerup', function (ev) {
-  npcReleaseOnBackdrop = ev.target === npcOverlay;
-});
-npcOverlay.addEventListener('pointercancel', function () {
-  npcPressOnBackdrop = false;
-  npcReleaseOnBackdrop = false;
-});
-npcOverlay.addEventListener('click', function (ev) {
-  const genuineOutside = npcPressOnBackdrop && npcReleaseOnBackdrop && ev.target === npcOverlay;
-  npcPressOnBackdrop = false;
-  npcReleaseOnBackdrop = false;
-  if (genuineOutside) closeNpc();
-});
-document.addEventListener('keydown', function (ev) {
-  if (!npcOpen) return;
-  if (ev.key === 'Escape') {
-    ev.preventDefault();
-    closeNpc();
-    return;
-  }
-  if (ev.key !== 'Tab') return;
-  const focusables = npcOverlay.querySelectorAll<HTMLElement>('button:not(:disabled)');
-  if (!focusables.length) return;
-  const first = focusables[0],
-    last = focusables[focusables.length - 1];
-  if (ev.shiftKey && document.activeElement === first) {
-    ev.preventDefault();
-    last.focus();
-  } else if (!ev.shiftKey && document.activeElement === last) {
-    ev.preventDefault();
-    first.focus();
-  }
 });
 
 /* ============ linha-guia da timeline ============ */
@@ -1415,9 +1270,3 @@ const startView = (window.location.hash || '').replace('#', '');
 goto(VIEWS.indexOf(startView) >= 0 ? startView : 'inicio', true);
 observeReveals();
 updateTimeline();
-/* fallback: se a animação de entrada não disparar, o conteúdo aparece mesmo assim */
-setTimeout(function () {
-  document.querySelectorAll('.reveal').forEach(function (el) {
-    el.classList.add('in');
-  });
-}, 1600);

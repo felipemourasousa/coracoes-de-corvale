@@ -22,7 +22,6 @@ export interface Capitulo {
 export interface Episodio {
   n: number;
   title: string;
-  pageOffset: number;
   chapters: Capitulo[];
 }
 export type TipoVinculo = 'ajuda' | 'vinculo' | 'misterio';
