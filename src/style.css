@@ -877,9 +877,10 @@ main {
   }
 }
 /* Carrossel da comitiva: gira por clique, arrasto ou setas (classe posta pelo JS; sem ela, ou com movimento reduzido, vale a grade).
-   Medido no vídeo de referência: troca de 880ms, pico de velocidade aos 38% do tempo. */
+   Curva medida no vídeo de referência (pico de velocidade aos 38% do tempo); duração = a do livro. */
 .portraits.is-carousel {
-  --troca: 0.88s cubic-bezier(0.35, 0.05, 0.5, 1);
+  --tempo: 3s; /* mesmo ritmo da virada de página do livro */
+  --troca: var(--tempo) cubic-bezier(0.35, 0.05, 0.5, 1);
   grid-template-columns: minmax(0, min(340px, 78vw));
   justify-content: center;
   max-width: none;
@@ -3295,6 +3296,11 @@ nav button:active {
   .portrait:active,
   .portrait:hover {
     transform: none;
+  }
+  /* o carrossel só se move por ação do usuário e a troca lenta é o efeito pedido: mantém a duração dele
+     (ordem: transform, filter, opacity, box-shadow, border-color) */
+  .portraits.is-carousel .portrait {
+    transition-duration: var(--tempo), var(--tempo), var(--tempo), 0.3s, 0.3s !important;
   }
   .scroll-hint svg {
     animation: none;
