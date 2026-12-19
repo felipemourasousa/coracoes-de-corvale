@@ -879,7 +879,7 @@ main {
 /* Carrossel da comitiva: gira por clique no card lateral (classe posta pelo JS; sem ela, ou com movimento reduzido, vale a grade).
    Curva medida no vídeo de referência (pico de velocidade aos 38% do tempo); duração mais ágil que a do livro. */
 .portraits.is-carousel {
-  --tempo: 2s; /* a virada de página do livro leva 3s; aqui é mais ágil */
+  --tempo: 1.6s; /* a virada de página do livro leva 3s; aqui é mais ágil */
   --troca: var(--tempo) cubic-bezier(0.35, 0.05, 0.5, 1);
   grid-template-columns: minmax(0, min(340px, 78vw));
   justify-content: center;
