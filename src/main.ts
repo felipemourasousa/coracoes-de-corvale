@@ -905,9 +905,8 @@ heroTabs.forEach(function (t) {
 });
 /* ============ carrossel da comitiva ============
    Gira por clique (card lateral vem ao centro), arrasto ou setas do teclado.
-   Com movimento reduzido fica a grade estática (o CSS só age com .is-carousel). */
+   Sem autoplay, então vale também com movimento reduzido (o CSS global deixa a troca instantânea). */
 function iniciarCarrossel(): void {
-  if (MOVIMENTO_REDUZIDO) return;
   const palco = elemento('portraits');
   const cards = [...palco.querySelectorAll<HTMLElement>('.portrait')];
   const PASSO_ARRASTO_PX = 70; // quanto arrastar para virar um card
