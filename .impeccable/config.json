@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-19T00:11:39.525Z",
         "reason": "Claude: falso positivo, .graph-legend i e o traco de 26px da legenda do grafo, nao um card"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-19T00:35:23.920Z",
+        "reason": "Claude: falso positivo, o detector le o HTML sem o CSS; na pagina renderizada h1 48-96px, h2 32-44px, h3 28px, corpo 16px"
       }
     ]
   }
