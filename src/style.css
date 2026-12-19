@@ -876,7 +876,7 @@ main {
     border-color: rgba(217, 108, 44, 0.4);
   }
 }
-/* Carrossel da comitiva (classe posta pelo JS; sem ela, ou com movimento reduzido, vale a grade).
+/* Carrossel da comitiva: gira por clique, arrasto ou setas (classe posta pelo JS; sem ela, ou com movimento reduzido, vale a grade).
    Medido no vídeo de referência: troca de 880ms, pico de velocidade aos 38% do tempo. */
 .portraits.is-carousel {
   --troca: 0.88s cubic-bezier(0.35, 0.05, 0.5, 1);
@@ -917,30 +917,16 @@ main {
 .portraits.is-carousel .portrait[data-slot='1'] {
   --x: 1;
 }
-.portraits-pause {
-  display: block;
-  margin: var(--space-5) auto 0;
-  min-height: 36px;
-  padding: 0 var(--space-4);
-  border-radius: 6px;
-  border: 1px solid rgba(237, 160, 78, 0.55);
-  background: transparent;
-  color: var(--parchment);
-  font: inherit;
-  font-size: var(--text-small);
-  cursor: pointer;
-  position: relative;
-  z-index: 2;
-  transition: background-color 0.18s ease;
+.portraits.is-carousel {
+  cursor: grab;
+  touch-action: pan-y; /* rolar na vertical continua valendo; o horizontal é do arrasto */
+  user-select: none;
 }
-.portraits-pause:focus-visible {
-  outline: 2px solid var(--fire-2);
-  outline-offset: 3px;
+.portraits.is-carousel.is-dragging {
+  cursor: grabbing;
 }
-@media (hover: hover) and (pointer: fine) {
-  .portraits-pause:hover {
-    background: rgba(237, 160, 78, 0.18);
-  }
+.portraits.is-carousel .portrait img {
+  -webkit-user-drag: none;
 }
 .closing {
   position: relative;

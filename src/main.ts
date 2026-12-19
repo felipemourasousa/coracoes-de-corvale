@@ -18,7 +18,6 @@ const MOVIMENTO_REDUZIDO = window.matchMedia('(prefers-reduced-motion: reduce)')
 const TEMPO_VIRADA_MS = 3000; // virada automática lenta e suave; arrastar segue no ritmo da mão
 const TEMPO_VIRADA_REDUZIDA_MS = 200;
 const LARGURA_MAX_RETRATO_PX = 760;
-const TEMPO_CARD_CARROSSEL_MS = 3000; // quanto cada card da comitiva leva do início de uma troca ao da próxima
 const ORNAMENTO =
   '<svg viewBox="0 0 44 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="16" y="3" width="12" height="12" transform="rotate(45 22 9)"/><circle cx="22" cy="9" r="2.2" fill="currentColor" stroke="none"/><path d="M0 9h12M32 9h12"/></svg>';
 
@@ -905,18 +904,15 @@ heroTabs.forEach(function (t) {
   });
 });
 /* ============ carrossel da comitiva ============
+   Gira por clique (card lateral vem ao centro), arrasto ou setas do teclado.
    Com movimento reduzido fica a grade estática (o CSS só age com .is-carousel). */
 function iniciarCarrossel(): void {
   if (MOVIMENTO_REDUZIDO) return;
   const palco = elemento('portraits');
-  const botaoPausa = elemento('portraits-pause');
   const cards = [...palco.querySelectorAll<HTMLElement>('.portrait')];
+  const PASSO_ARRASTO_PX = 70; // quanto arrastar para virar um card
+  const LIMITE_CLIQUE_PX = 6; // abaixo disso o gesto ainda conta como clique
   let ativo = 0;
-  let pausaUsuario = false;
-  let mouseEm = false;
-  let focoEm = false;
-  let visivel = false;
-  let timer: ReturnType<typeof setTimeout> | undefined;
 
   function posicionar(novo: number, animar: boolean): void {
     cards.forEach(function (card, i) {
@@ -936,63 +932,71 @@ function iniciarCarrossel(): void {
     });
     ativo = novo;
   }
-  function agendar(): void {
-    clearTimeout(timer);
-    const roda = !pausaUsuario && !mouseEm && !focoEm && visivel && !document.hidden;
-    if (roda) {
-      timer = setTimeout(function () {
-        posicionar((ativo + 1) % cards.length, true);
-        agendar();
-      }, TEMPO_CARD_CARROSSEL_MS);
-    }
+  function girar(passo: number): void {
+    posicionar((ativo + passo + cards.length) % cards.length, true);
   }
 
   posicionar(0, false);
   palco.classList.add('is-carousel');
-  botaoPausa.hidden = false;
 
-  botaoPausa.addEventListener('click', function () {
-    pausaUsuario = !pausaUsuario;
-    botaoPausa.textContent = pausaUsuario ? 'Retomar movimento' : 'Pausar movimento';
-    agendar();
+  /* arrastar: cada PASSO_ARRASTO_PX para a esquerda traz o próximo card, para a direita o anterior */
+  let origemX = 0;
+  let arrastando = false;
+  let moveu = false;
+  palco.addEventListener('pointerdown', function (ev) {
+    if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+    origemX = ev.clientX;
+    arrastando = true;
+    moveu = false;
   });
-  /* mouse em cima ou foco dentro: o card não sai de baixo de quem está lendo ou clicando */
-  palco.addEventListener('pointerenter', function (ev) {
-    mouseEm = ev.pointerType === 'mouse';
-    agendar();
+  palco.addEventListener('pointermove', function (ev) {
+    if (!arrastando) return;
+    const dx = ev.clientX - origemX;
+    if (Math.abs(dx) > LIMITE_CLIQUE_PX && !moveu) {
+      moveu = true;
+      palco.classList.add('is-dragging');
+      palco.setPointerCapture(ev.pointerId);
+    }
+    if (Math.abs(dx) >= PASSO_ARRASTO_PX) {
+      girar(dx < 0 ? 1 : -1);
+      origemX = ev.clientX;
+    }
   });
-  palco.addEventListener('pointerleave', function () {
-    mouseEm = false;
-    agendar();
-  });
-  palco.addEventListener('focusin', function (ev) {
-    const card = (ev.target as Element).closest<HTMLElement>('.portrait');
-    /* só foco de teclado pausa e centraliza; com o mouse o foco fica no botão clicado e não deve travar o autoplay */
-    focoEm = !!card && card.matches(':focus-visible');
-    if (focoEm && card) posicionar(cards.indexOf(card), true);
-    agendar();
-  });
-  palco.addEventListener('focusout', function () {
-    focoEm = false;
-    agendar();
-  });
-  /* captura: o clique num card lateral só o traz ao centro; no central vale o abrir a folha */
+  function soltar(): void {
+    arrastando = false;
+    palco.classList.remove('is-dragging');
+  }
+  palco.addEventListener('pointerup', soltar);
+  palco.addEventListener('pointercancel', soltar);
+  /* captura: depois de arrastar, o clique que o navegador dispara não pode abrir a folha */
   palco.addEventListener(
     'click',
     function (ev) {
       const card = (ev.target as Element).closest<HTMLElement>('.portrait');
-      if (!card || card.getAttribute('data-slot') === '0') return;
-      ev.stopPropagation();
-      posicionar(cards.indexOf(card), true);
-      agendar();
+      if (!card) return;
+      if (moveu) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        moveu = false;
+      } else if (card.getAttribute('data-slot') !== '0') {
+        /* lateral: só vem ao centro; no central vale o abrir a folha */
+        ev.stopPropagation();
+        posicionar(cards.indexOf(card), true);
+      }
     },
     true,
   );
-  new IntersectionObserver(function (entries) {
-    visivel = entries[entries.length - 1].isIntersecting;
-    agendar();
-  }).observe(palco);
-  document.addEventListener('visibilitychange', agendar);
+  /* teclado: foco num card lateral o centraliza; setas giram */
+  palco.addEventListener('focusin', function (ev) {
+    const card = (ev.target as Element).closest<HTMLElement>('.portrait');
+    if (card && card.matches(':focus-visible')) posicionar(cards.indexOf(card), true);
+  });
+  palco.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+    ev.preventDefault();
+    girar(ev.key === 'ArrowRight' ? 1 : -1);
+    cards[ativo].focus();
+  });
 }
 iniciarCarrossel();
 document.querySelectorAll<HTMLElement>('[data-goto]').forEach(function (b) {
