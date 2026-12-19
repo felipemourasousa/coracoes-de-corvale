@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="/assets/asset-08.webp" />
+    <title>Corações de Corvale — Legend in the Mist</title>
+    <meta
+      name="description"
+      content="Acompanhamento da campanha Corações de Corvale, mesa Contos Críticos do canal Dados Críticos. Personagens, diário de campanha, mundo e NPCs."
+    />
+  </head>
+  <body>
+    <header>
+      <div class="header-in">
+        <button class="brand" data-goto="inicio" aria-label="Corações de Corvale, ir para o início">
+          <img src="/assets/asset-08.webp" alt="" />
+          <span
+            ><span class="b-name">Corações de Corvale</span><br /><span class="b-sub"
+              >Contos Críticos</span
+            ></span
+          >
+        </button>
+        <nav aria-label="Áreas da campanha">
+          <button data-goto="inicio" class="active">Início</button>
+          <button data-goto="personagens">Personagens</button>
+          <button data-goto="campanha">Campanha</button>
+          <button data-goto="mundo">Mundo</button>
+          <button data-goto="npcs">NPCs</button>
+          <span class="nav-indicator" id="nav-indicator" aria-hidden="true"><i></i></span>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="view active" id="view-inicio" aria-label="Início">
+        <div class="hero">
+          <img
+            class="bg"
+            src="/assets/asset-09.webp"
+            alt="Vista dos Vales: montanhas, floresta e névoa entre os picos"
+          />
+          <div class="veil"></div>
+          <div class="mist"></div>
+          <div class="hero-in">
+            <p class="kicker">Legend in the Mist · Contos Críticos</p>
+            <h1>Corações de Corvale</h1>
+            <p class="hero-sub">
+              Nos Vales, estradas de terra ligam aldeias entre campos de cevada e mata fechada. Quem
+              as segue encontra aventura, e perigo onde elas acabam.
+            </p>
+            <div class="ornament" aria-hidden="true">
+              <svg viewBox="0 0 44 18" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="16" y="3" width="12" height="12" transform="rotate(45 22 9)" />
+                <circle cx="22" cy="9" r="2.2" fill="currentColor" stroke="none" />
+                <path d="M0 9h12M32 9h12" />
+              </svg>
+            </div>
+            <button class="scroll-hint" data-scrollto="o-vale">
+              Descer aos Vales
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 9l7 7 7-7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="story">
+          <div class="marginalia m-plant" aria-hidden="true">
+            <svg
+              viewBox="0 0 60 120"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M30 116 C28 80 29 44 34 8" />
+              <path d="M30 92 C16 88 8 76 7 62 C20 64 29 74 30 92Z" />
+              <path d="M31 70 C45 66 52 54 53 40 C41 42 32 52 31 70Z" />
+              <path d="M31 48 C19 44 13 34 12 22 C23 24 30 33 31 48Z" />
+              <circle cx="35" cy="8" r="3.4" />
+            </svg>
+          </div>
+          <div class="marginalia m-feather" aria-hidden="true">
+            <svg
+              viewBox="0 0 50 120"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M38 6 C16 22 8 58 14 96 L10 114" />
+              <path d="M38 6 C42 34 34 74 14 96" />
+              <path d="M32 26 L18 34M29 46 L15 54M25 66 L14 74M34 30 L40 44M30 54 L37 68" />
+            </svg>
+          </div>
+          <div class="marginalia m-skull" aria-hidden="true">
+            <svg
+              viewBox="0 0 90 70"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path
+                d="M18 22 C18 8 32 2 44 6 C58 10 62 24 56 36 L88 48 L54 50 C50 60 38 66 28 60 C18 54 16 38 18 22Z"
+              />
+              <circle cx="38" cy="28" r="7" />
+              <path d="M56 44 L84 48" />
+            </svg>
+          </div>
+          <div class="marginalia red-mark" aria-hidden="true"></div>
+          <article class="story-row" id="o-vale">
+            <div class="story-img reveal from-left">
+              <img
+                src="/assets/asset-10.webp"
+                alt="Vila do vale com casas de telhado de palha entre colinas"
+                loading="lazy"
+              />
+            </div>
+            <div class="story-txt reveal from-right">
+              <h2>Os Vales</h2>
+              <p>
+                Os Vales são uma região montanhosa e isolada, longe das grandes cidades. Riachos de
+                degelo cortam pastagens e campos de cevada entre florestas densas, e cada vale tem
+                sua aldeia, suas fazendas e seus costumes. Estradas de terra ligam um vale ao outro;
+                cidade de verdade só há uma, onde chegam o comércio e as notícias. Ao sul fica
+                Corvale, vale de pomares e campos e dos mais esquecidos da região. Foi lá que esta
+                aventura começou.
+              </p>
+              <span class="hand">Corvale fica lá embaixo, no sul do mapa</span>
+            </div>
+          </article>
+          <article class="story-row flip">
+            <div class="story-img reveal from-right">
+              <img
+                src="/assets/asset-11.webp"
+                alt="Moradores reunidos diante de uma casa enfeitada para uma festa do vale"
+                loading="lazy"
+              />
+            </div>
+            <div class="story-txt reveal from-left">
+              <h2>A vida no vale</h2>
+              <p>
+                Nos Vales, o dia a dia é a casa e o campo. As casas se apertam ao redor de uma
+                lareira central, abrigam famílias grandes e guardam ervas secas e carnes defumadas
+                nas vigas. No centro de cada aldeia fica a casa comunal, onde o povo trabalha junto,
+                canta, recebe viajantes e passa os invernos mais duros. O ano segue as estações:
+                semear, colher, tosquiar, consertar cercas e estradas, fazer festa e guardar comida
+                para a neve.
+              </p>
+              <span class="hand">e com um cachorro pintado de vermelho</span>
+            </div>
+          </article>
+          <article class="story-row">
+            <div class="story-img reveal from-left">
+              <img
+                src="/assets/asset-12.webp"
+                alt="Viajante com tocha atravessando a mata escura e cheia de névoa"
+                loading="lazy"
+              />
+            </div>
+            <div class="story-txt reveal from-right">
+              <h2>O que mora na névoa</h2>
+              <p>
+                Depois dos campos cultivados vêm bosques, brejos e ruínas de pedra de um reino
+                antigo. É ali que moram as criaturas do crepúsculo, cada uma com nome, natureza e
+                fraqueza próprios, e uma magia antiga que quase nunca se mostra por inteiro. Quem
+                conhece os caminhos velhos sabe escutar o que mexe nas árvores. Quem não conhece,
+                segue a estrada e torce para não encontrar nada.
+              </p>
+              <span class="hand">por enquanto, a comitiva só passou pela beirada da mata</span>
+            </div>
+          </article>
+        </div>
+        <section class="comitiva" aria-label="A comitiva">
+          <div class="marginalia m-plant" aria-hidden="true">
+            <svg
+              viewBox="0 0 60 120"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M30 116 C28 80 29 44 34 8" />
+              <path d="M30 92 C16 88 8 76 7 62 C20 64 29 74 30 92Z" />
+              <path d="M31 70 C45 66 52 54 53 40 C41 42 32 52 31 70Z" />
+              <path d="M31 48 C19 44 13 34 12 22 C23 24 30 33 31 48Z" />
+              <circle cx="35" cy="8" r="3.4" />
+            </svg>
+          </div>
+          <div class="marginalia m-feather" aria-hidden="true">
+            <svg
+              viewBox="0 0 50 120"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M38 6 C16 22 8 58 14 96 L10 114" />
+              <path d="M38 6 C42 34 34 74 14 96" />
+              <path d="M32 26 L18 34M29 46 L15 54M25 66 L14 74M34 30 L40 44M30 54 L37 68" />
+            </svg>
+          </div>
+          <div class="marginalia m-bone" aria-hidden="true">
+            <svg
+              viewBox="0 0 90 40"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M18 14 L70 26" />
+              <circle cx="14" cy="10" r="7" />
+              <circle cx="16" cy="22" r="7" />
+              <circle cx="74" cy="18" r="7" />
+              <circle cx="72" cy="30" r="7" />
+            </svg>
+          </div>
+          <div class="marginalia red-mark" aria-hidden="true"></div>
+          <div class="section-head reveal">
+            <div class="ornament" aria-hidden="true">
+              <svg viewBox="0 0 44 18" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="16" y="3" width="12" height="12" transform="rotate(45 22 9)" />
+                <circle cx="22" cy="9" r="2.2" fill="currentColor" stroke="none" />
+                <path d="M0 9h12M32 9h12" />
+              </svg>
+            </div>
+            <h2>A comitiva</h2>
+            <p>
+              Um caçador busca prestígio e respostas sobre seu passado; uma curandeira ajuda os
+              Vales enquanto esconde segredos e um ferreiro viajante que procura a filha.
+            </p>
+          </div>
+          <div class="portraits">
+            <button class="portrait reveal" data-hero="0">
+              <span class="class-badge"><img src="/assets/asset-13.webp" alt="" /></span>
+              <span class="art"
+                ><img
+                  src="/assets/asset-14.webp"
+                  alt="Uller com arco, caça na mão e o cachorro Rudolph ao lado"
+              /></span>
+              <h3>Uller</h3>
+              <p class="epithet">o caçador que cozinha</p>
+              <p class="open-hint">Abrir a folha</p>
+            </button>
+            <button class="portrait reveal" data-hero="1">
+              <span class="class-badge"><img src="/assets/asset-15.webp" alt="" /></span>
+              <span class="art"
+                ><img
+                  src="/assets/asset-16.webp"
+                  alt="Althea de manto e capuz, com vidrinhos e ervas na bolsa"
+              /></span>
+              <h3>Althea</h3>
+              <p class="epithet">a viajante que cuida</p>
+              <p class="open-hint">Abrir a folha</p>
+            </button>
+            <button class="portrait reveal" data-hero="2">
+              <span class="class-badge"><img src="/assets/asset-17.webp" alt="" /></span>
+              <span class="art"
+                ><img src="/assets/asset-18.webp" alt="Kelvis com o martelo de ferreiro no ombro"
+              /></span>
+              <h3>Kelvis</h3>
+              <p class="epithet">o ferreiro da carroça</p>
+              <p class="open-hint">Abrir a folha</p>
+            </button>
+          </div>
+        </section>
+        <section class="closing">
+          <img
+            class="bg"
+            src="/assets/asset-19.webp"
+            alt="Cervo sobre uma pedra diante das montanhas do vale"
+            loading="lazy"
+          />
+          <div class="veil"></div>
+          <div class="closing-in reveal">
+            <h2>A estrada continua às sextas</h2>
+            <p>
+              A mesa Contos Críticos joga ao vivo toda sexta-feira no canal Dados Críticos. Depois
+              de cada sessão, o diário ganha um capítulo novo aqui.
+            </p>
+            <span class="when">Sextas · 20h30 · Dados Críticos</span>
+          </div>
+        </section>
+      </section>
+
+      <!-- ================= PERSONAGENS ================= -->
+      <section class="view view-personagens" id="view-personagens" aria-label="Personagens">
+        <div class="section-head">
+          <div class="ornament" aria-hidden="true">
+            <svg viewBox="0 0 44 18" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="16" y="3" width="12" height="12" transform="rotate(45 22 9)" />
+              <circle cx="22" cy="9" r="2.2" fill="currentColor" stroke="none" />
+              <path d="M0 9h12M32 9h12" />
+            </svg>
+          </div>
+          <h2>Personagens</h2>
+          <p>
+            O livro da comitiva. Cada folha traz um dos três: a arte, as tags da ficha, o que ele
+            procura e uma nota do Episódio 01.
+          </p>
+        </div>
+        <div class="hero-toolbar">
+          <div class="hero-tabs" role="tablist" aria-label="Escolher personagem">
+            <button data-hero-tab="0"><img src="/assets/asset-13.webp" alt="" />Uller</button>
+            <button data-hero-tab="1"><img src="/assets/asset-15.webp" alt="" />Althea</button>
+            <button data-hero-tab="2"><img src="/assets/asset-17.webp" alt="" />Kelvis</button>
+          </div>
+          <div class="book-controls hero-controls" id="hero-controls"></div>
+        </div>
+        <div class="book-stage hero-stage">
+          <div
+            class="book"
+            id="hero-book"
+            tabindex="0"
+            role="region"
+            aria-label="Livro de personagens. Arraste o canto da página, use os botões ou as setas do teclado para virar as folhas."
+          ></div>
+        </div>
+        <p class="book-hint">
+          Toque na capa para abrir. Arraste o canto da página para virar, ou use os botões e as
+          setas do teclado.
+        </p>
+      </section>
+
+      <!-- ================= CAMPANHA ================= -->
+      <section class="view view-campanha" id="view-campanha" aria-label="Campanha">
+        <div class="section-head">
+          <div class="ornament" aria-hidden="true">
+            <svg viewBox="0 0 44 18" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="16" y="3" width="12" height="12" transform="rotate(45 22 9)" />
+              <circle cx="22" cy="9" r="2.2" fill="currentColor" stroke="none" />
+              <path d="M0 9h12M32 9h12" />
+            </svg>
+          </div>
+          <h2>Campanha</h2>
+          <p>
+            Os episódios já jogados, em ordem. Abra um episódio para ler a crônica completa no
+            livro.
+          </p>
+        </div>
+        <div class="wrap">
+          <div class="timeline" id="timeline">
+            <div class="guide" aria-hidden="true">
+              <div class="guide-fill" id="guide-fill"></div>
+            </div>
+
+            <article class="tl-event" id="ep-01">
+              <button class="tl-dot" data-scrollto="ep-01" aria-label="Ir para o episódio 01">
+                <i></i>
+              </button>
+              <div class="tl-card">
+                <div class="tl-top">
+                  <div class="tl-img">
+                    <img
+                      src="/assets/asset-20.webp"
+                      alt="Viajantes atravessando as colinas verdes do vale"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="tl-body">
+                    <p class="tl-date">Temporada 01 · Episódio 01 · 11 de dezembro de 2026</p>
+                    <h3>Três viajantes a caminho da seiva</h3>
+                    <p>
+                      Uller, Althea e Kelvis se encontram numa estrada de cevada, seguem o mapa de
+                      Rosa e param na casa dos Tubroot para ajudar Lance e a família a recolher
+                      seiva das árvores. Teve caldo de coelho, chá de boldo, armadilha para crianças
+                      e uma lança herdada que ninguém sabe de onde veio.
+                    </p>
+                    <div class="ep-tags" aria-label="Quem aparece neste episódio">
+                      <button class="ep-tag" data-hero="0">Uller</button>
+                      <button class="ep-tag" data-hero="1">Althea</button>
+                      <button class="ep-tag" data-hero="2">Kelvis</button>
+                      <button class="ep-tag" data-goto="npcs">Rosa</button>
+                      <button class="ep-tag" data-goto="npcs">Jade</button>
+                      <button class="ep-tag" data-goto="npcs">Lance Tubroot</button>
+                      <button class="ep-tag place" data-goto="mundo">Estrada de cevada</button>
+                      <button class="ep-tag place" data-goto="mundo">Árvores da seiva</button>
+                    </div>
+                    <div class="tl-actions">
+                      <button
+                        class="btn-fire"
+                        id="toggle-diary"
+                        aria-haspopup="dialog"
+                        aria-controls="diary-overlay"
+                        aria-expanded="false"
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z" />
+                          <path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" />
+                        </svg>
+                        <span>Abrir o diário do episódio</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MUNDO ================= -->
+      <section class="view view-mundo" id="view-mundo" aria-label="Mundo">
+        <div class="section-head">
+          <div class="ornament" aria-hidden="true">
+            <svg viewBox="0 0 44 18" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="16" y="3" width="12" height="12" transform="rotate(45 22 9)" />
+              <circle cx="22" cy="9" r="2.2" fill="currentColor" stroke="none" />
+              <path d="M0 9h12M32 9h12" />
+            </svg>
+          </div>
+          <h2>O mundo</h2>
+          <p>
+            Os lugares por onde a comitiva já passou e as histórias que já apareceram na mesa até o
+            Episódio 01.
+          </p>
+        </div>
+        <div class="wrap">
+          <div class="places">
+            <!-- cards renderizados de src/data/lugares.ts -->
+          </div>
+          <div class="map-panel reveal">
+            <h3>O mapa dos Vales</h3>
+            <p>
+              Os Vales são uma região montanhosa e isolada, de aldeias e fazendas entre pastagens,
+              cevada dourada e florestas densas. Corvale é um dos seus vales, ao sul.
+            </p>
+            <figure class="map-figure">
+              <button
+                class="map-open"
+                id="map-open"
+                type="button"
+                aria-haspopup="dialog"
+                aria-controls="map-overlay"
+                aria-label="Ampliar o mapa dos Vales, com o trajeto do Episódio 01 marcado"
+              >
+                <span class="map-canvas">
+                  <img
+                    src="/assets/asset-26.webp"
+                    alt="Mapa ilustrado de The Dales, os Vales: montanhas, rios, florestas e aldeias ligadas por estradas pontilhadas, com Corvale ao sul e o trajeto do Episódio 01 marcado"
+                    loading="lazy"
+                    width="1200"
+                    height="1855"
+                  />
+                  <svg
+                    class="map-route"
+                    viewBox="0 0 1200 1855"
+                    preserveAspectRatio="xMidYMid meet"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <defs>
+                      <marker
+                        id="route-arrow-a"
+                        viewBox="0 0 10 10"
+                        refX="8"
+                        refY="5"
+                        markerWidth="5.2"
+                        markerHeight="5.2"
+                        orient="auto-start-reverse"
+                      >
+                        <path d="M0 0L10 5L0 10z" fill="#8a3c10" />
+                      </marker>
+                    </defs>
+                    <g fill="none" stroke-linecap="round">
+                      <path
+                        d="M578 1334 Q532 1344 504 1376"
+                        stroke="#f6ecd2"
+                        stroke-width="7"
+                        stroke-dasharray="9 8"
+                        opacity=".45"
+                      />
+                      <path
+                        d="M506 1398 Q542 1406 560 1338"
+                        stroke="#f6ecd2"
+                        stroke-width="7"
+                        stroke-dasharray="9 8"
+                        opacity=".45"
+                      />
+                      <path
+                        d="M578 1334 Q532 1344 504 1376"
+                        stroke="#8a3c10"
+                        stroke-width="3.2"
+                        stroke-dasharray="9 8"
+                        opacity=".9"
+                        marker-end="url(#route-arrow-a)"
+                      />
+                      <path
+                        d="M506 1398 Q542 1406 560 1338"
+                        stroke="#8a3c10"
+                        stroke-width="3.2"
+                        stroke-dasharray="9 8"
+                        opacity=".9"
+                        marker-end="url(#route-arrow-a)"
+                      />
+                    </g>
+                    <g>
+                      <path
+                        d="M580 1314 L580 1328 M497 1373 L497 1387"
+                        stroke="#173d2c"
+                        stroke-width="2.6"
+                      />
+                      <circle
+                        cx="580"
+                        cy="1328"
+                        r="4.2"
+                        fill="#d96c2c"
+                        stroke="#f6ecd2"
+                        stroke-width="1.8"
+                      />
+                      <circle
+                        cx="497"
+                        cy="1387"
+                        r="4.2"
+                        fill="#d96c2c"
+                        stroke="#f6ecd2"
+                        stroke-width="1.8"
+                      />
+                      <path
+                        d="M580 1277 L597 1296 L580 1315 L563 1296 Z"
+                        fill="#f6ecd2"
+                        stroke="#173d2c"
+                        stroke-width="3"
+                      />
+                      <path
+                        d="M580 1285 L590 1296 L580 1307 L570 1296 Z"
+                        fill="none"
+                        stroke="#d96c2c"
+                        stroke-width="1.6"
+                      />
+                      <text
+                        x="580"
+                        y="1296"
+                        text-anchor="middle"
+                        dominant-baseline="central"
+                        font-size="20"
+                        fill="#173d2c"
+                      >
+                        1
+                      </text>
+                      <path
+                        d="M497 1336 L514 1355 L497 1374 L480 1355 Z"
+                        fill="#f6ecd2"
+                        stroke="#173d2c"
+                        stroke-width="3"
+                      />
+                      <path
+                        d="M497 1344 L507 1355 L497 1366 L487 1355 Z"
+                        fill="none"
+                        stroke="#d96c2c"
+                        stroke-width="1.6"
+                      />
+                      <text
+                        x="497"
+                        y="1355"
+                        text-anchor="middle"
+                        dominant-baseline="central"
+                        font-size="20"
+                        fill="#173d2c"
+                      >
+                        2
+                      </text>
+                    </g>
+                  </svg>
+                </span>
+                <span class="map-zoom" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="10.5" cy="10.5" r="6.5" />
+                    <path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" /></svg
+                  >Ampliar</span
+                >
+              </button>
+              <figcaption>
+                Corvale, ao sul, aparece no mapa original como Ravensdale.<span class="map-legend"
+                  ><span class="leg-item"
+                    ><span class="leg-num" aria-hidden="true"><i>1</i></span
+                    >Vila de Corvale — início e fim do Ep. 01</span
+                  ><span class="leg-item"
+                    ><span class="leg-num" aria-hidden="true"><i>2</i></span
+                    >Casa dos Tubroot — ida e volta</span
+                  ></span
+                >
+              </figcaption>
+            </figure>
+            <blockquote class="map-quote">
+              <span class="map-quote-text"
+                >“Aqui, no abraço acolhedor deles, você nunca está perdido, nunca está
+                sozinho.”</span
+              ><cite>Hearts of Ravensdale, p. 24</cite>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= NPCs ================= -->
+      <section class="view view-npcs" id="view-npcs" aria-label="NPCs">
+        <div class="section-head">
+          <div class="ornament" aria-hidden="true">
+            <svg viewBox="0 0 44 18" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="16" y="3" width="12" height="12" transform="rotate(45 22 9)" />
+              <circle cx="22" cy="9" r="2.2" fill="currentColor" stroke="none" />
+              <path d="M0 9h12M32 9h12" />
+            </svg>
+          </div>
+          <h2>Quem cruzou o caminho</h2>
+          <p>
+            Rosa, Jade e Lance Tubroot, do jeito que o Episódio 01 apresentou cada um. Toque num
+            card para abrir o background e o mapa de vínculos.
+          </p>
+        </div>
+        <div class="wrap">
+          <div class="npc-grid">
+            <article class="npc reveal" data-npc="rosa">
+              <div class="npc-img initial" aria-hidden="true">
+                <span class="initial-medal">R</span>
+              </div>
+              <div class="npc-body">
+                <h3>Rosa</h3>
+                <p class="npc-role">passou o mapa e as orientações a Althea</p>
+                <dl>
+                  <dt>Relação com o grupo</dt>
+                  <dd>
+                    Althea chegou à estrada com o mapa dela e poucas orientações. O caminho não era
+                    claro.
+                  </dd>
+                  <dt>Situação</dt>
+                  <dd>
+                    Não apareceu em cena. Ninguém sabe ainda o que ela quer do grupo na cidade.
+                  </dd>
+                </dl>
+                <button
+                  class="npc-link"
+                  data-npc-open="rosa"
+                  aria-haspopup="dialog"
+                  aria-controls="npc-overlay"
+                  aria-label="Abrir background e vínculos de Rosa"
+                >
+                  Background e vínculos →
+                </button>
+              </div>
+            </article>
+            <article class="npc reveal" data-npc="jade">
+              <div class="npc-img cutout">
+                <img
+                  src="/assets/asset-27.webp"
+                  alt="Jade, de tranças e mochila nas costas, olhando para o lado"
+                  loading="lazy"
+                />
+              </div>
+              <div class="npc-body">
+                <h3>Jade</h3>
+                <p class="npc-role">uma das crianças da casa dos Tubroot</p>
+                <dl>
+                  <dt>Relação com o grupo</dt>
+                  <dd>
+                    Conversou a sós com Kelvis na despedida, longe dos ouvidos dos outros. Ele
+                    voltou um pouco triste.
+                  </dd>
+                  <dt>Situação</dt>
+                  <dd>Ficou na casa dos Tubroot. Ninguém ouviu o que ela e Kelvis disseram.</dd>
+                </dl>
+                <button
+                  class="npc-link"
+                  data-npc-open="jade"
+                  aria-haspopup="dialog"
+                  aria-controls="npc-overlay"
+                  aria-label="Abrir background e vínculos de Jade"
+                >
+                  Background e vínculos →
+                </button>
+              </div>
+            </article>
+            <article class="npc reveal" data-npc="lance">
+              <div class="npc-img initial" aria-hidden="true">
+                <span class="initial-medal">L</span>
+              </div>
+              <div class="npc-body">
+                <h3>Lance Tubroot</h3>
+                <p class="npc-role">chefe da casa dos Tubroot</p>
+                <dl>
+                  <dt>Relação com o grupo</dt>
+                  <dd>
+                    Pediu ajuda no trabalho e no transporte e ensinou os três a recolher a seiva. As
+                    crianças da casa tramaram contra Kelvis, ouviram a história de Althea e pintaram
+                    Rudolph de vermelho.
+                  </dd>
+                  <dt>Situação</dt>
+                  <dd>
+                    Despedida feita, jarros na carroça de Kelvis. A esposa de Lance ficou com a
+                    recomendação do chá e a mudinha plantada atrás da casa.
+                  </dd>
+                </dl>
+                <button
+                  class="npc-link"
+                  data-npc-open="lance"
+                  aria-haspopup="dialog"
+                  aria-controls="npc-overlay"
+                  aria-label="Abrir background e vínculos de Lance Tubroot"
+                >
+                  Background e vínculos →
+                </button>
+              </div>
+            </article>
+            <article class="npc soon reveal">
+              <div class="npc-img">
+                <img
+                  src="/assets/asset-28.webp"
+                  alt="Mata ensolarada do vale, ainda sem novos rostos"
+                  loading="lazy"
+                />
+              </div>
+              <div class="npc-body">
+                <h3>Novos rostos a caminho</h3>
+                <p class="npc-role">ninguém novo desde o Episódio 01</p>
+                <dl>
+                  <dt>Relação com o grupo</dt>
+                  <dd>
+                    A cidade ainda está a alguns dias de estrada. Os próximos nomes entram aqui
+                    quando aparecerem na mesa.
+                  </dd>
+                  <dt>Situação</dt>
+                  <dd>Esperando o Episódio 02.</dd>
+                </dl>
+                <button class="npc-link" data-goto="campanha">Ver a linha do tempo →</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <img src="/assets/asset-08.webp" alt="Logo do canal Dados Críticos" />
+      <p class="f-title">Corações de Corvale</p>
+      <p>Sessões ao vivo às sextas, das 20h30 às 23h30.</p>
+    </footer>
+
+    <!-- diário do episódio em tela maior (overlay) -->
+    <div class="diary-overlay" id="diary-overlay" hidden>
+      <div class="diary-backdrop" aria-hidden="true"></div>
+      <div class="diary-modal" role="dialog" aria-modal="true" aria-labelledby="diary-modal-title">
+        <div class="diary-modal-head">
+          <div class="diary-head-title">
+            <h3 class="diary-title" id="diary-modal-title">Três viajantes a caminho da seiva</h3>
+            <p class="diary-sub">Diário do Episódio 01 · 11 de dezembro de 2026</p>
+          </div>
+          <div class="book-controls" id="diary-controls"></div>
+          <button class="book-btn diary-close" id="diary-close" type="button">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+            <span>Fechar</span>
+          </button>
+        </div>
+        <div class="book-stage diary-stage">
+          <div
+            class="book"
+            id="diary-book"
+            tabindex="0"
+            role="region"
+            aria-label="Livro do diário do episódio 01. Arraste o canto da página, use os botões ou as setas do teclado para virar as folhas."
+          ></div>
+        </div>
+        <p class="book-hint">
+          Arraste o canto da página para virar, ou use os botões e as setas do teclado.
+        </p>
+      </div>
+    </div>
+
+    <!-- mapa dos Vales em tela maior (overlay, mesmo padrão do diário) -->
+    <div class="diary-overlay map-overlay" id="map-overlay" hidden>
+      <div class="diary-backdrop" aria-hidden="true"></div>
+      <div
+        class="diary-modal map-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="map-modal-title"
+      >
+        <div class="diary-modal-head">
+          <div class="diary-head-title">
+            <h3 class="diary-title" id="map-modal-title">The Dales, os Vales</h3>
+            <p class="diary-sub">
+              Corvale fica ao sul, no mapa como Ravensdale. Role para explorar os nomes.
+            </p>
+          </div>
+          <button class="book-btn diary-close" id="map-close" type="button">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+            <span>Fechar</span>
+          </button>
+        </div>
+        <div class="map-canvas">
+          <img
+            class="map-full"
+            src="/assets/asset-26.webp"
+            alt="Mapa ilustrado de The Dales, os Vales, em tamanho ampliado, com o trajeto do Episódio 01 marcado"
+            width="1200"
+            height="1855"
+          />
+          <svg
+            class="map-route"
+            viewBox="0 0 1200 1855"
+            preserveAspectRatio="xMidYMid meet"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <defs>
+              <marker
+                id="route-arrow-b"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="5.2"
+                markerHeight="5.2"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" fill="#8a3c10" />
+              </marker>
+            </defs>
+            <g fill="none" stroke-linecap="round">
+              <path
+                d="M578 1334 Q532 1344 504 1376"
+                stroke="#f6ecd2"
+                stroke-width="7"
+                stroke-dasharray="9 8"
+                opacity=".45"
+              />
+              <path
+                d="M506 1398 Q542 1406 560 1338"
+                stroke="#f6ecd2"
+                stroke-width="7"
+                stroke-dasharray="9 8"
+                opacity=".45"
+              />
+              <path
+                d="M578 1334 Q532 1344 504 1376"
+                stroke="#8a3c10"
+                stroke-width="3.2"
+                stroke-dasharray="9 8"
+                opacity=".9"
+                marker-end="url(#route-arrow-b)"
+              />
+              <path
+                d="M506 1398 Q542 1406 560 1338"
+                stroke="#8a3c10"
+                stroke-width="3.2"
+                stroke-dasharray="9 8"
+                opacity=".9"
+                marker-end="url(#route-arrow-b)"
+              />
+            </g>
+            <g>
+              <path
+                d="M580 1314 L580 1328 M497 1373 L497 1387"
+                stroke="#173d2c"
+                stroke-width="2.6"
+              />
+              <circle
+                cx="580"
+                cy="1328"
+                r="4.2"
+                fill="#d96c2c"
+                stroke="#f6ecd2"
+                stroke-width="1.8"
+              />
+              <circle
+                cx="497"
+                cy="1387"
+                r="4.2"
+                fill="#d96c2c"
+                stroke="#f6ecd2"
+                stroke-width="1.8"
+              />
+              <path
+                d="M580 1277 L597 1296 L580 1315 L563 1296 Z"
+                fill="#f6ecd2"
+                stroke="#173d2c"
+                stroke-width="3"
+              />
+              <path
+                d="M580 1285 L590 1296 L580 1307 L570 1296 Z"
+                fill="none"
+                stroke="#d96c2c"
+                stroke-width="1.6"
+              />
+              <text
+                x="580"
+                y="1296"
+                text-anchor="middle"
+                dominant-baseline="central"
+                font-size="20"
+                fill="#173d2c"
+              >
+                1
+              </text>
+              <path
+                d="M497 1336 L514 1355 L497 1374 L480 1355 Z"
+                fill="#f6ecd2"
+                stroke="#173d2c"
+                stroke-width="3"
+              />
+              <path
+                d="M497 1344 L507 1355 L497 1366 L487 1355 Z"
+                fill="none"
+                stroke="#d96c2c"
+                stroke-width="1.6"
+              />
+              <text
+                x="497"
+                y="1355"
+                text-anchor="middle"
+                dominant-baseline="central"
+                font-size="20"
+                fill="#173d2c"
+              >
+                2
+              </text>
+            </g>
+          </svg>
+        </div>
+        <p class="map-legend map-legend-dark">
+          <span class="leg-item"
+            ><span class="leg-num" aria-hidden="true"><i>1</i></span
+            >Vila de Corvale — início e fim do Ep. 01</span
+          ><span class="leg-item"
+            ><span class="leg-num" aria-hidden="true"><i>2</i></span
+            >Casa dos Tubroot — ida e volta</span
+          >
+        </p>
+      </div>
+    </div>
+
+    <!-- background e mapa de vinculos do NPC (overlay, mesmo padrao do diario) -->
+    <div class="diary-overlay npc-overlay" id="npc-overlay" hidden>
+      <div class="diary-backdrop" aria-hidden="true"></div>
+      <div
+        class="diary-modal npc-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="npc-modal-title"
+      >
+        <div class="diary-modal-head">
+          <div class="diary-head-title">
+            <h3 class="diary-title" id="npc-modal-title">Rosa</h3>
+            <p class="diary-sub" id="npc-modal-sub">Episódio 01 · background e vínculos</p>
+          </div>
+          <button class="book-btn diary-close" id="npc-close" type="button">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+            <span>Fechar</span>
+          </button>
+        </div>
+        <div class="npc-modal-body">
+          <aside class="npc-aside">
+            <p class="npc-modal-role" id="npc-modal-role"></p>
+            <div id="npc-modal-bg"></div>
+            <div class="npc-mystery">
+              <h4>O que ainda é mistério</h4>
+              <p id="npc-modal-mystery"></p>
+            </div>
+          </aside>
+          <section class="graph-wrap" aria-label="Mapa de relacionamentos">
+            <div class="graph-board" id="graph-board"></div>
+            <div class="graph-legend" aria-label="Legenda dos vínculos">
+              <span><i></i>Ajuda</span>
+              <span><i class="vinculo"></i>Vínculo</span>
+              <span><i class="misterio"></i>Mistério</span>
+            </div>
+            <p class="graph-hint">
+              Passe o mouse ou toque num nome para destacar as ligações dele. Toque de novo para
+              soltar.
+            </p>
+            <ul class="graph-links" id="graph-links"></ul>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

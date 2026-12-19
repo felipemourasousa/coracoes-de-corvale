@@ -1,0 +1,62 @@
+// Personagens da comitiva. Episódio novo: atualizar nota/objetivos aqui.
+import type { Heroi } from './tipos';
+
+export const HEROES: Heroi[] = [
+  {
+    name: 'Uller',
+    epithet: 'o caçador que cozinha',
+    role: 'Caçador e cozinheiro',
+    art: '/assets/asset-29.webp',
+    icon: '/assets/asset-30.webp',
+    alt: 'Uller com arco, caça na mão e o cachorro Rudolph ao lado',
+    caption: 'Uller e Rudolph, o melhor amigo dele',
+    conceito:
+      'Filho de mãe humana e pai élfico que fugiu quando ele era bebê, Uller é visto com desconfiança nas aldeias e se sente em casa na mata. Rastreador dos ermos e cozinheiro excelente, já comeu carne de monstro para sobreviver e desde então testa todo ingrediente estranho. Com ele vai Rudolph, mastim salvo dos lobos ainda filhote, que se tornou seu grande amigo.',
+    tags: ['Elfo Silvestre', 'Rastreador dos Ermos', 'Cozinheiro Excelente', 'Mastim Imponente'],
+    objetivos: [
+      'Encontrar o pai élfico que abandonou ele e a mãe',
+      'Ficar forte para rastrear e caçar o lendário Greedy Dragon',
+      'Criar um livro de receitas com ingredientes de monstros',
+      'Treinar Rudolph para ser mais obediente e menos comilão',
+    ],
+    nota: 'Ep. 01: saiu dos Tubroot com os jarros de seiva e o Rudolph pintado de vermelho.',
+  },
+  {
+    name: 'Althea',
+    epithet: 'a viajante que cuida',
+    role: 'Viajante e curandeira',
+    art: '/assets/asset-31.webp',
+    icon: '/assets/asset-32.webp',
+    alt: 'Althea de manto e capuz, com vidrinhos e ervas na bolsa',
+    caption: 'Althea, vidrinhos batendo no cinto',
+    conceito:
+      'Althea viaja pelos Vales com ervas, vidrinhos e remédios simples no cinto, parando onde alguém precisa de ajuda. É médica talentosa, capaz de aliviar a dor na hora e operar no meio do campo, e pensa mais nos outros do que nela mesma. O passado dela tem um lado criminoso que ela não conta, e um voto que ela não quebra: nada de violência, nem em pensamento. Foi com o mapa e as orientações de Rosa que ela juntou Uller e Kelvis na estrada.',
+    tags: ['Curar os doentes', 'Viajado', 'Coração de ouro', 'Médico talentoso'],
+    objetivos: [
+      'Aprender novas técnicas e receitas de remédios',
+      'Ajudar as pessoas a seguirem o melhor caminho, numa segunda chance',
+      'Ser fiel ao voto e nunca ceder a atos ou pensamentos agressivos',
+      'Salvar cada paciente, porque perder um é uma desgraça',
+    ],
+    nota: 'Ep. 01: curou o mal-estar de Kelvis com chá de boldo, contou história para as crianças dos Tubroot e deixou chá e uma mudinha plantada para a esposa de Lance.',
+  },
+  {
+    name: 'Kelvis',
+    epithet: 'o ferreiro da carroça',
+    role: 'Ferreiro itinerante',
+    art: '/assets/asset-33.webp',
+    icon: '/assets/asset-34.webp',
+    alt: 'Kelvis com o martelo de ferreiro no ombro',
+    caption: 'Kelvis, quase 1,90 m de ferreiro',
+    conceito:
+      'Kelvis puxa a própria carroça de vila em vila, consertando peças de metal com a forja que carrega junto. É forte como touro, levanta peso que dois homens não levantam e quebra coisa sem querer. Tem coração de ouro, defende os fracos e é facilmente explorado por isso. Um corvo o segue para onde ele vai, ligado à lâmina de lança herdada do pai, de um metal que ele não reconhece. A cabeça dele vive longe da bigorna: a filha desapareceu, e cada vila é uma chance de pista.',
+    tags: ['Ferreiro', 'Forte como touro', 'Coração de Ouro', 'Lança do Corvo (Herança)'],
+    objetivos: [
+      'Trabalhar de vila em vila atrás de qualquer pista sobre a filha',
+      'Não cair antes de encontrar a filha',
+      'Ajudar quem estiver perdido, para ninguém passar pela dor que ele carrega',
+      'Descobrir se o legado sombrio da linhagem tem a ver com o desaparecimento dela',
+    ],
+    nota: 'Ep. 01: armou armadilha para as crianças dos Tubroot, mostrou a lâmina do pai ao grupo e conversou a sós com Jade na despedida. Voltou triste, e ninguém ouviu o que foi dito.',
+  },
+];

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/style.css"
+        ],
+        "createdAt": "2026-12-19T00:11:39.525Z",
+        "reason": "Claude: falso positivo, .graph-legend i e o traco de 26px da legenda do grafo, nao um card"
+      }
+    ]
+  }
+}
