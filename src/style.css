@@ -876,6 +876,72 @@ main {
     border-color: rgba(217, 108, 44, 0.4);
   }
 }
+/* Carrossel da comitiva (classe posta pelo JS; sem ela, ou com movimento reduzido, vale a grade).
+   Medido no vídeo de referência: troca de 880ms, pico de velocidade aos 38% do tempo. */
+.portraits.is-carousel {
+  --troca: 0.88s cubic-bezier(0.35, 0.05, 0.5, 1);
+  grid-template-columns: minmax(0, min(340px, 78vw));
+  justify-content: center;
+  max-width: none;
+}
+.portraits.is-carousel::before {
+  content: '';
+  position: absolute;
+  inset: -8% 24%;
+  background: radial-gradient(closest-side, rgba(217, 108, 44, 0.55), transparent 100%);
+  pointer-events: none;
+}
+.portraits.is-carousel .portrait {
+  --x: 0;
+  --s: 1;
+  grid-area: 1 / 1;
+  z-index: 2;
+  transform: translateX(calc(var(--x) * 96%)) scale(var(--s));
+  transition:
+    transform var(--troca),
+    filter var(--troca),
+    opacity var(--troca),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+.portraits.is-carousel .portrait[data-slot='-1'],
+.portraits.is-carousel .portrait[data-slot='1'] {
+  --s: 0.8;
+  z-index: 1;
+  opacity: 0.85;
+  filter: brightness(0.6) saturate(0.7);
+}
+.portraits.is-carousel .portrait[data-slot='-1'] {
+  --x: -1;
+}
+.portraits.is-carousel .portrait[data-slot='1'] {
+  --x: 1;
+}
+.portraits-pause {
+  display: block;
+  margin: var(--space-5) auto 0;
+  min-height: 36px;
+  padding: 0 var(--space-4);
+  border-radius: 6px;
+  border: 1px solid rgba(237, 160, 78, 0.55);
+  background: transparent;
+  color: var(--parchment);
+  font: inherit;
+  font-size: var(--text-small);
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  transition: background-color 0.18s ease;
+}
+.portraits-pause:focus-visible {
+  outline: 2px solid var(--fire-2);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .portraits-pause:hover {
+    background: rgba(237, 160, 78, 0.18);
+  }
+}
 .closing {
   position: relative;
   padding: var(--space-10) var(--gutter);

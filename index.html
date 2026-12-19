@@ -230,8 +230,8 @@
               Vales enquanto esconde segredos e um ferreiro viajante que procura a filha.
             </p>
           </div>
-          <div class="portraits">
-            <button class="portrait reveal" data-hero="0">
+          <div class="portraits reveal" id="portraits">
+            <button class="portrait" data-hero="0">
               <span class="class-badge"><img src="/assets/asset-13.webp" alt="" /></span>
               <span class="art"
                 ><img
@@ -242,7 +242,7 @@
               <p class="epithet">o caçador que cozinha</p>
               <p class="open-hint">Abrir a folha</p>
             </button>
-            <button class="portrait reveal" data-hero="1">
+            <button class="portrait" data-hero="1">
               <span class="class-badge"><img src="/assets/asset-15.webp" alt="" /></span>
               <span class="art"
                 ><img
@@ -253,7 +253,7 @@
               <p class="epithet">a viajante que cuida</p>
               <p class="open-hint">Abrir a folha</p>
             </button>
-            <button class="portrait reveal" data-hero="2">
+            <button class="portrait" data-hero="2">
               <span class="class-badge"><img src="/assets/asset-17.webp" alt="" /></span>
               <span class="art"
                 ><img src="/assets/asset-18.webp" alt="Kelvis com o martelo de ferreiro no ombro"
@@ -263,6 +263,9 @@
               <p class="open-hint">Abrir a folha</p>
             </button>
           </div>
+          <button type="button" class="portraits-pause" id="portraits-pause" hidden>
+            Pausar movimento
+          </button>
         </section>
         <section class="closing">
           <img
