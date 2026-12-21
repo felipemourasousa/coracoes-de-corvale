@@ -1098,6 +1098,16 @@ document.querySelectorAll<HTMLElement>('[data-diary]').forEach(function (b) {
   });
 });
 
+/* o quadro inteiro do episódio abre o diário; tags e botões mantêm a ação própria */
+document.querySelectorAll<HTMLElement>('.tl-card').forEach(function (card) {
+  const btn = card.querySelector<HTMLElement>('[data-diary]');
+  if (!btn) return;
+  card.addEventListener('click', function (ev) {
+    if ((ev.target as HTMLElement).closest('button, a')) return;
+    btn.click();
+  });
+});
+
 const mapPanel = createPanel('map');
 const mapOpenBtn = elemento('map-open');
 mapOpenBtn.addEventListener('click', function () {

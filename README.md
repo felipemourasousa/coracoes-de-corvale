@@ -36,7 +36,7 @@ A pasta do Drive serve como cópia/backup do código-fonte, sem `node_modules` e
 
 1. Escrever a crônica no estilo aprovado (storytelling, sem cara de relatório) e aprovar com o Felipe capítulo a capítulo antes de subir.
 2. Adicionar os capítulos e o episódio em `src/data/episodios.ts`. A numeração das páginas continua sozinha (Ep. 01 termina na 22; Ep. 02 começa na 23).
-3. Adicionar o card do episódio na timeline em `index.html`, com o número dele no botão do diário (`data-diary="2"`).
+3. Adicionar o card do episódio na timeline em `index.html`, com o número dele no botão do diário (`data-diary="2"`). O resumo do card é escrito a partir do texto aprovado dos capítulos, não do que se lembra da sessão. O quadro inteiro abre o diário na primeira página do episódio.
 4. Atualizar personagens, NPCs e lugares só com o que a sessão revelou.
 5. `npm test`, `npm run lint`, `npm run format:check` e `npm run build` limpos, e conferência visual desktop/celular.
 
