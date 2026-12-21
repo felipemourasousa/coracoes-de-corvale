@@ -16,7 +16,7 @@ function elemento(id: string): HTMLElement {
   return el;
 }
 const MOVIMENTO_REDUZIDO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TEMPO_VIRADA_MS = 3000; // virada automática lenta e suave; arrastar segue no ritmo da mão
+const TEMPO_VIRADA_MS = 1500; // virada automática (era 3000, dobrada a pedido do Felipe); arrastar segue no ritmo da mão
 const TEMPO_VIRADA_REDUZIDA_MS = 200;
 const LARGURA_MAX_RETRATO_PX = 760;
 const ORNAMENTO =
