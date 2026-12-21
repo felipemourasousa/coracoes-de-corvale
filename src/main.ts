@@ -152,14 +152,49 @@ function heroSpreads(): Abertura[] {
       '<span class="pg-num">' +
       (i + 1) +
       '</span></div>';
-    return {
-      name: h.name,
-      leftLabel: h.name + ' · arte',
-      rightLabel: h.name,
-      left: left,
-      right: right,
-    };
-  });
+    /* página extra do Ep. 02: mesma arte à esquerda, o que mudou à direita
+       (a folha original já não comporta mais texto sem rolagem) */
+    const itens = h.ep02.itens
+      .map(function (o) {
+        return '<li>' + o + '</li>';
+      })
+      .join('');
+    const right2 =
+      '<div class="pg">' +
+      '<p class="pg-head">A comitiva · Folha ' +
+      (i + 1) +
+      ' de 3 · Episódio 02</p>' +
+      '<h3>' +
+      h.name +
+      '</h3><p class="epithet">' +
+      h.epithet +
+      '</p>' +
+      '<h4>O que mudou no Episódio 02</h4><ul>' +
+      itens +
+      '</ul>' +
+      '<p class="hand-note">' +
+      h.ep02.nota +
+      '</p>' +
+      '<span class="pg-num">' +
+      (i + 1) +
+      '</span></div>';
+    return [
+      {
+        name: h.name,
+        leftLabel: h.name + ' · arte',
+        rightLabel: h.name,
+        left: left,
+        right: right,
+      },
+      {
+        name: h.name,
+        leftLabel: h.name + ' · arte',
+        rightLabel: h.name + ' · Episódio 02',
+        left: left,
+        right: right2,
+      },
+    ];
+  }).flat();
 }
 /* Paginação do diário: a imagem aparece só na abertura do capítulo
    (esquerda, com "Capítulo N" e o título; texto à direita). A continuação
@@ -869,8 +904,10 @@ const heroBook = new FlipBook(
     minWidth: 350,
     onSpread: function (idx) {
       heroTabs.forEach(function (t, i) {
-        t.classList.toggle('active', i === idx);
-        t.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+        /* cada herói ocupa duas aberturas (folha e página do Ep. 02) */
+        const ativo = i === Math.floor(idx / 2);
+        t.classList.toggle('active', ativo);
+        t.setAttribute('aria-pressed', ativo ? 'true' : 'false');
       });
     },
   },
@@ -891,7 +928,7 @@ function openHero(i: number): void {
   goto('personagens');
   setTimeout(
     function () {
-      heroBook.goToSpread(i);
+      heroBook.goToSpread(i * 2);
     },
     MOVIMENTO_REDUZIDO ? 60 : 480,
   );
@@ -903,7 +940,7 @@ document.querySelectorAll<HTMLElement>('[data-hero]').forEach(function (b) {
 });
 heroTabs.forEach(function (t) {
   t.addEventListener('click', function () {
-    heroBook.goToSpread(parseInt(t.getAttribute('data-hero-tab')!, 10));
+    heroBook.goToSpread(parseInt(t.getAttribute('data-hero-tab')!, 10) * 2);
   });
 });
 /* ============ carrossel da comitiva ============

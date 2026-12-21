@@ -296,7 +296,7 @@
           <h2>Personagens</h2>
           <p>
             O livro da comitiva. Cada folha traz um dos três: a arte, as tags da ficha, o que ele
-            procura e uma nota do Episódio 01.
+            procura e uma nota por episódio jogado.
           </p>
         </div>
         <div class="hero-toolbar">
@@ -380,6 +380,61 @@
                       <button
                         class="btn-fire"
                         data-diary="1"
+                        aria-haspopup="dialog"
+                        aria-controls="diary-overlay"
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z" />
+                          <path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" />
+                        </svg>
+                        <span>Abrir o diário do episódio</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="tl-event" id="ep-02">
+              <button class="tl-dot" data-scrollto="ep-02" aria-label="Ir para o episódio 02">
+                <i></i>
+              </button>
+              <div class="tl-card">
+                <div class="tl-top">
+                  <div class="tl-img">
+                    <img
+                      src="/assets/asset-11.webp"
+                      alt="Praça de uma vila de telhados de palha ao entardecer, com tochas e mesa posta"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="tl-body">
+                    <p class="tl-date">Temporada 01 · Episódio 02 · 18 de dezembro de 2026</p>
+                    <h3>Quando a paz dos vales quebrou</h3>
+                    <p>
+                      Perto de Corvale, uma criatura de armadura velha sai da cevada atrás de
+                      Willow. O grupo a salva, enfrenta o medo da vila na lareira da cidade e passa
+                      a noite na cabana de Rosamund, que fala de miasma e de um ritual esquecido.
+                      Fica a decisão em aberto: seguir os rastros ou fazer o ritual.
+                    </p>
+                    <div class="ep-tags" aria-label="Quem aparece neste episódio">
+                      <button class="ep-tag" data-hero="0">Uller</button>
+                      <button class="ep-tag" data-hero="1">Althea</button>
+                      <button class="ep-tag" data-hero="2">Kelvis</button>
+                      <button class="ep-tag" data-goto="npcs">Willow</button>
+                      <button class="ep-tag" data-goto="npcs">Rosamund</button>
+                      <button class="ep-tag" data-goto="npcs">Beaks</button>
+                      <button class="ep-tag" data-goto="npcs">Aleonora</button>
+                      <button class="ep-tag" data-goto="npcs">Liafail Mackross</button>
+                      <button class="ep-tag place" data-goto="mundo">Campo de cevada</button>
+                      <button class="ep-tag place" data-goto="mundo">Vila de Corvale</button>
+                      <button class="ep-tag place" data-goto="mundo">Lareira da cidade</button>
+                      <button class="ep-tag place" data-goto="mundo">Cabana de Rosamund</button>
+                    </div>
+                    <div class="tl-actions">
+                      <button
+                        class="btn-fire"
+                        data-diary="2"
                         aria-haspopup="dialog"
                         aria-controls="diary-overlay"
                       >

@@ -67,6 +67,93 @@ export const CHAPTERS: Capitulo[] = [
   },
 ];
 
+/* Episódio 02, jogado em 18/12/2026. Texto aprovado pelo Felipe: não reescrever.
+   As ilustrações de abertura reaproveitam a arte que já existe no site, até haver arte nova. */
+export const CHAPTERS_EP02: Capitulo[] = [
+  {
+    n: 1,
+    title: 'A criatura na cevada',
+    art: urlAsset('/assets/asset-20.webp'),
+    alt: 'Estrada atravessando colinas verdes de cevada sob céu claro',
+    paras: [
+      'A lâmina ainda estava erguida quando Kelvis percebeu o perigo. Abandonou a carroça no meio da estrada, saltou a haste e correu pelo campo, gritando para Willow sair dali. A cevada alcançava sua cintura e o peito da menina. Kelvis chegou antes do golpe e se lançou contra a criatura, abraçando-a e segurando o que conseguisse.',
+      'De perto, a visão era ainda pior. A armadura antiga e enferrujada pingava uma água fétida, coberta de musgo e limo. O cheiro lembrava algo morto havia muito tempo. Kelvis sentiu o estômago embrulhar, como diante de comida apodrecida, e percebeu que aquilo não era natural. Mesmo assim, não soltou a criatura.',
+      '— Não, de novo não. Foge daqui, menina!',
+      'Uller fez um sinal para Rudolph e puxou o arco. A flecha passou por cima do mastim e atravessou a cabeça da criatura, perto demais de Kelvis. O elmo oco e enferrujado balançou antes de cair sobre a cevada. Rudolph veio logo atrás, saltando sobre o inimigo e cravando os dentes no braço que empunhava a espada. O impacto derrubou os dois no chão. Um fio de fumaça, quase um suspiro, escapou do corpo da criatura. Então, ela ficou imóvel. Dizer que estava morta era estranho, pois já parecia estar assim desde antes.',
+      'Com a criatura abatida, Althea correu até Willow, abraçou a menina e começou a afastá-la devagar, falando com uma voz calma, apesar do próprio medo.',
+      '— Pronto, pronto, Willow. A gente está aqui contigo. Ele não vai te fazer mal algum.',
+      'A menina estava em choque, incapaz de gritar, mas não havia sofrido nenhum ferimento. Quando conseguiu falar, contou que brincava naquele campo havia horas, sempre sozinha. Antes de ver a criatura, sentira algo estranho no estômago: um medo sem motivo aparente. Não era a primeira vez. Já havia sentido aquilo perto dos pântanos do sul. Sua avó costumava contar histórias sobre essas coisas, sobre criaturas do crepúsculo e presságios que nunca anunciavam nada de bom.',
+      '— Me leva para casa, tia.',
+      'Enquanto Althea cuidava da menina, Uller examinava o corpo. Os rastros deixados na cevada amassada vinham do sul. Eram nítidos ali, mas ficavam cada vez mais fracos à medida que se afastavam. O elmo caído tinha o formato da caneca que ele carregava, uma peça antiga, tomada pelo mesmo limo que cobria o restante da armadura. Os símbolos gravados nela despertaram lembranças de histórias sobre Gwyrdolin, o antigo reino que existira naquele vale antes do povo de hoje. Suas ruínas ainda se espalhavam pela região, assim como os vestígios de uma língua que poucos conheciam.',
+      'Mesmo imóvel, a criatura parecia deixar algo ao seu redor. Uma presença errada, faminta, que não havia desaparecido com a queda do corpo. Uller pegou sem pedir licença o pequeno frasco de sal que Althea carregava e desenhou um círculo ao redor da criatura, seguindo um costume que vira ser praticado certa vez.',
+      '— O mal está rondando este lugar. Precisamos sair daqui. Precisamos avisar o povo.',
+    ],
+  },
+  {
+    n: 2,
+    title: 'O conselho na lareira',
+    art: urlAsset('/assets/asset-11.webp'),
+    alt: 'Praça de uma vila de telhados de palha ao entardecer, com tochas e mesa posta',
+    paras: [
+      'Willow conduziu os três até Corvale, a vila no alto da colina para onde todas as estradas do meio do vale pareciam voltar. O sol começava a se pôr. Havia cheiro de lenha queimando e vizinhos conversando às portas de casa, mas a expressão de Willow deixava claro que alguma coisa estava errada.',
+      'Na lareira da cidade, ponto de encontro e refúgio da comunidade, a menina contou tudo de uma vez: uma criatura havia aparecido no campo, quase a matara, e aqueles três viajantes tinham conseguido salvá-la. Sua irmã mais velha a tomou nos braços, enquanto Althea pediu apenas que cuidassem dela e não a deixassem sozinha por algum tempo.',
+      'A notícia logo se espalhou pela vila. Liafail Mackross, o comerciante, levou as mãos à cabeça e começou a gritar que havia avisado a todos. As criaturas do crepúsculo tinham chegado! Em seguida, despejou sobre os presentes todas as histórias que conhecia: criaturas que saíam da escuridão, levavam criancinhas, azedavam o leite e faziam o fogo ficar azul.',
+      'Aleonora, ex-Marechal Vermelha já aposentada, não parecia disposta a alimentar o pânico. Esbelta, com uma lança sempre ao lado, propôs uma resposta mais direta: reunir uma milícia, formar grupos e seguir os rastros, eliminando qualquer criatura que encontrassem.',
+      'Beaks, o conselheiro da vila, pediu cautela. Era preciso manter a calma e decidir em conjunto, como sempre faziam em Corvale. Ninguém decidia por todos. Era assim que uma vila permanecia unida e conseguia sobreviver.',
+      'Uller, que nunca se sentira confortável em meio a multidões, achou a ideia da caçada uma loucura e fez questão de dizer isso. Para defender seu ponto de vista, chegou a disparar uma flecha na direção de Aleonora. Ela a agarrou no ar, sem demonstrar grande esforço. A confiança dela pareceu aumentar ainda mais. A do grupo, nem tanto.',
+      'Mas foi a descrição do encontro que quase colocou a vila contra os próprios salvadores. Kelvis contou que abraçar a criatura havia sido como abraçar a própria morte: seu corpo era mole como uma fruta podre, que afunda ao ser apertada, até ficar rígido de repente. Uma voz surgiu no meio da multidão, acusando os três de estarem aliados às criaturas. O murmúrio cresceu, e a desconfiança começou a tomar conta dos presentes.',
+      'Althea ergueu a voz para que todos pudessem ouvi-la. Lendas não protegiam ninguém, disse ela. O que podia protegê-los eram os fatos, e fatos era justamente o que tinham trazido. Kelvis também se manifestou, lembrando que havia consertado as ferramentas de metade daquela vila e que, naquela tarde, abraçara a morte para salvar Willow. Aos poucos, a multidão se acalmou. Beaks encerrou a reunião e mandou todos de volta para casa, com as portas trancadas. As respostas ficariam para o dia seguinte, quando houvesse luz do sol.',
+      'Antes de se dispersarem, Uller combinou um sinal com Beaks: uma fogueira de folhas verdes, preparada para produzir fumaça, e alguém de vigia olhando para o céu.',
+      'Kelvis aproveitou para conversar a sós com Aleonora. Contou o que havia deixado de fora diante da vila: a criatura estava armada, sabia lutar e não parecia ter surgido ali por acaso. Ela prometeu preparar as armas da comunidade, afiando até as foices, caso fosse necessário. Disse também que, se tivesse de morrer lutando, ao menos seria uma morte honrada. Seria a última aventura com que sempre sonhara.',
+      'Kelvis, porém, tinha outra opinião:',
+      '— Viver honrado é melhor.',
+    ],
+  },
+  {
+    n: 3,
+    title: 'A noite na cabana de Rosa',
+    art: urlAsset('/assets/asset-12.webp'),
+    alt: 'Viajante com uma tocha numa mata escura e azulada, à noite',
+    paras: [
+      'Rosamund, a sábia que todos chamavam de Rosa e que havia enviado o grupo à fazenda dos Tubroot, morava sozinha nos arredores da vila, a alguns quilômetros de distância. Ninguém achou prudente deixá-la sem aviso sobre o que estava acontecendo.',
+      'Os três pegaram uma tocha e partiram naquela mesma noite. Uller foi à frente, seguindo por um caminho entre a cevada e o mato que Althea conhecia bem. Durante o percurso, acabaram compartilhando os receios que até então guardavam para si. Althea contou que havia escondido o próprio abalo para não assustar os moradores. Gente em pânico não consegue se organizar, e ela já tinha visto aquilo acontecer. Uller também conhecia bem esse tipo de tragédia: certa vez, vira uma vila tentar se defender e acabar com todos os seus habitantes mortos pelo fogo. Esperava que a história não se repetisse.',
+      'A cabana ficava ao lado de um riacho. Lá, Rosa mexia um caldeirão sobre a fogueira como se nada de errado estivesse acontecendo no mundo. Recebeu os visitantes com sua habitual cara de poucos amigos. Mandou Uller tirar os pés grandes de perto da hortinha e afastar o cachorro dali. Depois, serviu comida, deixando uma condição bem clara: todos deveriam comer tudo o que colocasse em seus pratos.',
+      'Uller sorriu, lembrando-se da mãe.',
+      '— Tudo bem, senhora que manda.',
+      'Kelvis tentou escapar da conversa ocupando-se com o trabalho. Foi buscar lenha, mas Rosa o segurou pelo ombro. Conhecia aquele expediente: gente que se escondia no trabalho para não ter de encarar os próprios problemas. Às vezes, era melhor parar e deixar o silêncio falar.',
+      'Foi Althea quem contou o que havia acontecido, entregando a Rosamund o potinho de seiva-mel trazido dos Tubroot. A expressão tranquila que sustentara desde a vila finalmente desapareceu, e Rosa ficou séria pela primeira vez. Perguntou sobre o cheiro da criatura e sobre a erva de pântano que haviam encontrado nela. Em seguida, mandou que levassem o caldeirão para dentro.',
+      'Com a porta fechada e a tramela no lugar, Rosa revelou o nome daquilo que haviam enfrentado: miasma. Uma substância imunda dos tempos de Gwyrdolin, o antigo reino que dominara os vales. Naqueles tempos, grandes milagres haviam sido realizados, mas também muitas maldições tinham sido deixadas para trás.',
+      'O miasma corroía a carne e a alma. Podia infectar uma pessoa ou um objeto, despertando neles uma fome de que algo maligno acontecesse. Por isso, era necessário descobrir de onde a criatura havia vindo. Poderia haver outros cadáveres, animais contaminados ou alguma outra fonte daquela corrupção.',
+      'Rosa suspeitava que as proteções do vale estavam enfraquecendo. Perto dos pântanos havia uma pedra conhecida como Senhora Dolorosa, onde os praticantes dos antigos costumes realizavam um ritual para manter aquela imundície contida. Ela própria fazia o ritual todos os anos, revezando a tarefa com outra sábia que vinha da Travessia do Sul. Essa mulher havia morrido algum tempo atrás e, com os ossos cada vez mais doloridos, Rosa já não conseguia fazer o trajeto sozinha. Fazia anos, talvez uma década, desde a última vez que o ritual fora realizado.',
+      'Althea se ofereceu para aprender. Rosa apontou para a prateleira de cima, onde estava guardado um livro de capa dourada.',
+      'Mais tarde, Uller mostrou a ela o arco que havia herdado do pai. Rosa o recebeu com cuidado, passando os dedos pelas inscrições nas extremidades, que se curvavam como folhas. Acariciou a peça como quem contempla uma joia e perguntou se ele havia conhecido o pai.',
+      'Uller contou que o homem o abandonara ainda bebê, deixando o arco como presente para quando crescesse. Sua mãe, porém, sempre desconversava quando ele tentava saber mais sobre o assunto.',
+      'Rosa disse que a mãe devia ter seus motivos e que os respeitava. Ainda assim, deixou um aviso: o destino de Uller estava muito mais ligado aos antigos costumes do que ele imaginava. Talvez seu pai não fosse exatamente quem ele pensava. Depois, abraçou o rapaz com uma expressão quase de pena. Althea nunca tinha visto Rosa demonstrar tanta afeição por alguém.',
+      'Enquanto isso, Kelvis ocupava o tempo limpando os lugares altos que Rosa já não alcançava. A tarefa durou até que ela o mandasse tirar as mãos de suas coisas. Como recompensa pelo esforço, recebeu um chá especial, preparado com uma dose generosa de camomila e maracujá. Kelvis bebeu tudo de uma vez e apagou como um anjo, ainda segurando o embrulho vermelho debaixo do braço.',
+      'Antes de encerrar a noite, Rosa entregou a Uller um caderno de capa esverdeada para que começasse seu livro de receitas. Havia apenas uma condição: ele deveria anotar tudo e depois mostrar a ela. Segredos dos outros ele podia ter. Dela, não.',
+    ],
+  },
+  {
+    n: 4,
+    title: 'O livro, o ritual e a estrada',
+    art: urlAsset('/assets/asset-22.webp'),
+    alt: 'Árvore grande à beira de um lago tranquilo na mata',
+    paras: [
+      'Althea não conseguiu dormir logo. Sentou-se na cama, acendeu uma vela e começou a ler o livro de capa dourada. Continuou até que a chama estivesse quase no fim.',
+      'As páginas contavam a história de Gwyrdolin, um reino governado pelos grandes taumaturgos, os fazedores de milagres. Eles haviam travado guerras entre si, usando a magia antiga como arma, até que o próprio reino desmoronou e deixou para trás apenas ruínas. Pelo que Althea conseguiu compreender, o miasma era o resíduo de uma dessas armas, ainda presente na região. E provavelmente não era o único. Entre as páginas, encontrou também o desenho de uma insígnia igual à que havia visto na espada da criatura.',
+      'Pela manhã, Rosa já havia preparado sopa e pães, embora reclamasse de ter de cozinhar para tanta visita. Uller acordou disposto a dar início ao novo caderno. Na primeira página, escreveu: <em>Livro de receitas do Uller. Página um: receita com ovos.</em> Kelvis, por sua vez, despertou revigorado, como não se sentia havia anos.',
+      'Durante a noite, Rosa também havia ensinado o ritual a Althea. Envolvia algumas danças, palavras recitadas, queimar alguma coisa e passar ao redor. Parecia simples demais, quase sem magia aparente, mas Rosa garantia que funcionava. Era nas coisas simples que a magia se escondia, dizia ela.',
+      'A sábia também afirmara que os caminhos já estavam escritos e que o destino era inexorável. Althea discordou. Já havia acreditado nisso, mas vira o destino mudar. Acreditava em segundas chances e esperava conseguir dar uma nova oportunidade às defesas da vila.',
+      'Rosa deixou a escolha nas mãos do grupo. Eles poderiam investigar primeiro o lugar de onde a criatura viera, seguindo os rastros, ou ir diretamente até a borda dos pântanos, ao sul, para realizar o ritual. Não havia garantia de que os dois caminhos os levariam ao mesmo lugar.',
+      'Rosa se recusou a ser levada de volta à vila como se fosse uma inválida. Desejou boa viagem aos três e mandou que fossem embora. Ainda tinha muito a fazer.',
+      'No caminho de volta, durante a manhã, enquanto se aproximavam de Corvale, Althea finalmente contou o que a inquietava. Se precisassem enfrentar outra criatura, ela não conseguiria empunhar uma arma.',
+      'Os outros tentaram tranquilizá-la. Ela era a única que conhecia o ritual e, se algum dia precisasse recorrer a uma arma, significaria que os outros quatro haviam falhado: Uller, Kelvis, a gralha e Rudolph.',
+      'Kelvis, então, perguntou diretamente se aquela resistência vinha de algum arrependimento do passado. Althea respondeu que havia recebido uma segunda chance de fazer diferente e que escolhera aproveitá-la. A história completa ficaria para outro momento, quando houvesse mais tranquilidade.',
+      'E assim a sessão terminou. O grupo seguia pela estrada, com o destino ainda em aberto e uma decisão pela frente: acompanhar os rastros da criatura ou partir diretamente para o ritual na borda do pântano.',
+    ],
+  },
+];
+
 /* Episódios do diário e a numeração das páginas: cada folha de conteúdo
    (imagem de abertura, texto, fechamento) conta uma página, esquerda e
    direita separadas; capa e contracapa não têm número. A contagem é
@@ -74,6 +161,7 @@ export const CHAPTERS: Capitulo[] = [
    começa na 23. */
 export const DIARY_EPISODES: Episodio[] = [
   { n: 1, title: 'Três viajantes a caminho da seiva', chapters: CHAPTERS },
+  { n: 2, title: 'Quando a paz dos vales quebrou', chapters: CHAPTERS_EP02 },
 ];
 
 /* Momentos marcantes: fora do diário por enquanto (Felipe, 12/12/2026);
