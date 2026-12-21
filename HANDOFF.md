@@ -5,8 +5,8 @@ Atualizado em 2026-12-21, ao fechar a atualização do Episódio 02 (branch `fea
 ## Estado atual
 
 - Projeto Vite + TypeScript. Site publicado pelo GitHub Pages a cada push na `main` (ver README). Cinco áreas: Início, Personagens (livro StPageFlip), Campanha (timeline + diário em overlay), Mundo (lugares + mapa), NPCs (cards com painel de background e grafo de vínculos).
-- **Episódio 01:** 4 capítulos, páginas 1–22.
-- **Episódio 02 ("Quando a paz dos vales quebrou", jogado em 18/12/2026):** 4 capítulos, páginas **23–46** (12 aberturas). Numeração contínua, sem reset. Fim do episódio: o grupo na estrada de volta a Corvale, com a decisão em aberto entre seguir os rastros da criatura ou fazer o ritual na borda do pântano.
+- **Episódio 01:** capítulos 1–4, páginas 1–22.
+- **Episódio 02 ("Quando a paz dos vales quebrou", jogado em 18/12/2026):** capítulos **5–8**, páginas **23–46** (12 aberturas). Numeração de capítulos e páginas contínua, sem reset (o Ep. 03 começa no capítulo 9). Fim do episódio: o grupo na estrada de volta a Corvale, com a decisão em aberto entre seguir os rastros da criatura ou fazer o ritual na borda do pântano.
 - **Campanha:** a linha da timeline liga todos os episódios (calculada em `src/main.ts`). O quadro inteiro do episódio abre o diário na primeira página dele. O resumo do card é escrito a partir do texto aprovado dos capítulos (regra no README, passo 3 de "Episódio novo").
 - **Personagens:** Uller, Althea e Kelvis têm página extra do Ep. 02 (`ep02` em `src/data/personagens.ts`).
 - **NPCs (8 cards):** Rosamund (antes Rosa), Jade, Lance Tubroot, Willow, A criatura da cevada, Beaks, Aleonora e Liafail Mackross. A criatura segue sem nome, porque o jogo ainda não revelou. Sem placeholder de "novos rostos".
@@ -33,4 +33,4 @@ Sem cards gooey, sem "Fios em aberto" (volta como quadro de missões quando as m
 
 ## Próximo passo
 
-Felipe revisa o site da branch `feat/episodio-02`. Depois da aprovação: push, PR e merge na `main` (o deploy sai sozinho). Na sessão do Episódio 03: seguir o README ("Episódio novo"), com crônica aprovada capítulo a capítulo antes de subir. O Ep. 03 começa na página 47.
+Felipe revisa o site da branch `feat/episodio-02`. Depois da aprovação: push, PR e merge na `main` (o deploy sai sozinho). Na sessão do Episódio 03: seguir o README ("Episódio novo"), com crônica aprovada capítulo a capítulo antes de subir. O Ep. 03 começa na página 47 e no capítulo 9.

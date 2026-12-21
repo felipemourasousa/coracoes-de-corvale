@@ -71,7 +71,7 @@ export const CHAPTERS: Capitulo[] = [
    As ilustrações de abertura reaproveitam a arte que já existe no site, até haver arte nova. */
 export const CHAPTERS_EP02: Capitulo[] = [
   {
-    n: 1,
+    n: 5,
     title: 'A criatura na cevada',
     art: urlAsset('/assets/asset-20.webp'),
     alt: 'Estrada atravessando colinas verdes de cevada sob céu claro',
@@ -90,7 +90,7 @@ export const CHAPTERS_EP02: Capitulo[] = [
     ],
   },
   {
-    n: 2,
+    n: 6,
     title: 'O conselho na lareira',
     art: urlAsset('/assets/asset-11.webp'),
     alt: 'Praça de uma vila de telhados de palha ao entardecer, com tochas e mesa posta',
@@ -110,7 +110,7 @@ export const CHAPTERS_EP02: Capitulo[] = [
     ],
   },
   {
-    n: 3,
+    n: 7,
     title: 'A noite na cabana de Rosa',
     art: urlAsset('/assets/asset-12.webp'),
     alt: 'Viajante com uma tocha numa mata escura e azulada, à noite',
@@ -134,7 +134,7 @@ export const CHAPTERS_EP02: Capitulo[] = [
     ],
   },
   {
-    n: 4,
+    n: 8,
     title: 'O livro, o ritual e a estrada',
     art: urlAsset('/assets/asset-22.webp'),
     alt: 'Árvore grande à beira de um lago tranquilo na mata',
