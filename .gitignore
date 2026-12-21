@@ -3,3 +3,6 @@ dist/
 .DS_Store
 *.local
 .impeccable/hook.cache.json
+
+# Livro do cenário (uso privado da mesa, não distribuir)
+docs/
