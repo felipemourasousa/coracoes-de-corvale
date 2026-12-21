@@ -376,13 +376,13 @@ export const NPC_DATA: Record<string, Npc> = {
     role: 'Conselheiro de Corvale',
     bg: [
       'Beaks é o conselheiro da vila. Na lareira da cidade, enquanto Liafail gritava e Aleonora pedia uma milícia, pediu cautela: manter a calma e decidir em conjunto, como Corvale sempre fez. Ninguém decidia por todos, e era assim que a vila continuava unida.',
-      'Quando a multidão começou a desconfiar dos três, foi ele quem encerrou a reunião e mandou todos para casa de portas trancadas, deixando as respostas para o dia seguinte. Antes disso, Uller combinou com ele um sinal: uma fogueira de folhas verdes, feita para dar fumaça, com alguém de vigia olhando o céu.',
+      'Quando a multidão começou a desconfiar dos três, foi ele quem encerrou a reunião e mandou todos para casa de portas trancadas, deixando as respostas para o dia seguinte. Antes disso, Althea combinou com ele um sinal: uma fogueira de folhas verdes, feita para dar fumaça, com alguém de vigia olhando o céu.',
     ],
     mystery:
       'O que a vila decide quando amanhecer. Também não se sabe se o sinal da fogueira de folhas verdes vai ser aceso, nem por quem.',
     nodes: [
       { id: 'beaks', label: 'Beaks', initial: 'B', center: true, x: 50, y: 50 },
-      heroNode('uller', 16, 28),
+      heroNode('althea', 16, 28),
       {
         id: 'aleonora',
         label: 'Aleonora',
@@ -395,7 +395,7 @@ export const NPC_DATA: Record<string, Npc> = {
     ],
     edges: [
       {
-        a: 'uller',
+        a: 'althea',
         b: 'beaks',
         type: 'ajuda',
         label: 'sinal da fogueira',
