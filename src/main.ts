@@ -601,6 +601,8 @@ class FlipBook {
     });
     this.pf.on('changeState', (e) => {
       this.state = e.data;
+      /* o vinco central não pode ficar por cima da folha que está sendo virada */
+      this.el.classList.toggle('is-flipping', this.state === 'flipping' || this.state === 'user_fold');
       this.sync(); /* trava os controles durante a virada e solta ao fim */
       if (this.state === 'read' && this.pendingRefresh) {
         this.pendingRefresh = false;
