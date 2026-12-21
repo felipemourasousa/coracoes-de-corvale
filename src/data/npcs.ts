@@ -81,8 +81,7 @@ export const NPC_DATA: Record<string, Npc> = {
       {
         id: 'jade',
         label: 'Jade',
-        img: urlAsset('/assets/asset-38.webp'),
-        pos: '50% 50%',
+        initial: 'J',
         center: true,
         x: 50,
         y: 46,
@@ -152,8 +151,7 @@ export const NPC_DATA: Record<string, Npc> = {
       {
         id: 'jade',
         label: 'Jade',
-        img: urlAsset('/assets/asset-38.webp'),
-        pos: '50% 50%',
+        initial: 'J',
         x: 18,
         y: 76,
       },
@@ -214,7 +212,15 @@ export const NPC_DATA: Record<string, Npc> = {
     mystery:
       'De onde vem o medo sem origem que ela sentiu duas vezes, por que o campo e por que ela. A irmã mais velha ainda não tem nome na crônica.',
     nodes: [
-      { id: 'willow', label: 'Willow', initial: 'W', center: true, x: 50, y: 50 },
+      {
+        id: 'willow',
+        label: 'Willow',
+        img: urlAsset('/assets/asset-38.webp'),
+        pos: '50% 50%',
+        center: true,
+        x: 50,
+        y: 50,
+      },
       { id: 'criatura', label: 'A criatura da cevada', initial: 'C', mystery: true, x: 50, y: 12 },
       heroNode('althea', 16, 34),
       heroNode('kelvis', 84, 34),
@@ -283,7 +289,14 @@ export const NPC_DATA: Record<string, Npc> = {
         x: 50,
         y: 50,
       },
-      { id: 'willow', label: 'Willow', initial: 'W', x: 50, y: 12 },
+      {
+        id: 'willow',
+        label: 'Willow',
+        img: urlAsset('/assets/asset-38.webp'),
+        pos: '50% 50%',
+        x: 50,
+        y: 12,
+      },
       heroNode('kelvis', 14, 32),
       heroNode('uller', 86, 32),
       { id: 'rudolph', label: 'Rudolph', initial: 'R', x: 86, y: 78 },
