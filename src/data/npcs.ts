@@ -23,7 +23,15 @@ export const NPC_DATA: Record<string, Npc> = {
     mystery:
       'Como ela conhece Althea de antes, por que o destino de Uller passa pelos antigos costumes e quem seria o pai dele ficaram sem resposta. Rosamund suspeita que as proteções do vale estão enfraquecendo, e o ritual continua parado.',
     nodes: [
-      { id: 'rosa', label: 'Rosamund', initial: 'R', center: true, x: 50, y: 52 },
+      {
+        id: 'rosa',
+        label: 'Rosamund',
+        img: urlAsset('/assets/asset-41.webp'),
+        pos: '50% 50%',
+        center: true,
+        x: 50,
+        y: 52,
+      },
       heroNode('althea', 18, 36),
       heroNode('uller', 82, 26),
       heroNode('kelvis', 82, 78),
@@ -366,7 +374,14 @@ export const NPC_DATA: Record<string, Npc> = {
     nodes: [
       { id: 'beaks', label: 'Beaks', initial: 'B', center: true, x: 50, y: 50 },
       heroNode('uller', 16, 28),
-      { id: 'aleonora', label: 'Aleonora', initial: 'A', x: 84, y: 28 },
+      {
+        id: 'aleonora',
+        label: 'Aleonora',
+        img: urlAsset('/assets/asset-42.webp'),
+        pos: '50% 50%',
+        x: 84,
+        y: 28,
+      },
       { id: 'vila', label: 'Vila de Corvale', initial: 'V', x: 50, y: 88 },
     ],
     edges: [
@@ -406,7 +421,15 @@ export const NPC_DATA: Record<string, Npc> = {
     mystery:
       'O que significa ser Marechal Vermelha e o que ela fez antes de se aposentar. Também não se sabe se a milícia vai mesmo sair.',
     nodes: [
-      { id: 'aleonora', label: 'Aleonora', initial: 'A', center: true, x: 50, y: 50 },
+      {
+        id: 'aleonora',
+        label: 'Aleonora',
+        img: urlAsset('/assets/asset-42.webp'),
+        pos: '50% 50%',
+        center: true,
+        x: 50,
+        y: 50,
+      },
       heroNode('uller', 16, 28),
       heroNode('kelvis', 84, 28),
       { id: 'beaks', label: 'Beaks', initial: 'B', x: 16, y: 78 },
