@@ -229,7 +229,15 @@ export const NPC_DATA: Record<string, Npc> = {
         x: 50,
         y: 50,
       },
-      { id: 'criatura', label: 'A criatura da cevada', initial: 'C', mystery: true, x: 50, y: 12 },
+      {
+        id: 'criatura',
+        label: 'A criatura da cevada',
+        img: urlAsset('/assets/asset-44.webp'),
+        pos: '50% 50%',
+        mystery: true,
+        x: 50,
+        y: 12,
+      },
       heroNode('althea', 16, 34),
       heroNode('kelvis', 84, 34),
       heroNode('uller', 84, 80),
@@ -291,7 +299,8 @@ export const NPC_DATA: Record<string, Npc> = {
       {
         id: 'criatura',
         label: 'A criatura',
-        initial: 'C',
+        img: urlAsset('/assets/asset-44.webp'),
+        pos: '50% 50%',
         mystery: true,
         center: true,
         x: 50,
@@ -499,7 +508,15 @@ export const NPC_DATA: Record<string, Npc> = {
         x: 84,
         y: 26,
       },
-      { id: 'criatura', label: 'A criatura da cevada', initial: 'C', mystery: true, x: 84, y: 80 },
+      {
+        id: 'criatura',
+        label: 'A criatura da cevada',
+        img: urlAsset('/assets/asset-44.webp'),
+        pos: '50% 50%',
+        mystery: true,
+        x: 84,
+        y: 80,
+      },
     ],
     edges: [
       {
