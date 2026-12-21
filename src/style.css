@@ -2189,6 +2189,9 @@ html.npc-lock body {
 .place.wide {
   grid-column: 1/-1;
 }
+.place.wide .place-body p {
+  max-width: none;
+}
 .place .place-img.focus-river img {
   object-position: 50% 70%;
 }
