@@ -1789,11 +1789,9 @@ main {
 .timeline .guide {
   position: absolute;
   left: 23px;
-  top: 8px;
-  height: 120px;
   width: 2px;
   border-radius: 3px;
-  background: linear-gradient(180deg, rgba(31, 70, 54, 0.28), rgba(31, 70, 54, 0));
+  background: rgba(31, 70, 54, 0.28);
 }
 .timeline .guide-fill {
   position: absolute;

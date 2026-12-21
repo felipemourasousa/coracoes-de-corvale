@@ -1298,12 +1298,20 @@ document.querySelectorAll<HTMLElement>('.npc[data-npc]').forEach(function (card)
 /* ============ linha-guia da timeline ============ */
 const timeline = elemento('timeline');
 const guideFill = elemento('guide-fill');
+const guide = timeline.querySelector<HTMLElement>('.guide')!;
 function updateTimeline() {
   if (currentView !== 'campanha') return;
   const r = timeline.getBoundingClientRect();
   const center = window.innerHeight * 0.55;
-  let progress = (center - r.top) / Math.max(r.height, 1);
-  progress = Math.max(0, Math.min(1, progress));
+  // A linha vai do centro do primeiro ponto ao centro do último
+  const dots = timeline.querySelectorAll('.tl-dot');
+  const first = dots[0].getBoundingClientRect();
+  const last = dots[dots.length - 1].getBoundingClientRect();
+  const start = first.top + first.height / 2;
+  const length = Math.max(last.top + last.height / 2 - start, 1);
+  guide.style.top = start - r.top + 'px';
+  guide.style.height = length + 'px';
+  const progress = Math.max(0, Math.min(1, (center - start) / length));
   guideFill.style.height = progress * 100 + '%';
   document.querySelectorAll('.tl-event').forEach(function (ev) {
     const dot = ev.querySelector('.tl-dot')!;
