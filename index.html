@@ -296,7 +296,7 @@
           <h2>Personagens</h2>
           <p>
             O livro da comitiva. Cada folha traz um dos três: a arte, as tags da ficha, o que ele
-            procura e uma nota do Episódio 01.
+            procura e uma nota por episódio jogado.
           </p>
         </div>
         <div class="hero-toolbar">
@@ -394,6 +394,61 @@
                 </div>
               </div>
             </article>
+
+            <article class="tl-event" id="ep-02">
+              <button class="tl-dot" data-scrollto="ep-02" aria-label="Ir para o episódio 02">
+                <i></i>
+              </button>
+              <div class="tl-card">
+                <div class="tl-top">
+                  <div class="tl-img">
+                    <img
+                      src="/assets/asset-11.webp"
+                      alt="Praça de uma vila de telhados de palha ao entardecer, com tochas e mesa posta"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="tl-body">
+                    <p class="tl-date">Temporada 01 · Episódio 02 · 18 de dezembro de 2026</p>
+                    <h3>Quando a paz dos vales quebrou</h3>
+                    <p>
+                      Perto de Corvale, uma criatura de armadura velha sai da cevada atrás de
+                      Willow. O grupo a salva, enfrenta o medo da vila na lareira da cidade e passa
+                      a noite na cabana de Rosamund, que fala de miasma e de um ritual esquecido.
+                      Fica a decisão em aberto: seguir os rastros ou fazer o ritual.
+                    </p>
+                    <div class="ep-tags" aria-label="Quem aparece neste episódio">
+                      <button class="ep-tag" data-hero="0">Uller</button>
+                      <button class="ep-tag" data-hero="1">Althea</button>
+                      <button class="ep-tag" data-hero="2">Kelvis</button>
+                      <button class="ep-tag" data-goto="npcs">Willow</button>
+                      <button class="ep-tag" data-goto="npcs">Rosamund</button>
+                      <button class="ep-tag" data-goto="npcs">Beaks</button>
+                      <button class="ep-tag" data-goto="npcs">Aleonora</button>
+                      <button class="ep-tag" data-goto="npcs">Liafail Mackross</button>
+                      <button class="ep-tag place" data-goto="mundo">Campo de cevada</button>
+                      <button class="ep-tag place" data-goto="mundo">Vila de Corvale</button>
+                      <button class="ep-tag place" data-goto="mundo">Lareira da cidade</button>
+                      <button class="ep-tag place" data-goto="mundo">Cabana de Rosamund</button>
+                    </div>
+                    <div class="tl-actions">
+                      <button
+                        class="btn-fire"
+                        data-diary="2"
+                        aria-haspopup="dialog"
+                        aria-controls="diary-overlay"
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z" />
+                          <path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" />
+                        </svg>
+                        <span>Abrir o diário do episódio</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -410,8 +465,8 @@
           </div>
           <h2>O mundo</h2>
           <p>
-            Os lugares por onde a comitiva já passou e as histórias que já apareceram na mesa até o
-            Episódio 01.
+            Os lugares por onde a comitiva já passou, os que só foram citados e as histórias que já
+            apareceram na mesa até o Episódio 02.
           </p>
         </div>
         <div class="wrap">
@@ -431,12 +486,12 @@
                 type="button"
                 aria-haspopup="dialog"
                 aria-controls="map-overlay"
-                aria-label="Ampliar o mapa dos Vales, com o trajeto do Episódio 01 marcado"
+                aria-label="Ampliar o mapa dos Vales, com os trajetos dos Episódios 01 e 02 marcados"
               >
                 <span class="map-canvas">
                   <img
                     src="/assets/asset-26.webp"
-                    alt="Mapa ilustrado de The Dales, os Vales: montanhas, rios, florestas e aldeias ligadas por estradas pontilhadas, com Corvale ao sul e o trajeto do Episódio 01 marcado"
+                    alt="Mapa ilustrado de The Dales, os Vales: montanhas, rios, florestas e aldeias ligadas por estradas pontilhadas, com Corvale ao sul e os trajetos dos Episódios 01 e 02 marcados"
                     loading="lazy"
                     width="1200"
                     height="1855"
@@ -492,10 +547,40 @@
                         opacity=".9"
                         marker-end="url(#route-arrow-a)"
                       />
+                      <path
+                        d="M588 1322 Q642 1316 668 1272"
+                        stroke="#f6ecd2"
+                        stroke-width="7"
+                        stroke-dasharray="9 8"
+                        opacity=".45"
+                      />
+                      <path
+                        d="M684 1274 Q646 1314 592 1336"
+                        stroke="#f6ecd2"
+                        stroke-width="7"
+                        stroke-dasharray="9 8"
+                        opacity=".45"
+                      />
+                      <path
+                        d="M588 1322 Q642 1316 668 1272"
+                        stroke="#8a3c10"
+                        stroke-width="3.2"
+                        stroke-dasharray="9 8"
+                        opacity=".9"
+                        marker-end="url(#route-arrow-a)"
+                      />
+                      <path
+                        d="M684 1274 Q646 1314 592 1336"
+                        stroke="#8a3c10"
+                        stroke-width="3.2"
+                        stroke-dasharray="9 8"
+                        opacity=".9"
+                        marker-end="url(#route-arrow-a)"
+                      />
                     </g>
                     <g>
                       <path
-                        d="M580 1314 L580 1328 M497 1373 L497 1387"
+                        d="M580 1314 L580 1328 M497 1373 L497 1387 M676 1230 L676 1262"
                         stroke="#173d2c"
                         stroke-width="2.6"
                       />
@@ -559,6 +644,36 @@
                       >
                         2
                       </text>
+                      <circle
+                        cx="676"
+                        cy="1262"
+                        r="4.2"
+                        fill="#d96c2c"
+                        stroke="#f6ecd2"
+                        stroke-width="1.8"
+                      />
+                      <path
+                        d="M676 1192 L693 1211 L676 1230 L659 1211 Z"
+                        fill="#f6ecd2"
+                        stroke="#173d2c"
+                        stroke-width="3"
+                      />
+                      <path
+                        d="M676 1200 L686 1211 L676 1222 L666 1211 Z"
+                        fill="none"
+                        stroke="#d96c2c"
+                        stroke-width="1.6"
+                      />
+                      <text
+                        x="676"
+                        y="1211"
+                        text-anchor="middle"
+                        dominant-baseline="central"
+                        font-size="20"
+                        fill="#173d2c"
+                      >
+                        3
+                      </text>
                     </g>
                   </svg>
                 </span>
@@ -573,10 +688,13 @@
                 Corvale, ao sul, aparece no mapa original como Ravensdale.<span class="map-legend"
                   ><span class="leg-item"
                     ><span class="leg-num" aria-hidden="true"><i>1</i></span
-                    >Vila de Corvale — início e fim do Ep. 01</span
+                    >Vila de Corvale — início e fim dos Eps. 01 e 02</span
                   ><span class="leg-item"
                     ><span class="leg-num" aria-hidden="true"><i>2</i></span
-                    >Casa dos Tubroot — ida e volta</span
+                    >Casa dos Tubroot — ida e volta (Ep. 01)</span
+                  ><span class="leg-item"
+                    ><span class="leg-num" aria-hidden="true"><i>3</i></span
+                    >Cabana de Rosamund — ida e volta (Ep. 02)</span
                   ></span
                 >
               </figcaption>
@@ -603,28 +721,33 @@
           </div>
           <h2>Quem cruzou o caminho</h2>
           <p>
-            Rosa, Jade e Lance Tubroot, do jeito que o Episódio 01 apresentou cada um. Toque num
-            card para abrir o background e o mapa de vínculos.
+            Quem a mesa encontrou até aqui, do jeito que cada episódio apresentou. Toque num card
+            para abrir o background e o mapa de vínculos.
           </p>
         </div>
         <div class="wrap">
           <div class="npc-grid">
             <article class="npc reveal" data-npc="rosa">
-              <div class="npc-img initial" aria-hidden="true">
-                <span class="initial-medal">R</span>
+              <div class="npc-img">
+                <img
+                  src="/assets/asset-39.webp"
+                  alt="Rosamund, uma senhora de cabelo trançado e capuz azul, com bolsa de ervas e bastão, e o corvo ao fundo"
+                  loading="lazy"
+                />
               </div>
               <div class="npc-body">
-                <h3>Rosa</h3>
-                <p class="npc-role">passou o mapa e as orientações a Althea</p>
+                <h3>Rosamund</h3>
+                <p class="npc-role">a Sábia, boticária dos antigos costumes</p>
                 <dl>
                   <dt>Relação com o grupo</dt>
                   <dd>
-                    Althea chegou à estrada com o mapa dela e poucas orientações. O caminho não era
-                    claro.
+                    Enviou o grupo aos Tubroot e conhece Althea de antes. Explicou o miasma, ensinou
+                    o ritual a Althea, abraçou Uller e deu um chá a Kelvis.
                   </dd>
                   <dt>Situação</dt>
                   <dd>
-                    Não apareceu em cena. Ninguém sabe ainda o que ela quer do grupo na cidade.
+                    Na cabana ao lado do riacho, perto de Corvale. Deixou a escolha com o grupo:
+                    seguir os rastros ou fazer o ritual.
                   </dd>
                 </dl>
                 <button
@@ -632,19 +755,15 @@
                   data-npc-open="rosa"
                   aria-haspopup="dialog"
                   aria-controls="npc-overlay"
-                  aria-label="Abrir background e vínculos de Rosa"
+                  aria-label="Abrir background e vínculos de Rosamund"
                 >
                   Background e vínculos →
                 </button>
               </div>
             </article>
             <article class="npc reveal" data-npc="jade">
-              <div class="npc-img cutout">
-                <img
-                  src="/assets/asset-27.webp"
-                  alt="Jade, de tranças e mochila nas costas, olhando para o lado"
-                  loading="lazy"
-                />
+              <div class="npc-img initial" aria-hidden="true">
+                <span class="initial-medal">J</span>
               </div>
               <div class="npc-body">
                 <h3>Jade</h3>
@@ -700,27 +819,156 @@
                 </button>
               </div>
             </article>
-            <article class="npc soon reveal">
-              <div class="npc-img">
+            <article class="npc reveal" data-npc="willow">
+              <div class="npc-img cutout">
                 <img
-                  src="/assets/asset-28.webp"
-                  alt="Mata ensolarada do vale, ainda sem novos rostos"
+                  src="/assets/asset-27.webp"
+                  alt="Willow, de tranças e mochila nas costas, olhando para o lado"
                   loading="lazy"
                 />
               </div>
               <div class="npc-body">
-                <h3>Novos rostos a caminho</h3>
-                <p class="npc-role">ninguém novo desde o Episódio 01</p>
+                <h3>Willow</h3>
+                <p class="npc-role">menina de Corvale, salva no campo de cevada</p>
                 <dl>
                   <dt>Relação com o grupo</dt>
                   <dd>
-                    A cidade ainda está a alguns dias de estrada. Os próximos nomes entram aqui
-                    quando aparecerem na mesa.
+                    Brincava sozinha quando a criatura apareceu. Kelvis, Uller e Rudolph a salvaram,
+                    e Althea cuidou dela até a vila.
                   </dd>
                   <dt>Situação</dt>
-                  <dd>Esperando o Episódio 02.</dd>
+                  <dd>
+                    Em casa, com a irmã mais velha. Sentiu um medo sem motivo antes de ver a
+                    criatura.
+                  </dd>
                 </dl>
-                <button class="npc-link" data-goto="campanha">Ver a linha do tempo →</button>
+                <button
+                  class="npc-link"
+                  data-npc-open="willow"
+                  aria-haspopup="dialog"
+                  aria-controls="npc-overlay"
+                  aria-label="Abrir background e vínculos de Willow"
+                >
+                  Background e vínculos →
+                </button>
+              </div>
+            </article>
+            <article class="npc reveal" data-npc="criatura">
+              <div class="npc-img">
+                <img
+                  src="/assets/asset-43.webp"
+                  alt="Figura de elmo e armadura antigos, enferrujados e cobertos de limo, segurando uma lança num campo ao entardecer"
+                  loading="lazy"
+                />
+              </div>
+              <div class="npc-body">
+                <h3>A criatura da cevada</h3>
+                <p class="npc-role">armadura antiga que saiu do campo</p>
+                <dl>
+                  <dt>Relação com o grupo</dt>
+                  <dd>
+                    Quase matou Willow. Kelvis a abraçou, Uller a acertou com uma flecha e Rudolph
+                    mordeu o braço da espada.
+                  </dd>
+                  <dt>Situação</dt>
+                  <dd>Imóvel, dentro de um círculo de sal. O nome dela não foi revelado.</dd>
+                </dl>
+                <button
+                  class="npc-link"
+                  data-npc-open="criatura"
+                  aria-haspopup="dialog"
+                  aria-controls="npc-overlay"
+                  aria-label="Abrir background e vínculos de A criatura da cevada"
+                >
+                  Background e vínculos →
+                </button>
+              </div>
+            </article>
+            <article class="npc reveal" data-npc="beaks">
+              <div class="npc-img initial" aria-hidden="true">
+                <span class="initial-medal">B</span>
+              </div>
+              <div class="npc-body">
+                <h3>Beaks</h3>
+                <p class="npc-role">conselheiro de Corvale</p>
+                <dl>
+                  <dt>Relação com o grupo</dt>
+                  <dd>
+                    Pediu calma na lareira da cidade e combinou com Uller o sinal da fogueira de
+                    folhas verdes.
+                  </dd>
+                  <dt>Situação</dt>
+                  <dd>
+                    Mandou todos para casa de portas trancadas. As respostas ficam para o dia
+                    seguinte.
+                  </dd>
+                </dl>
+                <button
+                  class="npc-link"
+                  data-npc-open="beaks"
+                  aria-haspopup="dialog"
+                  aria-controls="npc-overlay"
+                  aria-label="Abrir background e vínculos de Beaks"
+                >
+                  Background e vínculos →
+                </button>
+              </div>
+            </article>
+            <article class="npc reveal" data-npc="aleonora">
+              <div class="npc-img">
+                <img
+                  src="/assets/asset-40.webp"
+                  alt="Aleonora, de cabelo branco e cicatriz no rosto, sentada com a espada fincada ao lado"
+                  loading="lazy"
+                />
+              </div>
+              <div class="npc-body">
+                <h3>Aleonora</h3>
+                <p class="npc-role">ex-Marechal Vermelha, aposentada</p>
+                <dl>
+                  <dt>Relação com o grupo</dt>
+                  <dd>
+                    Agarrou no ar a flecha de Uller. Kelvis contou a ela, a sós, que a criatura
+                    sabia lutar.
+                  </dd>
+                  <dt>Situação</dt>
+                  <dd>Vai preparar as armas da comunidade e propõe uma milícia.</dd>
+                </dl>
+                <button
+                  class="npc-link"
+                  data-npc-open="aleonora"
+                  aria-haspopup="dialog"
+                  aria-controls="npc-overlay"
+                  aria-label="Abrir background e vínculos de Aleonora"
+                >
+                  Background e vínculos →
+                </button>
+              </div>
+            </article>
+            <article class="npc reveal" data-npc="liafail">
+              <div class="npc-img initial" aria-hidden="true">
+                <span class="initial-medal">L</span>
+              </div>
+              <div class="npc-body">
+                <h3>Liafail Mackross</h3>
+                <p class="npc-role">comerciante de Corvale</p>
+                <dl>
+                  <dt>Relação com o grupo</dt>
+                  <dd>Gritou na lareira que tinha avisado a todos das criaturas do crepúsculo.</dd>
+                  <dt>Situação</dt>
+                  <dd>
+                    Espalhou as lendas pela vila. Ninguém confirmou que a criatura seja uma delas.
+                  </dd>
+                </dl>
+                <button
+                  class="npc-link"
+                  data-npc-open="liafail"
+                  aria-haspopup="dialog"
+                  aria-controls="npc-overlay"
+                  aria-label="Abrir background e vínculos de Liafail Mackross"
+                >
+                  Background e vínculos →
+                </button>
               </div>
             </article>
           </div>
@@ -805,7 +1053,7 @@
           <img
             class="map-full"
             src="/assets/asset-26.webp"
-            alt="Mapa ilustrado de The Dales, os Vales, em tamanho ampliado, com o trajeto do Episódio 01 marcado"
+            alt="Mapa ilustrado de The Dales, os Vales, em tamanho ampliado, com os trajetos dos Episódios 01 e 02 marcados"
             width="1200"
             height="1855"
           />
@@ -860,10 +1108,40 @@
                 opacity=".9"
                 marker-end="url(#route-arrow-b)"
               />
+              <path
+                d="M588 1322 Q642 1316 668 1272"
+                stroke="#f6ecd2"
+                stroke-width="7"
+                stroke-dasharray="9 8"
+                opacity=".45"
+              />
+              <path
+                d="M684 1274 Q646 1314 592 1336"
+                stroke="#f6ecd2"
+                stroke-width="7"
+                stroke-dasharray="9 8"
+                opacity=".45"
+              />
+              <path
+                d="M588 1322 Q642 1316 668 1272"
+                stroke="#8a3c10"
+                stroke-width="3.2"
+                stroke-dasharray="9 8"
+                opacity=".9"
+                marker-end="url(#route-arrow-b)"
+              />
+              <path
+                d="M684 1274 Q646 1314 592 1336"
+                stroke="#8a3c10"
+                stroke-width="3.2"
+                stroke-dasharray="9 8"
+                opacity=".9"
+                marker-end="url(#route-arrow-b)"
+              />
             </g>
             <g>
               <path
-                d="M580 1314 L580 1328 M497 1373 L497 1387"
+                d="M580 1314 L580 1328 M497 1373 L497 1387 M676 1230 L676 1262"
                 stroke="#173d2c"
                 stroke-width="2.6"
               />
@@ -927,16 +1205,49 @@
               >
                 2
               </text>
+              <circle
+                cx="676"
+                cy="1262"
+                r="4.2"
+                fill="#d96c2c"
+                stroke="#f6ecd2"
+                stroke-width="1.8"
+              />
+              <path
+                d="M676 1192 L693 1211 L676 1230 L659 1211 Z"
+                fill="#f6ecd2"
+                stroke="#173d2c"
+                stroke-width="3"
+              />
+              <path
+                d="M676 1200 L686 1211 L676 1222 L666 1211 Z"
+                fill="none"
+                stroke="#d96c2c"
+                stroke-width="1.6"
+              />
+              <text
+                x="676"
+                y="1211"
+                text-anchor="middle"
+                dominant-baseline="central"
+                font-size="20"
+                fill="#173d2c"
+              >
+                3
+              </text>
             </g>
           </svg>
         </div>
         <p class="map-legend map-legend-dark">
           <span class="leg-item"
             ><span class="leg-num" aria-hidden="true"><i>1</i></span
-            >Vila de Corvale — início e fim do Ep. 01</span
+            >Vila de Corvale — início e fim dos Eps. 01 e 02</span
           ><span class="leg-item"
             ><span class="leg-num" aria-hidden="true"><i>2</i></span
-            >Casa dos Tubroot — ida e volta</span
+            >Casa dos Tubroot — ida e volta (Ep. 01)</span
+          ><span class="leg-item"
+            ><span class="leg-num" aria-hidden="true"><i>3</i></span
+            >Cabana de Rosamund — ida e volta (Ep. 02)</span
           >
         </p>
       </div>
@@ -954,7 +1265,7 @@
         <div class="diary-modal-head">
           <div class="diary-head-title">
             <h3 class="diary-title" id="npc-modal-title">Rosa</h3>
-            <p class="diary-sub" id="npc-modal-sub">Episódio 01 · background e vínculos</p>
+            <p class="diary-sub" id="npc-modal-sub">Background e vínculos</p>
           </div>
           <button class="book-btn diary-close" id="npc-close" type="button">
             <svg

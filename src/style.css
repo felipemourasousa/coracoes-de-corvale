@@ -1789,11 +1789,9 @@ main {
 .timeline .guide {
   position: absolute;
   left: 23px;
-  top: 8px;
-  height: 120px;
   width: 2px;
   border-radius: 3px;
-  background: linear-gradient(180deg, rgba(31, 70, 54, 0.28), rgba(31, 70, 54, 0));
+  background: rgba(31, 70, 54, 0.28);
 }
 .timeline .guide-fill {
   position: absolute;
@@ -1842,6 +1840,7 @@ main {
   border-radius: 10px;
   box-shadow: var(--shadow);
   overflow: hidden;
+  cursor: pointer;
 }
 .tl-card .tl-top {
   display: grid;
@@ -2189,6 +2188,9 @@ html.npc-lock body {
 }
 .place.wide {
   grid-column: 1/-1;
+}
+.place.wide .place-body p {
+  max-width: none;
 }
 .place .place-img.focus-river img {
   object-position: 50% 70%;

@@ -21,6 +21,16 @@ export const HEROES: Heroi[] = [
       'Treinar Rudolph para ser mais obediente e menos comilão',
     ],
     nota: 'Ep. 01: saiu dos Tubroot com os jarros de seiva e o Rudolph pintado de vermelho.',
+    ep02: {
+      itens: [
+        'Examinou a criatura caída: rastros vindos do sul, símbolos de Gwyrdolin no elmo.',
+        'Fez o círculo de sal ao redor do corpo, seguindo um costume que já tinha visto.',
+        'Combinou com Beaks o sinal da fogueira de folhas verdes.',
+        'Ouviu de Rosa que o destino dele está ligado aos antigos costumes e que o pai talvez não seja quem ele pensa.',
+        'Ganhou o caderno de capa esverdeada e começou o livro de receitas.',
+      ],
+      nota: 'Ep. 02: o pai talvez não seja quem ele pensa.',
+    },
   },
   {
     name: 'Althea',
@@ -40,6 +50,16 @@ export const HEROES: Heroi[] = [
       'Salvar cada paciente, porque perder um é uma desgraça',
     ],
     nota: 'Ep. 01: curou o mal-estar de Kelvis com chá de boldo, contou história para as crianças dos Tubroot e deixou chá e uma mudinha plantada para a esposa de Lance.',
+    ep02: {
+      itens: [
+        'Salvou Willow e a levou para longe da criatura, falando com calma apesar do medo.',
+        'Segurou o pânico da vila com fatos, no lugar das lendas.',
+        'Entregou o potinho de seiva-mel a Rosa e contou o que tinha acontecido.',
+        'Leu o livro de capa dourada e aprendeu o ritual da Senhora Dolorosa.',
+        'Confessou que não consegue empunhar uma arma, por causa da segunda chance que recebeu.',
+      ],
+      nota: 'Ep. 02: sabe o ritual, mas não consegue empunhar uma arma.',
+    },
   },
   {
     name: 'Kelvis',
@@ -59,5 +79,15 @@ export const HEROES: Heroi[] = [
       'Descobrir se o legado sombrio da linhagem tem a ver com o desaparecimento dela',
     ],
     nota: 'Ep. 01: armou armadilha para as crianças dos Tubroot, mostrou a lâmina do pai ao grupo e conversou a sós com Jade na despedida. Voltou triste, e ninguém ouviu o que foi dito.',
+    ep02: {
+      itens: [
+        'Abraçou a criatura para salvar Willow e não a soltou.',
+        'Defendeu o grupo diante da vila, lembrando as ferramentas que consertou lá.',
+        'Conversou a sós com Aleonora e contou que a criatura sabia lutar.',
+        'Limpou os lugares altos da cabana de Rosa até ela mandar parar.',
+        'Dormiu em paz depois do chá de Rosa e acordou revigorado.',
+      ],
+      nota: 'Ep. 02: dormiu em paz depois do chá de Rosa.',
+    },
   },
 ];

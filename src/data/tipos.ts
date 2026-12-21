@@ -11,6 +11,8 @@ export interface Heroi {
   tags: string[];
   objetivos: string[];
   nota: string;
+  /* página extra do Episódio 02: itens do que mudou e nota de mão */
+  ep02: { itens: string[]; nota: string };
 }
 export interface Capitulo {
   n: number;

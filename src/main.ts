@@ -16,7 +16,7 @@ function elemento(id: string): HTMLElement {
   return el;
 }
 const MOVIMENTO_REDUZIDO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TEMPO_VIRADA_MS = 3000; // virada automática lenta e suave; arrastar segue no ritmo da mão
+const TEMPO_VIRADA_MS = 1500; // virada automática (era 3000, dobrada a pedido do Felipe); arrastar segue no ritmo da mão
 const TEMPO_VIRADA_REDUZIDA_MS = 200;
 const LARGURA_MAX_RETRATO_PX = 760;
 const ORNAMENTO =
@@ -152,14 +152,49 @@ function heroSpreads(): Abertura[] {
       '<span class="pg-num">' +
       (i + 1) +
       '</span></div>';
-    return {
-      name: h.name,
-      leftLabel: h.name + ' · arte',
-      rightLabel: h.name,
-      left: left,
-      right: right,
-    };
-  });
+    /* página extra do Ep. 02: mesma arte à esquerda, o que mudou à direita
+       (a folha original já não comporta mais texto sem rolagem) */
+    const itens = h.ep02.itens
+      .map(function (o) {
+        return '<li>' + o + '</li>';
+      })
+      .join('');
+    const right2 =
+      '<div class="pg">' +
+      '<p class="pg-head">A comitiva · Folha ' +
+      (i + 1) +
+      ' de 3 · Episódio 02</p>' +
+      '<h3>' +
+      h.name +
+      '</h3><p class="epithet">' +
+      h.epithet +
+      '</p>' +
+      '<h4>O que mudou no Episódio 02</h4><ul>' +
+      itens +
+      '</ul>' +
+      '<p class="hand-note">' +
+      h.ep02.nota +
+      '</p>' +
+      '<span class="pg-num">' +
+      (i + 1) +
+      '</span></div>';
+    return [
+      {
+        name: h.name,
+        leftLabel: h.name + ' · arte',
+        rightLabel: h.name,
+        left: left,
+        right: right,
+      },
+      {
+        name: h.name,
+        leftLabel: h.name + ' · arte',
+        rightLabel: h.name + ' · Episódio 02',
+        left: left,
+        right: right2,
+      },
+    ];
+  }).flat();
 }
 /* Paginação do diário: a imagem aparece só na abertura do capítulo
    (esquerda, com "Capítulo N" e o título; texto à direita). A continuação
@@ -869,8 +904,10 @@ const heroBook = new FlipBook(
     minWidth: 350,
     onSpread: function (idx) {
       heroTabs.forEach(function (t, i) {
-        t.classList.toggle('active', i === idx);
-        t.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+        /* cada herói ocupa duas aberturas (folha e página do Ep. 02) */
+        const ativo = i === Math.floor(idx / 2);
+        t.classList.toggle('active', ativo);
+        t.setAttribute('aria-pressed', ativo ? 'true' : 'false');
       });
     },
   },
@@ -891,7 +928,7 @@ function openHero(i: number): void {
   goto('personagens');
   setTimeout(
     function () {
-      heroBook.goToSpread(i);
+      heroBook.goToSpread(i * 2);
     },
     MOVIMENTO_REDUZIDO ? 60 : 480,
   );
@@ -903,7 +940,7 @@ document.querySelectorAll<HTMLElement>('[data-hero]').forEach(function (b) {
 });
 heroTabs.forEach(function (t) {
   t.addEventListener('click', function () {
-    heroBook.goToSpread(parseInt(t.getAttribute('data-hero-tab')!, 10));
+    heroBook.goToSpread(parseInt(t.getAttribute('data-hero-tab')!, 10) * 2);
   });
 });
 /* ============ carrossel da comitiva ============
@@ -1058,6 +1095,16 @@ function openDiary(episode: number, trigger: HTMLElement): void {
 document.querySelectorAll<HTMLElement>('[data-diary]').forEach(function (b) {
   b.addEventListener('click', function () {
     openDiary(Number(b.getAttribute('data-diary')), b);
+  });
+});
+
+/* o quadro inteiro do episódio abre o diário; tags e botões mantêm a ação própria */
+document.querySelectorAll<HTMLElement>('.tl-card').forEach(function (card) {
+  const btn = card.querySelector<HTMLElement>('[data-diary]');
+  if (!btn) return;
+  card.addEventListener('click', function (ev) {
+    if ((ev.target as HTMLElement).closest('button, a')) return;
+    btn.click();
   });
 });
 
@@ -1261,12 +1308,20 @@ document.querySelectorAll<HTMLElement>('.npc[data-npc]').forEach(function (card)
 /* ============ linha-guia da timeline ============ */
 const timeline = elemento('timeline');
 const guideFill = elemento('guide-fill');
+const guide = timeline.querySelector<HTMLElement>('.guide')!;
 function updateTimeline() {
   if (currentView !== 'campanha') return;
   const r = timeline.getBoundingClientRect();
   const center = window.innerHeight * 0.55;
-  let progress = (center - r.top) / Math.max(r.height, 1);
-  progress = Math.max(0, Math.min(1, progress));
+  // A linha vai do centro do primeiro ponto ao centro do último
+  const dots = timeline.querySelectorAll('.tl-dot');
+  const first = dots[0].getBoundingClientRect();
+  const last = dots[dots.length - 1].getBoundingClientRect();
+  const start = first.top + first.height / 2;
+  const length = Math.max(last.top + last.height / 2 - start, 1);
+  guide.style.top = start - r.top + 'px';
+  guide.style.height = length + 'px';
+  const progress = Math.max(0, Math.min(1, (center - start) / length));
   guideFill.style.height = progress * 100 + '%';
   document.querySelectorAll('.tl-event').forEach(function (ev) {
     const dot = ev.querySelector('.tl-dot')!;
