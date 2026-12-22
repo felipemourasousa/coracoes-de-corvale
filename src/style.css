@@ -1024,6 +1024,7 @@ main {
   transform: translateX(-50%);
   z-index: 12;
   pointer-events: none;
+  transition: opacity 0.12s ease;
   background: linear-gradient(
     90deg,
     transparent,
@@ -1032,6 +1033,9 @@ main {
     rgba(74, 52, 16, 0.26) 54%,
     transparent
   );
+}
+.book.is-flipping::after {
+  opacity: 0;
 }
 .book.is-portrait::after {
   display: none;

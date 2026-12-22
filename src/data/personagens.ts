@@ -25,7 +25,6 @@ export const HEROES: Heroi[] = [
       itens: [
         'Examinou a criatura caída: rastros vindos do sul, símbolos de Gwyrdolin no elmo.',
         'Fez o círculo de sal ao redor do corpo, seguindo um costume que já tinha visto.',
-        'Combinou com Beaks o sinal da fogueira de folhas verdes.',
         'Ouviu de Rosa que o destino dele está ligado aos antigos costumes e que o pai talvez não seja quem ele pensa.',
         'Ganhou o caderno de capa esverdeada e começou o livro de receitas.',
       ],
@@ -55,6 +54,7 @@ export const HEROES: Heroi[] = [
         'Salvou Willow e a levou para longe da criatura, falando com calma apesar do medo.',
         'Segurou o pânico da vila com fatos, no lugar das lendas.',
         'Entregou o potinho de seiva-mel a Rosa e contou o que tinha acontecido.',
+        'Combinou com Beaks o sinal da fogueira de folhas verdes.',
         'Leu o livro de capa dourada e aprendeu o ritual da Senhora Dolorosa.',
         'Confessou que não consegue empunhar uma arma, por causa da segunda chance que recebeu.',
       ],
