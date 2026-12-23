@@ -1,17 +1,17 @@
 # HANDOFF — Corações de Corvale
 
-Atualizado em 2026-12-23. Episódio 02 e as revisões da mesa já estão na `main`. Em andamento: branch local `feat/mapa-bestiario` (aba Mapa e aba Bestiário), com o plano aprovado e **nenhum código escrito ainda**.
+Atualizado em 2026-12-23. Episódio 02 e as revisões da mesa já estão na `main`. Em andamento: branch local `feat/mapa-bestiario` (aba Mapa e aba Bestiário), com as duas abas **construídas e testadas, sem push**: falta o Felipe aprovar os textos.
 
 ## Estado atual
 
-- Projeto Vite + TypeScript. Site publicado pelo GitHub Pages a cada push na `main` (ver README). Cinco áreas: Início, Personagens (livro StPageFlip), Campanha (timeline + diário em overlay), Mundo (lugares + mapa), NPCs (cards com painel de background e grafo de vínculos).
+- Projeto Vite + TypeScript. Site publicado pelo GitHub Pages a cada push na `main` (ver README). Sete áreas (na branch): Início, Personagens (livro StPageFlip), Campanha (timeline + diário em overlay), Mapa (pontos de `src/data/mapa.ts`), Mundo (lugares), NPCs (cards com painel de background e grafo de vínculos), Bestiário (carta que vira).
 - **Episódio 01:** capítulos 1–4, páginas 1–22. Crônica trocada pela versão revisada pelo Felipe (PR #2).
 - **Episódio 02 ("Quando a paz dos vales quebrou", jogado em 18/12/2026):** capítulos **5–8**, páginas **23–46** (12 aberturas). Numeração de capítulos e páginas contínua, sem reset (o Ep. 03 começa no capítulo 9). Fim do episódio: o grupo na estrada de volta a Corvale, com a decisão em aberto entre seguir os rastros da criatura ou fazer o ritual na borda do pântano.
 - **Campanha:** a linha da timeline liga todos os episódios (calculada em `src/main.ts`). O quadro inteiro do episódio abre o diário na primeira página dele. O resumo do card é escrito a partir do texto aprovado dos capítulos (regra no README, passo 3 de "Episódio novo").
 - **Personagens:** a arte de cada herói aparece uma vez só (1ª abertura: arte + ficha). A 2ª abertura tem "O que mudou no Episódio 02" à esquerda e uma página em branco à direita, à espera do Ep. 03. Montagem em `heroSpreads()` (`src/main.ts`); dados em `ep02` de `src/data/personagens.ts`. Episódio novo ainda pede mexer no código para ocupar a página em branco e criar as aberturas seguintes.
 - **Sinal da fogueira de folhas verdes:** quem combinou com Beaks foi a Althea (corrigido na crônica do cap. 6, no card/grafo do Beaks e nas notas dos heróis).
 - **Virada de página:** a sombra do vinco central some enquanto a folha vira (classe `is-flipping`), para a folha não ficar por baixo dela.
-- **NPCs (8 cards):** Rosamund (antes Rosa), Jade, Lance Tubroot, Willow, A criatura da cevada, Beaks, Aleonora e Liafail Mackross. A criatura ainda aparece sem nome no site; em 23/12/2026 o Felipe decidiu usar o nome oficial, Waken Sentry (ver "Em andamento"). Sem placeholder de "novos rostos".
+- **NPCs (7 cards; a criatura foi para o Bestiário):** Rosamund (antes Rosa), Jade, Lance Tubroot, Willow, A criatura da cevada, Beaks, Aleonora e Liafail Mackross. A criatura usa o nome oficial, Waken Sentry (decisão do Felipe em 23/12/2026). Sem placeholder de "novos rostos".
 - **Mundo:** lugares visitados no Ep. 02 (campo de cevada, vila de Corvale, lareira da cidade, cabana de Rosamund), três lugares citados e não visitados (pântanos do sul, Senhora Dolorosa, Travessia do Sul) e a história de Gwyrdolin no card "O que o vale conta". Mapa com marcador 3 (cabana de Rosamund, a nordeste de Corvale) e rota de ida e volta do Ep. 02, no mapa da página e no ampliado.
 - Conteúdo em `src/data/` (episodios, personagens, npcs, lugares); `src/main.ts` é só lógica. Assets em `public/assets/` como `asset-NN`.
 - Arte nova: `asset-39`/`41` (Rosamund, card e rosto), `asset-40`/`42` (Aleonora), `asset-43`/`44` (criatura). A Jade está sem imagem por enquanto (a que estava no card era da Willow).
@@ -36,15 +36,13 @@ Imagens limpas em `docs/_carta-waken-sentry/` (`frente.png` e `verso.png`, 636×
 
 ### Tarefas
 
-- [ ] Navegação: `VIEWS`, botões e seções `view-mapa` e `view-bestiario`; menu deslizante no celular; conferir também 821–1100px, onde sete botões podem não caber.
-- [ ] Diário: `openDiary` só conhece episódio. Guardar a página de cada capítulo (por `ch.n`) em `diarySpreads()`, ao lado de `PAGINA_DO_EPISODIO`.
-- [ ] Mapa: hoje ele inteiro fica dentro de `<button id="map-open">` e o SVG é `aria-hidden`. Separar o "Ampliar" e pôr os pontos como botões irmãos, em % do viewBox 1200×1855.
-- [ ] Teste: todo capítulo e NPC citado num ponto do mapa existe nos dados.
-- [ ] Bestiário: manter a chave `criatura` em `NPC_DATA` (painel e grafos usam). "Relação com o grupo" e "Situação" só existem no card do `index.html`; levar para o verso antes de remover. Botão de girar e botão de background são irmãos, nunca um dentro do outro; face escondida com `inert`; zoom no elemento de fora e giro no de dentro; respeitar `prefers-reduced-motion`.
-- [ ] Nome: trocar "A criatura da cevada" por Waken Sentry no título e nos rótulos dos grafos (`npcs.ts`) e tirar as frases que dizem que o nome não foi revelado (`npcs.ts`, `mystery`; `index.html`, "Situação"). A crônica aprovada fica como está.
-- [ ] Textos com a skill redator-corvale: três resumos do mapa e o verso da carta. Conferir na crônica quais capítulos e NPCs cabem em cada ponto, sem forçar. **O Felipe aprova antes de subir.**
-- [ ] README (áreas e passos de "Episódio novo"), DESIGN.md ("Áreas") e este arquivo.
-- [ ] `npm test`, lint, format:check, build e conferência no computador e no celular.
+- [x] Navegação, menu deslizante no celular e menu compacto entre 821 e 1150px.
+- [x] Diário abre direto no capítulo.
+- [x] Mapa com pontos, quadro do trecho e teste de capítulos/NPCs.
+- [x] Bestiário com a carta (`asset-52` frente, `asset-53` verso) e nome Waken Sentry.
+- [x] README e DESIGN.md.
+- [x] `npm test`, type-check, lint e format nos arquivos do projeto, build e conferência em 320, 375, 821, 1000 e 1280px.
+- [ ] **Felipe aprovar os três resumos do mapa e o texto do verso da carta.** Depois: push e PR.
 
 ## Decisões que não reabrir sem o Felipe pedir
 
@@ -67,4 +65,4 @@ Sem cards gooey, sem "Fios em aberto" (volta como quadro de missões quando as m
 
 ## Próximo passo
 
-Construir o que está em "Em andamento", na branch `feat/mapa-bestiario`, começando pela navegação. Depois, na sessão do Episódio 03: seguir o README ("Episódio novo"), com crônica aprovada capítulo a capítulo antes de subir. O Ep. 03 começa na página 47 e no capítulo 9.
+Com a aprovação dos textos, subir a branch `feat/mapa-bestiario` e abrir o PR. Depois, na sessão do Episódio 03: seguir o README ("Episódio novo"), com crônica aprovada capítulo a capítulo antes de subir. O Ep. 03 começa na página 47 e no capítulo 9.

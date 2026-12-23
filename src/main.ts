@@ -6,6 +6,7 @@ import { HEROES } from './data/personagens';
 import { DIARY_EPISODES } from './data/episodios';
 import { NPC_DATA, TYPE_LABEL } from './data/npcs';
 import { LUGARES } from './data/lugares';
+import { PONTOS_DO_MAPA, type PontoDoMapa } from './data/mapa';
 import { cabecalhoEpisodio, emAberturas } from './paginas';
 import { atravessaCentro, slotDe } from './carrossel';
 import { urlAsset } from './assets';
@@ -347,6 +348,7 @@ function sceneLeft(art: string, alt: string, kicker: string, title: string, side
 }
 /* página em que cada episódio abre, preenchida na montagem do diário */
 const PAGINA_DO_EPISODIO: Record<number, number> = {};
+const PAGINA_DO_CAPITULO: Record<number, number> = {};
 function diarySpreads(): Abertura[] {
   /* monta a sequência de páginas do diário em fluxo contínuo: imagem de
      abertura do capítulo, páginas de texto cheias, próximo capítulo.
@@ -359,6 +361,7 @@ function diarySpreads(): Abertura[] {
     PAGINA_DO_EPISODIO[ep.n] = pages.length + 1;
     ep.chapters.forEach(function (ch) {
       const name = 'Capítulo ' + ch.n;
+      PAGINA_DO_CAPITULO[ch.n] = pages.length + 1;
       pages.push({
         kind: 'image',
         name: name,
@@ -609,7 +612,10 @@ class FlipBook {
     this.pf.on('changeState', (e) => {
       this.state = e.data;
       /* o vinco central não pode ficar por cima da folha que está sendo virada */
-      this.el.classList.toggle('is-flipping', this.state === 'flipping' || this.state === 'user_fold');
+      this.el.classList.toggle(
+        'is-flipping',
+        this.state === 'flipping' || this.state === 'user_fold',
+      );
       this.sync(); /* trava os controles durante a virada e solta ao fim */
       if (this.state === 'read' && this.pendingRefresh) {
         this.pendingRefresh = false;
@@ -736,7 +742,7 @@ class FlipBook {
 }
 
 /* ============ navegação entre áreas ============ */
-const VIEWS = ['inicio', 'personagens', 'campanha', 'mundo', 'npcs'];
+const VIEWS = ['inicio', 'personagens', 'campanha', 'mapa', 'mundo', 'npcs', 'bestiario'];
 let currentView = 'inicio';
 const navIndicator = elemento('nav-indicator');
 const navButtons = document.querySelectorAll<HTMLElement>('nav button[data-goto]');
@@ -754,6 +760,9 @@ function moveIndicator(view: string, animate: boolean): void {
   navIndicator.style.width = btn.offsetWidth + 'px';
   navIndicator.style.transform = 'translateX(' + btn.offsetLeft + 'px)';
   navIndicator.classList.add('ready');
+  /* no celular o menu desliza: traz o item atual para o meio */
+  const nav = btn.parentElement!;
+  nav.scrollLeft = btn.offsetLeft - (nav.clientWidth - btn.offsetWidth) / 2;
   if (!animate) {
     void navIndicator.offsetWidth;
     navIndicator.classList.remove('no-trans');
@@ -1089,13 +1098,13 @@ function createPanel(name: string) {
   return { open, close };
 }
 
-/* o diário abre direto no episódio do botão, sem passar pela capa */
+/* o diário abre direto na página pedida, sem passar pela capa */
 const diaryPanel = createPanel('diary');
-function openDiary(episode: number, trigger: HTMLElement): void {
+function openDiary(page: number, trigger: HTMLElement): void {
   diaryPanel.open(trigger);
   const refresh = () => diaryBook.refresh();
   refresh();
-  diaryBook.jumpToPage(PAGINA_DO_EPISODIO[episode]);
+  diaryBook.jumpToPage(page);
   /* mede de novo com o overlay assentado e as fontes prontas: na primeira
      abertura a folha pode nascer pequena */
   setTimeout(refresh, 380);
@@ -1103,7 +1112,7 @@ function openDiary(episode: number, trigger: HTMLElement): void {
 }
 document.querySelectorAll<HTMLElement>('[data-diary]').forEach(function (b) {
   b.addEventListener('click', function () {
-    openDiary(Number(b.getAttribute('data-diary')), b);
+    openDiary(PAGINA_DO_EPISODIO[Number(b.getAttribute('data-diary'))], b);
   });
 });
 
@@ -1121,6 +1130,91 @@ const mapPanel = createPanel('map');
 const mapOpenBtn = elemento('map-open');
 mapOpenBtn.addEventListener('click', function () {
   mapPanel.open(mapOpenBtn);
+});
+
+/* ============ mapa: pontos com resumo do trecho ============
+   Passar o mouse mostra o ponto; clicar ou tocar fixa, e aí o hover em
+   outro ponto é só uma espiada que volta ao fixado. */
+const mapInfo = elemento('map-info');
+let pontoFixado: PontoDoMapa | null = null;
+let pontoNaTela: PontoDoMapa | null = null;
+
+function mostrarPonto(ponto: PontoDoMapa): void {
+  /* redesenhar o mesmo ponto tiraria o foco de um botão do quadro */
+  if (ponto === pontoNaTela) return;
+  pontoNaTela = ponto;
+  const folhas = ponto.npcs
+    .map((chave) => '<li>' + NPC_DATA[chave].title.split(',')[0] + '</li>')
+    .join('');
+  const botoes = ponto.capitulos
+    .map((n) => '<button type="button" data-capitulo="' + n + '">Ler o capítulo ' + n + '</button>')
+    .join('');
+  mapInfo.innerHTML =
+    '<p class="map-info-num">Ponto ' +
+    ponto.n +
+    '</p><h3>' +
+    ponto.titulo +
+    '</h3><p>' +
+    ponto.resumo +
+    '</p><ul class="map-npcs" aria-label="NPCs do trecho">' +
+    folhas +
+    '</ul><div class="map-chapters">' +
+    botoes +
+    '</div>';
+  document.querySelectorAll<HTMLElement>('.map-point').forEach(function (b) {
+    b.classList.toggle('on', Number(b.dataset.ponto) === ponto.n);
+  });
+}
+function fixarPonto(ponto: PontoDoMapa): void {
+  pontoFixado = ponto;
+  mostrarPonto(ponto);
+  document.querySelectorAll<HTMLElement>('[data-ponto]').forEach(function (b) {
+    b.setAttribute('aria-pressed', String(Number(b.dataset.ponto) === ponto.n));
+  });
+  mapInfo.scrollIntoView({ block: 'nearest', behavior: MOVIMENTO_REDUZIDO ? 'auto' : 'smooth' });
+}
+PONTOS_DO_MAPA.forEach(function (ponto) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'map-point';
+  b.dataset.ponto = String(ponto.n);
+  b.style.left = (ponto.x / 1200) * 100 + '%';
+  b.style.top = (ponto.y / 1855) * 100 + '%';
+  b.setAttribute('aria-label', 'Ponto ' + ponto.n + ': ' + ponto.titulo);
+  b.setAttribute('aria-pressed', 'false');
+  b.addEventListener('mouseenter', () => mostrarPonto(ponto));
+  b.addEventListener('mouseleave', () => pontoFixado && mostrarPonto(pontoFixado));
+  b.addEventListener('focus', () => pontoFixado || mostrarPonto(ponto));
+  b.addEventListener('click', () => fixarPonto(ponto));
+  elemento('map-stage').appendChild(b);
+});
+document.querySelectorAll<HTMLElement>('.leg-item[data-ponto]').forEach(function (b) {
+  const ponto = PONTOS_DO_MAPA.find((p) => p.n === Number(b.dataset.ponto))!;
+  b.setAttribute('aria-pressed', 'false');
+  b.addEventListener('click', () => fixarPonto(ponto));
+});
+mapInfo.addEventListener('click', function (ev) {
+  const b = (ev.target as Element).closest<HTMLElement>('[data-capitulo]');
+  if (b) openDiary(PAGINA_DO_CAPITULO[Number(b.dataset.capitulo)], b);
+});
+mostrarPonto(PONTOS_DO_MAPA[0]);
+
+/* ============ bestiário: virar a carta ============ */
+document.querySelectorAll<HTMLElement>('.beast').forEach(function (carta) {
+  const flip = carta.querySelector<HTMLElement>('.beast-flip')!;
+  const frente = carta.querySelector<HTMLElement>('.beast-front')!;
+  const verso = carta.querySelector<HTMLElement>('.beast-back')!;
+  carta.querySelectorAll<HTMLElement>('.beast-turn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      const virada = flip.classList.toggle('flipped');
+      /* a face escondida sai do teclado e do leitor de tela */
+      frente.toggleAttribute('inert', virada);
+      verso.toggleAttribute('inert', !virada);
+      (virada ? verso : frente)
+        .querySelector<HTMLElement>('.beast-turn')!
+        .focus({ preventScroll: true });
+    });
+  });
 });
 
 /* ============ NPC: background e mapa de vinculos (overlay) ============

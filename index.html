@@ -25,8 +25,10 @@
           <button data-goto="inicio" class="active">Início</button>
           <button data-goto="personagens">Personagens</button>
           <button data-goto="campanha">Campanha</button>
+          <button data-goto="mapa">Mapa</button>
           <button data-goto="mundo">Mundo</button>
           <button data-goto="npcs">NPCs</button>
+          <button data-goto="bestiario">Bestiário</button>
           <span class="nav-indicator" id="nav-indicator" aria-hidden="true"><i></i></span>
         </nav>
       </div>
@@ -453,6 +455,258 @@
         </div>
       </section>
 
+      <!-- ================= MAPA ================= -->
+      <section class="view view-mapa" id="view-mapa" aria-label="Mapa">
+        <div class="section-head">
+          <div class="ornament" aria-hidden="true">
+            <svg viewBox="0 0 44 18" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="16" y="3" width="12" height="12" transform="rotate(45 22 9)" />
+              <circle cx="22" cy="9" r="2.2" fill="currentColor" stroke="none" />
+              <path d="M0 9h12M32 9h12" />
+            </svg>
+          </div>
+          <h2>O mapa dos Vales</h2>
+          <p>
+            Os Vales são uma região montanhosa e isolada, de aldeias e fazendas entre pastagens,
+            cevada dourada e florestas densas. Corvale é um dos seus vales, ao sul.
+          </p>
+        </div>
+        <div class="wrap">
+          <div class="map-panel reveal">
+            <div class="map-layout">
+              <figure class="map-figure">
+                <div class="map-stage" id="map-stage">
+                  <span class="map-canvas">
+                    <img
+                      src="/assets/asset-26.webp"
+                      alt="Mapa ilustrado de The Dales, os Vales: montanhas, rios, florestas e aldeias ligadas por estradas pontilhadas, com Corvale ao sul e os trajetos dos Episódios 01 e 02 marcados"
+                      loading="lazy"
+                      width="1200"
+                      height="1855"
+                    />
+                    <svg
+                      class="map-route"
+                      viewBox="0 0 1200 1855"
+                      preserveAspectRatio="xMidYMid meet"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <defs>
+                        <marker
+                          id="route-arrow-a"
+                          viewBox="0 0 10 10"
+                          refX="8"
+                          refY="5"
+                          markerWidth="5.2"
+                          markerHeight="5.2"
+                          orient="auto-start-reverse"
+                        >
+                          <path d="M0 0L10 5L0 10z" fill="#8a3c10" />
+                        </marker>
+                      </defs>
+                      <g fill="none" stroke-linecap="round">
+                        <path
+                          d="M578 1334 Q532 1344 504 1376"
+                          stroke="#f6ecd2"
+                          stroke-width="7"
+                          stroke-dasharray="9 8"
+                          opacity=".45"
+                        />
+                        <path
+                          d="M506 1398 Q542 1406 560 1338"
+                          stroke="#f6ecd2"
+                          stroke-width="7"
+                          stroke-dasharray="9 8"
+                          opacity=".45"
+                        />
+                        <path
+                          d="M578 1334 Q532 1344 504 1376"
+                          stroke="#8a3c10"
+                          stroke-width="3.2"
+                          stroke-dasharray="9 8"
+                          opacity=".9"
+                          marker-end="url(#route-arrow-a)"
+                        />
+                        <path
+                          d="M506 1398 Q542 1406 560 1338"
+                          stroke="#8a3c10"
+                          stroke-width="3.2"
+                          stroke-dasharray="9 8"
+                          opacity=".9"
+                          marker-end="url(#route-arrow-a)"
+                        />
+                        <path
+                          d="M588 1322 Q642 1316 668 1272"
+                          stroke="#f6ecd2"
+                          stroke-width="7"
+                          stroke-dasharray="9 8"
+                          opacity=".45"
+                        />
+                        <path
+                          d="M684 1274 Q646 1314 592 1336"
+                          stroke="#f6ecd2"
+                          stroke-width="7"
+                          stroke-dasharray="9 8"
+                          opacity=".45"
+                        />
+                        <path
+                          d="M588 1322 Q642 1316 668 1272"
+                          stroke="#8a3c10"
+                          stroke-width="3.2"
+                          stroke-dasharray="9 8"
+                          opacity=".9"
+                          marker-end="url(#route-arrow-a)"
+                        />
+                        <path
+                          d="M684 1274 Q646 1314 592 1336"
+                          stroke="#8a3c10"
+                          stroke-width="3.2"
+                          stroke-dasharray="9 8"
+                          opacity=".9"
+                          marker-end="url(#route-arrow-a)"
+                        />
+                      </g>
+                      <g>
+                        <path
+                          d="M580 1314 L580 1328 M497 1373 L497 1387 M676 1230 L676 1262"
+                          stroke="#173d2c"
+                          stroke-width="2.6"
+                        />
+                        <circle
+                          cx="580"
+                          cy="1328"
+                          r="4.2"
+                          fill="#d96c2c"
+                          stroke="#f6ecd2"
+                          stroke-width="1.8"
+                        />
+                        <circle
+                          cx="497"
+                          cy="1387"
+                          r="4.2"
+                          fill="#d96c2c"
+                          stroke="#f6ecd2"
+                          stroke-width="1.8"
+                        />
+                        <path
+                          d="M580 1277 L597 1296 L580 1315 L563 1296 Z"
+                          fill="#f6ecd2"
+                          stroke="#173d2c"
+                          stroke-width="3"
+                        />
+                        <path
+                          d="M580 1285 L590 1296 L580 1307 L570 1296 Z"
+                          fill="none"
+                          stroke="#d96c2c"
+                          stroke-width="1.6"
+                        />
+                        <text
+                          x="580"
+                          y="1296"
+                          text-anchor="middle"
+                          dominant-baseline="central"
+                          font-size="20"
+                          fill="#173d2c"
+                        >
+                          1
+                        </text>
+                        <path
+                          d="M497 1336 L514 1355 L497 1374 L480 1355 Z"
+                          fill="#f6ecd2"
+                          stroke="#173d2c"
+                          stroke-width="3"
+                        />
+                        <path
+                          d="M497 1344 L507 1355 L497 1366 L487 1355 Z"
+                          fill="none"
+                          stroke="#d96c2c"
+                          stroke-width="1.6"
+                        />
+                        <text
+                          x="497"
+                          y="1355"
+                          text-anchor="middle"
+                          dominant-baseline="central"
+                          font-size="20"
+                          fill="#173d2c"
+                        >
+                          2
+                        </text>
+                        <circle
+                          cx="676"
+                          cy="1262"
+                          r="4.2"
+                          fill="#d96c2c"
+                          stroke="#f6ecd2"
+                          stroke-width="1.8"
+                        />
+                        <path
+                          d="M676 1192 L693 1211 L676 1230 L659 1211 Z"
+                          fill="#f6ecd2"
+                          stroke="#173d2c"
+                          stroke-width="3"
+                        />
+                        <path
+                          d="M676 1200 L686 1211 L676 1222 L666 1211 Z"
+                          fill="none"
+                          stroke="#d96c2c"
+                          stroke-width="1.6"
+                        />
+                        <text
+                          x="676"
+                          y="1211"
+                          text-anchor="middle"
+                          dominant-baseline="central"
+                          font-size="20"
+                          fill="#173d2c"
+                        >
+                          3
+                        </text>
+                      </g>
+                    </svg>
+                  </span>
+                  <button
+                    class="map-zoom"
+                    id="map-open"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-controls="map-overlay"
+                    aria-label="Ampliar o mapa dos Vales"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <circle cx="10.5" cy="10.5" r="6.5" />
+                      <path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" /></svg
+                    >Ampliar
+                  </button>
+                  <!-- pontos renderizados de src/data/mapa.ts -->
+                </div>
+                <figcaption>
+                  Corvale, ao sul, aparece no mapa original como Ravensdale.<span class="map-legend"
+                    ><button class="leg-item" type="button" data-ponto="1">
+                      <span class="leg-num" aria-hidden="true"><i>1</i></span
+                      >Vila de Corvale — início e fim dos Eps. 01 e 02</button
+                    ><button class="leg-item" type="button" data-ponto="2">
+                      <span class="leg-num" aria-hidden="true"><i>2</i></span
+                      >Casa dos Tubroot — ida e volta (Ep. 01)</button
+                    ><button class="leg-item" type="button" data-ponto="3">
+                      <span class="leg-num" aria-hidden="true"><i>3</i></span
+                      >Cabana de Rosamund — ida e volta (Ep. 02)
+                    </button></span
+                  >
+                </figcaption>
+              </figure>
+              <aside class="map-info" id="map-info" aria-live="polite"></aside>
+            </div>
+            <blockquote class="map-quote">
+              <span class="map-quote-text"
+                >“Aqui, no abraço acolhedor deles, você nunca está perdido, nunca está
+                sozinho.”</span
+              ><cite>Hearts of Ravensdale, p. 24</cite>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
       <!-- ================= MUNDO ================= -->
       <section class="view view-mundo" id="view-mundo" aria-label="Mundo">
         <div class="section-head">
@@ -472,239 +726,6 @@
         <div class="wrap">
           <div class="places">
             <!-- cards renderizados de src/data/lugares.ts -->
-          </div>
-          <div class="map-panel reveal">
-            <h3>O mapa dos Vales</h3>
-            <p>
-              Os Vales são uma região montanhosa e isolada, de aldeias e fazendas entre pastagens,
-              cevada dourada e florestas densas. Corvale é um dos seus vales, ao sul.
-            </p>
-            <figure class="map-figure">
-              <button
-                class="map-open"
-                id="map-open"
-                type="button"
-                aria-haspopup="dialog"
-                aria-controls="map-overlay"
-                aria-label="Ampliar o mapa dos Vales, com os trajetos dos Episódios 01 e 02 marcados"
-              >
-                <span class="map-canvas">
-                  <img
-                    src="/assets/asset-26.webp"
-                    alt="Mapa ilustrado de The Dales, os Vales: montanhas, rios, florestas e aldeias ligadas por estradas pontilhadas, com Corvale ao sul e os trajetos dos Episódios 01 e 02 marcados"
-                    loading="lazy"
-                    width="1200"
-                    height="1855"
-                  />
-                  <svg
-                    class="map-route"
-                    viewBox="0 0 1200 1855"
-                    preserveAspectRatio="xMidYMid meet"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <defs>
-                      <marker
-                        id="route-arrow-a"
-                        viewBox="0 0 10 10"
-                        refX="8"
-                        refY="5"
-                        markerWidth="5.2"
-                        markerHeight="5.2"
-                        orient="auto-start-reverse"
-                      >
-                        <path d="M0 0L10 5L0 10z" fill="#8a3c10" />
-                      </marker>
-                    </defs>
-                    <g fill="none" stroke-linecap="round">
-                      <path
-                        d="M578 1334 Q532 1344 504 1376"
-                        stroke="#f6ecd2"
-                        stroke-width="7"
-                        stroke-dasharray="9 8"
-                        opacity=".45"
-                      />
-                      <path
-                        d="M506 1398 Q542 1406 560 1338"
-                        stroke="#f6ecd2"
-                        stroke-width="7"
-                        stroke-dasharray="9 8"
-                        opacity=".45"
-                      />
-                      <path
-                        d="M578 1334 Q532 1344 504 1376"
-                        stroke="#8a3c10"
-                        stroke-width="3.2"
-                        stroke-dasharray="9 8"
-                        opacity=".9"
-                        marker-end="url(#route-arrow-a)"
-                      />
-                      <path
-                        d="M506 1398 Q542 1406 560 1338"
-                        stroke="#8a3c10"
-                        stroke-width="3.2"
-                        stroke-dasharray="9 8"
-                        opacity=".9"
-                        marker-end="url(#route-arrow-a)"
-                      />
-                      <path
-                        d="M588 1322 Q642 1316 668 1272"
-                        stroke="#f6ecd2"
-                        stroke-width="7"
-                        stroke-dasharray="9 8"
-                        opacity=".45"
-                      />
-                      <path
-                        d="M684 1274 Q646 1314 592 1336"
-                        stroke="#f6ecd2"
-                        stroke-width="7"
-                        stroke-dasharray="9 8"
-                        opacity=".45"
-                      />
-                      <path
-                        d="M588 1322 Q642 1316 668 1272"
-                        stroke="#8a3c10"
-                        stroke-width="3.2"
-                        stroke-dasharray="9 8"
-                        opacity=".9"
-                        marker-end="url(#route-arrow-a)"
-                      />
-                      <path
-                        d="M684 1274 Q646 1314 592 1336"
-                        stroke="#8a3c10"
-                        stroke-width="3.2"
-                        stroke-dasharray="9 8"
-                        opacity=".9"
-                        marker-end="url(#route-arrow-a)"
-                      />
-                    </g>
-                    <g>
-                      <path
-                        d="M580 1314 L580 1328 M497 1373 L497 1387 M676 1230 L676 1262"
-                        stroke="#173d2c"
-                        stroke-width="2.6"
-                      />
-                      <circle
-                        cx="580"
-                        cy="1328"
-                        r="4.2"
-                        fill="#d96c2c"
-                        stroke="#f6ecd2"
-                        stroke-width="1.8"
-                      />
-                      <circle
-                        cx="497"
-                        cy="1387"
-                        r="4.2"
-                        fill="#d96c2c"
-                        stroke="#f6ecd2"
-                        stroke-width="1.8"
-                      />
-                      <path
-                        d="M580 1277 L597 1296 L580 1315 L563 1296 Z"
-                        fill="#f6ecd2"
-                        stroke="#173d2c"
-                        stroke-width="3"
-                      />
-                      <path
-                        d="M580 1285 L590 1296 L580 1307 L570 1296 Z"
-                        fill="none"
-                        stroke="#d96c2c"
-                        stroke-width="1.6"
-                      />
-                      <text
-                        x="580"
-                        y="1296"
-                        text-anchor="middle"
-                        dominant-baseline="central"
-                        font-size="20"
-                        fill="#173d2c"
-                      >
-                        1
-                      </text>
-                      <path
-                        d="M497 1336 L514 1355 L497 1374 L480 1355 Z"
-                        fill="#f6ecd2"
-                        stroke="#173d2c"
-                        stroke-width="3"
-                      />
-                      <path
-                        d="M497 1344 L507 1355 L497 1366 L487 1355 Z"
-                        fill="none"
-                        stroke="#d96c2c"
-                        stroke-width="1.6"
-                      />
-                      <text
-                        x="497"
-                        y="1355"
-                        text-anchor="middle"
-                        dominant-baseline="central"
-                        font-size="20"
-                        fill="#173d2c"
-                      >
-                        2
-                      </text>
-                      <circle
-                        cx="676"
-                        cy="1262"
-                        r="4.2"
-                        fill="#d96c2c"
-                        stroke="#f6ecd2"
-                        stroke-width="1.8"
-                      />
-                      <path
-                        d="M676 1192 L693 1211 L676 1230 L659 1211 Z"
-                        fill="#f6ecd2"
-                        stroke="#173d2c"
-                        stroke-width="3"
-                      />
-                      <path
-                        d="M676 1200 L686 1211 L676 1222 L666 1211 Z"
-                        fill="none"
-                        stroke="#d96c2c"
-                        stroke-width="1.6"
-                      />
-                      <text
-                        x="676"
-                        y="1211"
-                        text-anchor="middle"
-                        dominant-baseline="central"
-                        font-size="20"
-                        fill="#173d2c"
-                      >
-                        3
-                      </text>
-                    </g>
-                  </svg>
-                </span>
-                <span class="map-zoom" aria-hidden="true"
-                  ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <circle cx="10.5" cy="10.5" r="6.5" />
-                    <path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" /></svg
-                  >Ampliar</span
-                >
-              </button>
-              <figcaption>
-                Corvale, ao sul, aparece no mapa original como Ravensdale.<span class="map-legend"
-                  ><span class="leg-item"
-                    ><span class="leg-num" aria-hidden="true"><i>1</i></span
-                    >Vila de Corvale — início e fim dos Eps. 01 e 02</span
-                  ><span class="leg-item"
-                    ><span class="leg-num" aria-hidden="true"><i>2</i></span
-                    >Casa dos Tubroot — ida e volta (Ep. 01)</span
-                  ><span class="leg-item"
-                    ><span class="leg-num" aria-hidden="true"><i>3</i></span
-                    >Cabana de Rosamund — ida e volta (Ep. 02)</span
-                  ></span
-                >
-              </figcaption>
-            </figure>
-            <blockquote class="map-quote">
-              <span class="map-quote-text"
-                >“Aqui, no abraço acolhedor deles, você nunca está perdido, nunca está
-                sozinho.”</span
-              ><cite>Hearts of Ravensdale, p. 24</cite>
-            </blockquote>
           </div>
         </div>
       </section>
@@ -853,37 +874,6 @@
                 </button>
               </div>
             </article>
-            <article class="npc reveal" data-npc="criatura">
-              <div class="npc-img">
-                <img
-                  src="/assets/asset-43.webp"
-                  alt="Figura de elmo e armadura antigos, enferrujados e cobertos de limo, segurando uma lança num campo ao entardecer"
-                  loading="lazy"
-                />
-              </div>
-              <div class="npc-body">
-                <h3>A criatura da cevada</h3>
-                <p class="npc-role">armadura antiga que saiu do campo</p>
-                <dl>
-                  <dt>Relação com o grupo</dt>
-                  <dd>
-                    Quase matou Willow. Kelvis a abraçou, Uller a acertou com uma flecha e Rudolph
-                    mordeu o braço da espada.
-                  </dd>
-                  <dt>Situação</dt>
-                  <dd>Imóvel, dentro de um círculo de sal. O nome dela não foi revelado.</dd>
-                </dl>
-                <button
-                  class="npc-link"
-                  data-npc-open="criatura"
-                  aria-haspopup="dialog"
-                  aria-controls="npc-overlay"
-                  aria-label="Abrir background e vínculos de A criatura da cevada"
-                >
-                  Background e vínculos →
-                </button>
-              </div>
-            </article>
             <article class="npc reveal" data-npc="beaks">
               <div class="npc-img initial" aria-hidden="true">
                 <span class="initial-medal">B</span>
@@ -969,6 +959,88 @@
                 >
                   Background e vínculos →
                 </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= BESTIÁRIO ================= -->
+      <section class="view view-bestiario" id="view-bestiario" aria-label="Bestiário">
+        <div class="section-head">
+          <div class="ornament" aria-hidden="true">
+            <svg viewBox="0 0 44 18" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="16" y="3" width="12" height="12" transform="rotate(45 22 9)" />
+              <circle cx="22" cy="9" r="2.2" fill="currentColor" stroke="none" />
+              <path d="M0 9h12M32 9h12" />
+            </svg>
+          </div>
+          <h2>Bestiário</h2>
+          <p>As criaturas que a mesa já encontrou. Toque numa carta para virar.</p>
+        </div>
+        <div class="wrap">
+          <div class="beasts">
+            <article class="beast reveal">
+              <div class="beast-zoom">
+                <div class="beast-flip">
+                  <div class="beast-face beast-front">
+                    <img
+                      src="/assets/asset-52.webp"
+                      alt="Waken Sentry: figura de elmo e armadura antigos, enferrujados e cobertos de limo, segurando uma lança"
+                      width="636"
+                      height="890"
+                      loading="lazy"
+                    />
+                    <button
+                      class="beast-turn"
+                      type="button"
+                      aria-label="Virar a carta de Waken Sentry"
+                    ></button>
+                  </div>
+                  <div class="beast-face beast-back" inert>
+                    <button
+                      class="beast-turn"
+                      type="button"
+                      aria-label="Voltar para a arte de Waken Sentry"
+                    ></button>
+                    <div class="beast-text">
+                      <h3>Waken Sentry</h3>
+                      <p class="beast-kind">A criatura da cevada · Ep. 02</p>
+                      <p>
+                        Saiu da cevada com a espada erguida sobre Willow. A armadura antiga pingava
+                        água fétida, coberta de musgo e limo, e o elmo estava oco por dentro.
+                      </p>
+                      <ul class="beast-tags">
+                        <li>armadura antiga</li>
+                        <li>elmo oco</li>
+                        <li>miasma</li>
+                      </ul>
+                      <h4>Como foi parada</h4>
+                      <p>
+                        Kelvis a abraçou, Uller acertou uma flecha na cabeça e Rudolph a derrubou
+                        mordendo o braço da espada.
+                      </p>
+                      <h4>Situação</h4>
+                      <p>Imóvel, dentro de um círculo de sal.</p>
+                      <h4>O que ainda é mistério</h4>
+                      <p>
+                        Quem ela era e de onde saiu. Rosamund diz que pode haver outros corpos ou
+                        outra fonte de miasma, e os rastros ainda não foram seguidos.
+                      </p>
+                      <button
+                        class="npc-link"
+                        data-npc-open="criatura"
+                        type="button"
+                        aria-haspopup="dialog"
+                        aria-controls="npc-overlay"
+                        aria-label="Abrir background e vínculos de Waken Sentry"
+                      >
+                        Background e vínculos →
+                      </button>
+                      <p class="beast-credit">© 2026 Son of Oak Game Studio</p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </article>
           </div>

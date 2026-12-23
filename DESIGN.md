@@ -22,4 +22,4 @@ Capa e contracapa duras de couro marrom com logo Dados Críticos; folhas macias 
 
 ## Áreas
 
-Início (panorama dos Vales, comitiva), Personagens (livro), Campanha (timeline, um ponto por episódio, só episódios jogados), Mundo (mapa com marcadores do trajeto e lugares revelados), NPCs (cards que abrem background e grafo de vínculos: laranja ajuda, dourado vínculo, lilás tracejado mistério). Rodapé enxuto: logo, título e horário das sessões.
+Início (panorama dos Vales, comitiva), Personagens (livro), Campanha (timeline, um ponto por episódio, só episódios jogados), Mapa (pontos clicáveis com resumo do trecho, NPCs em etiquetas de folha e atalho para o capítulo), Mundo (lugares revelados), NPCs (cards que abrem background e grafo de vínculos: laranja ajuda, dourado vínculo, lilás tracejado mistério), Bestiário (cartas 5:7 das criaturas encontradas: arte na frente, o que a mesa viu no verso; zoom no hover, giro no clique, crédito da Son of Oak). No celular o menu desliza para o lado. Rodapé enxuto: logo, título e horário das sessões.
