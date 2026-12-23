@@ -1127,8 +1127,9 @@ document.querySelectorAll<HTMLElement>('.tl-card').forEach(function (card) {
 });
 
 /* ============ mapa: filtros, tokens e quadro ao lado ============
-   Passar o mouse mostra o item no quadro. Nos locais, clicar ou tocar fixa, e
-   o hover em outro ponto é só uma espiada que volta ao fixado. */
+   Passar o mouse mostra o item no quadro. Clicar ou tocar fixa, e o hover em
+   outro item é só uma espiada que volta ao fixado: o mouse pode cruzar os
+   vizinhos a caminho do botão do quadro. */
 type Filtro = 'locais' | 'npcs' | 'bestiario';
 interface ItemDoMapa {
   chave: string;
@@ -1163,13 +1164,13 @@ function mostrarItem(item: ItemDoMapa): void {
   mapInfo.innerHTML = item.html;
   ITENS[filtroAtual].forEach((i) => i.pino.classList.toggle('on', i === item));
 }
-function fixarItem(item: ItemDoMapa): void {
+function fixarItem(item: ItemDoMapa | null): void {
   itemFixado = item;
-  mostrarItem(item);
-  ITENS.locais.forEach((i) => {
-    i.pino.setAttribute('aria-pressed', String(i === item));
+  ITENS[filtroAtual].forEach((i) => {
     i.atalho.setAttribute('aria-pressed', String(i === item));
+    if (filtroAtual === 'locais') i.pino.setAttribute('aria-pressed', String(i === item));
   });
+  if (item) mostrarItem(item);
 }
 function ligarItem(item: ItemDoMapa): void {
   [item.pino, item.atalho].forEach(function (b) {
@@ -1179,18 +1180,22 @@ function ligarItem(item: ItemDoMapa): void {
   item.pino.addEventListener('mouseleave', () => itemFixado && mostrarItem(itemFixado));
   item.atalho.addEventListener('mouseleave', () => itemFixado && mostrarItem(itemFixado));
   item.pino.addEventListener('click', function () {
-    if (item.abrir) {
-      mostrarItem(item);
-      item.abrir(item.pino);
-      return;
-    }
     fixarItem(item);
-    mapInfo.scrollIntoView({ block: 'nearest', behavior: MOVIMENTO_REDUZIDO ? 'auto' : 'smooth' });
+    if (item.abrir) item.abrir(item.pino);
+    else
+      mapInfo.scrollIntoView({
+        block: 'nearest',
+        behavior: MOVIMENTO_REDUZIDO ? 'auto' : 'smooth',
+      });
   });
   item.atalho.addEventListener('click', function () {
-    if (item.abrir) mostrarItem(item);
-    else fixarItem(item);
-    item.pino.scrollIntoView({ block: 'center', behavior: MOVIMENTO_REDUZIDO ? 'auto' : 'smooth' });
+    fixarItem(item);
+    /* em coluna única o quadro fica acima do mapa: rolar até o pino o esconderia */
+    const comQuadroAoLado = window.matchMedia('(min-width: 1001px)').matches;
+    (comQuadroAoLado ? item.pino : mapInfo).scrollIntoView({
+      block: comQuadroAoLado ? 'center' : 'nearest',
+      behavior: MOVIMENTO_REDUZIDO ? 'auto' : 'smooth',
+    });
   });
 }
 
@@ -1294,7 +1299,9 @@ Object.values(ITENS).flat().forEach(ligarItem);
 
 function filtrarMapa(filtro: Filtro): void {
   filtroAtual = filtro;
-  itemFixado = itemNaTela = null;
+  itemNaTela = null;
+  fixarItem(null);
+  mapStage.dataset.filtro = filtro;
   (Object.keys(ITENS) as Filtro[]).forEach((f) =>
     ITENS[f].forEach((i) => (i.pino.hidden = f !== filtro)),
   );
@@ -1322,7 +1329,7 @@ document.querySelectorAll<HTMLElement>('[data-ver-no-mapa]').forEach(function (b
     const item = ITENS.bestiario.find((i) => i.chave === b.dataset.verNoMapa)!;
     goto('mapa');
     filtrarMapa('bestiario');
-    mostrarItem(item);
+    fixarItem(item);
     /* espera a troca de área terminar, senão a rolagem é engolida */
     setTimeout(
       function () {

@@ -3238,6 +3238,10 @@ nav button:active {
   scale: 1.2;
   outline-color: var(--fire);
 }
+/* fora de Locais os losangos não são clicáveis: ficam só de referência */
+.map-stage:not([data-filtro='locais']) .map-marks {
+  opacity: 0.4;
+}
 .map-stage [hidden] {
   display: none;
 }
