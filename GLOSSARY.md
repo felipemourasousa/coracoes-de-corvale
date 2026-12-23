@@ -31,5 +31,8 @@ Local visitado ou citado em jogo, descrito na área Mundo.
 _Avoid_: Ponto, cenário
 
 **Ponto do mapa**:
-Marcador numerado no mapa dos Vales que reúne um trecho da jornada. Pode abranger mais de um lugar: o ponto 1 é Corvale e arredores, com o campo de cevada.
+Marcador numerado no mapa dos Vales que reúne um trecho da jornada. Pode abranger mais de um lugar: o ponto 1 é Corvale e arredores, com o campo de cevada. É o que aparece no filtro Locais.
+
+**Token**:
+Retrato redondo de um NPC ou de uma criatura no mapa, perto do ponto onde a mesa o encontrou. Sem arte, mostra a inicial.
 _Avoid_: Lugar, pino

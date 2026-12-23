@@ -802,7 +802,7 @@ function finishNavTransition() {
 function goto(view: string | null, keepScroll?: boolean, fromHistory?: boolean): void {
   if (!view || VIEWS.indexOf(view) < 0) view = 'inicio';
   /* overlay aberto não sobrevive à troca de área (o Voltar também passa por aqui) */
-  [diaryPanel, mapPanel, npcPanel].forEach((p) => p.close(true));
+  [diaryPanel, npcPanel].forEach((p) => p.close(true));
   const firstLoad = keepScroll === true;
   /* clique rápido durante uma troca: encerra a anterior na hora, sem travar */
   finishNavTransition();
@@ -1014,7 +1014,7 @@ document.querySelectorAll<HTMLElement>('[data-scrollto]').forEach(function (b) {
 });
 
 /* ============ painéis em tela maior (overlays) ============
-   Diário, mapa e NPC abrem do mesmo jeito: fundo desfocado, foco preso no
+   Diário e NPC abrem do mesmo jeito: fundo desfocado, foco preso no
    painel, fecham no Fechar, no Esc e no clique fora, e devolvem o foco ao
    botão que abriu. */
 function createPanel(name: string) {
@@ -1126,78 +1126,216 @@ document.querySelectorAll<HTMLElement>('.tl-card').forEach(function (card) {
   });
 });
 
-const mapPanel = createPanel('map');
-const mapOpenBtn = elemento('map-open');
-mapOpenBtn.addEventListener('click', function () {
-  mapPanel.open(mapOpenBtn);
-});
-
-/* ============ mapa: pontos com resumo do trecho ============
-   Passar o mouse mostra o ponto; clicar ou tocar fixa, e aí o hover em
-   outro ponto é só uma espiada que volta ao fixado. */
+/* ============ mapa: filtros, tokens e quadro ao lado ============
+   Passar o mouse mostra o item no quadro. Nos locais, clicar ou tocar fixa, e
+   o hover em outro ponto é só uma espiada que volta ao fixado. */
+type Filtro = 'locais' | 'npcs' | 'bestiario';
+interface ItemDoMapa {
+  chave: string;
+  html: string;
+  pino: HTMLButtonElement;
+  atalho: HTMLButtonElement;
+  abrir?: (de: HTMLElement) => void;
+}
 const mapInfo = elemento('map-info');
-let pontoFixado: PontoDoMapa | null = null;
-let pontoNaTela: PontoDoMapa | null = null;
+const mapStage = elemento('map-stage');
+const mapList = elemento('map-list');
+const ITENS: Record<Filtro, ItemDoMapa[]> = { locais: [], npcs: [], bestiario: [] };
+let itemFixado: ItemDoMapa | null = null;
+let itemNaTela: ItemDoMapa | null = null;
+let filtroAtual: Filtro = 'locais';
 
-function mostrarPonto(ponto: PontoDoMapa): void {
-  /* redesenhar o mesmo ponto tiraria o foco de um botão do quadro */
-  if (ponto === pontoNaTela) return;
-  pontoNaTela = ponto;
+function botao(classe: string, html: string): HTMLButtonElement {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = classe;
+  b.innerHTML = html;
+  return b;
+}
+function posicionar(el: HTMLElement, x: number, y: number): void {
+  el.style.left = (x / 1200) * 100 + '%';
+  el.style.top = (y / 1855) * 100 + '%';
+}
+function mostrarItem(item: ItemDoMapa): void {
+  /* redesenhar o mesmo item tiraria o foco de um botão do quadro */
+  if (item === itemNaTela) return;
+  itemNaTela = item;
+  mapInfo.innerHTML = item.html;
+  ITENS[filtroAtual].forEach((i) => i.pino.classList.toggle('on', i === item));
+}
+function fixarItem(item: ItemDoMapa): void {
+  itemFixado = item;
+  mostrarItem(item);
+  ITENS.locais.forEach((i) => {
+    i.pino.setAttribute('aria-pressed', String(i === item));
+    i.atalho.setAttribute('aria-pressed', String(i === item));
+  });
+}
+function ligarItem(item: ItemDoMapa): void {
+  [item.pino, item.atalho].forEach(function (b) {
+    b.addEventListener('mouseenter', () => mostrarItem(item));
+    b.addEventListener('focus', () => itemFixado || mostrarItem(item));
+  });
+  item.pino.addEventListener('mouseleave', () => itemFixado && mostrarItem(itemFixado));
+  item.atalho.addEventListener('mouseleave', () => itemFixado && mostrarItem(itemFixado));
+  item.pino.addEventListener('click', function () {
+    if (item.abrir) {
+      mostrarItem(item);
+      item.abrir(item.pino);
+      return;
+    }
+    fixarItem(item);
+    mapInfo.scrollIntoView({ block: 'nearest', behavior: MOVIMENTO_REDUZIDO ? 'auto' : 'smooth' });
+  });
+  item.atalho.addEventListener('click', function () {
+    if (item.abrir) mostrarItem(item);
+    else fixarItem(item);
+    item.pino.scrollIntoView({ block: 'center', behavior: MOVIMENTO_REDUZIDO ? 'auto' : 'smooth' });
+  });
+}
+
+function itemLocal(ponto: PontoDoMapa): ItemDoMapa {
   const folhas = ponto.npcs
     .map((chave) => '<li>' + NPC_DATA[chave].title.split(',')[0] + '</li>')
     .join('');
   const botoes = ponto.capitulos
     .map((n) => '<button type="button" data-capitulo="' + n + '">Ler o capítulo ' + n + '</button>')
     .join('');
-  mapInfo.innerHTML =
-    '<p class="map-info-num">Ponto ' +
-    ponto.n +
-    '</p><h3>' +
-    ponto.titulo +
-    '</h3><p>' +
-    ponto.resumo +
-    '</p><ul class="map-npcs" aria-label="NPCs do trecho">' +
-    folhas +
-    '</ul><div class="map-chapters">' +
-    botoes +
-    '</div>';
-  document.querySelectorAll<HTMLElement>('.map-point').forEach(function (b) {
-    b.classList.toggle('on', Number(b.dataset.ponto) === ponto.n);
-  });
+  const pino = botao('map-point', '');
+  posicionar(pino, ponto.x, ponto.y);
+  pino.setAttribute('aria-label', 'Ponto ' + ponto.n + ': ' + ponto.titulo);
+  pino.setAttribute('aria-pressed', 'false');
+  mapStage.appendChild(pino);
+  const atalho = botao('map-chip', '<b>' + ponto.n + '</b> ' + ponto.titulo);
+  atalho.setAttribute('aria-pressed', 'false');
+  return {
+    chave: String(ponto.n),
+    pino,
+    atalho,
+    html:
+      '<p class="map-info-num">Ponto ' +
+      ponto.n +
+      '</p><h3>' +
+      ponto.titulo +
+      '</h3><p>' +
+      ponto.resumo +
+      '</p><ul class="map-npcs" aria-label="NPCs do trecho">' +
+      folhas +
+      '</ul><div class="map-actions">' +
+      botoes +
+      '</div>',
+  };
 }
-function fixarPonto(ponto: PontoDoMapa): void {
-  pontoFixado = ponto;
-  mostrarPonto(ponto);
-  document.querySelectorAll<HTMLElement>('[data-ponto]').forEach(function (b) {
-    b.setAttribute('aria-pressed', String(Number(b.dataset.ponto) === ponto.n));
-  });
-  mapInfo.scrollIntoView({ block: 'nearest', behavior: MOVIMENTO_REDUZIDO ? 'auto' : 'smooth' });
+/* o token usa o mesmo retrato (ou inicial) do centro do grafo de vínculos */
+function itemToken(
+  chave: string,
+  ponto: PontoDoMapa,
+  tipo: string,
+  acao: string,
+  abrir: (de: HTMLElement) => void,
+): ItemDoMapa {
+  const npc = NPC_DATA[chave];
+  const nome = npc.title.split(',')[0];
+  const retrato = npc.nodes.find((n) => n.center)!;
+  const pino = botao(
+    'map-token',
+    retrato.img
+      ? '<img src="' + retrato.img + '" alt="" style="object-position:' + retrato.pos + '" />'
+      : '<span>' + retrato.initial + '</span>',
+  );
+  pino.setAttribute('aria-label', nome);
+  return {
+    chave,
+    pino,
+    atalho: botao('map-chip', nome),
+    abrir,
+    html:
+      '<p class="map-info-num">' +
+      tipo +
+      '</p><h3>' +
+      nome +
+      '</h3><p>' +
+      npc.role +
+      '</p><p class="map-where">Onde: ' +
+      ponto.titulo +
+      '</p><div class="map-actions"><button type="button" data-acao>' +
+      acao +
+      '</button></div>',
+  };
+}
+function grupoDeTokens(filtro: Filtro, ponto: PontoDoMapa, itens: ItemDoMapa[]): void {
+  if (!itens.length) return;
+  const grupo = document.createElement('div');
+  grupo.className = 'map-tokens';
+  grupo.dataset.filtro = filtro;
+  posicionar(grupo, ponto.tokens[0], ponto.tokens[1]);
+  grupo.append(...itens.map((i) => i.pino));
+  mapStage.appendChild(grupo);
+  ITENS[filtro].push(...itens);
 }
 PONTOS_DO_MAPA.forEach(function (ponto) {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'map-point';
-  b.dataset.ponto = String(ponto.n);
-  b.style.left = (ponto.x / 1200) * 100 + '%';
-  b.style.top = (ponto.y / 1855) * 100 + '%';
-  b.setAttribute('aria-label', 'Ponto ' + ponto.n + ': ' + ponto.titulo);
-  b.setAttribute('aria-pressed', 'false');
-  b.addEventListener('mouseenter', () => mostrarPonto(ponto));
-  b.addEventListener('mouseleave', () => pontoFixado && mostrarPonto(pontoFixado));
-  b.addEventListener('focus', () => pontoFixado || mostrarPonto(ponto));
-  b.addEventListener('click', () => fixarPonto(ponto));
-  elemento('map-stage').appendChild(b);
+  ITENS.locais.push(itemLocal(ponto));
+  grupoDeTokens(
+    'npcs',
+    ponto,
+    ponto.npcs.map((c) =>
+      itemToken(c, ponto, 'NPC', 'Background e vínculos →', (de) => openNpc(c, de)),
+    ),
+  );
+  grupoDeTokens(
+    'bestiario',
+    ponto,
+    ponto.criaturas.map((c) =>
+      itemToken(c, ponto, 'Criatura', 'Ver a carta →', () => goto('bestiario')),
+    ),
+  );
 });
-document.querySelectorAll<HTMLElement>('.leg-item[data-ponto]').forEach(function (b) {
-  const ponto = PONTOS_DO_MAPA.find((p) => p.n === Number(b.dataset.ponto))!;
-  b.setAttribute('aria-pressed', 'false');
-  b.addEventListener('click', () => fixarPonto(ponto));
+Object.values(ITENS).flat().forEach(ligarItem);
+
+function filtrarMapa(filtro: Filtro): void {
+  filtroAtual = filtro;
+  itemFixado = itemNaTela = null;
+  (Object.keys(ITENS) as Filtro[]).forEach((f) =>
+    ITENS[f].forEach((i) => (i.pino.hidden = f !== filtro)),
+  );
+  mapList.replaceChildren(...ITENS[filtro].map((i) => i.atalho));
+  document.querySelectorAll<HTMLElement>('[data-filtro-mapa]').forEach(function (b) {
+    b.setAttribute('aria-pressed', String(b.dataset.filtroMapa === filtro));
+  });
+  mostrarItem(ITENS[filtro][0]);
+}
+document.querySelectorAll<HTMLElement>('[data-filtro-mapa]').forEach(function (b) {
+  b.addEventListener('click', () => filtrarMapa(b.dataset.filtroMapa as Filtro));
 });
 mapInfo.addEventListener('click', function (ev) {
-  const b = (ev.target as Element).closest<HTMLElement>('[data-capitulo]');
-  if (b) openDiary(PAGINA_DO_CAPITULO[Number(b.dataset.capitulo)], b);
+  const alvo = ev.target as Element;
+  const capitulo = alvo.closest<HTMLElement>('[data-capitulo]');
+  if (capitulo) openDiary(PAGINA_DO_CAPITULO[Number(capitulo.dataset.capitulo)], capitulo);
+  const acao = alvo.closest<HTMLElement>('[data-acao]');
+  if (acao) itemNaTela?.abrir?.(acao);
 });
-mostrarPonto(PONTOS_DO_MAPA[0]);
+filtrarMapa('locais');
+
+/* "Ver no mapa" na carta: abre o Mapa já no Bestiário e desce até o token */
+document.querySelectorAll<HTMLElement>('[data-ver-no-mapa]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    const item = ITENS.bestiario.find((i) => i.chave === b.dataset.verNoMapa)!;
+    goto('mapa');
+    filtrarMapa('bestiario');
+    mostrarItem(item);
+    /* espera a troca de área terminar, senão a rolagem é engolida */
+    setTimeout(
+      function () {
+        item.pino.scrollIntoView({
+          block: 'center',
+          behavior: MOVIMENTO_REDUZIDO ? 'auto' : 'smooth',
+        });
+        item.pino.focus({ preventScroll: true });
+      },
+      MOVIMENTO_REDUZIDO ? 50 : 500,
+    );
+  });
+});
 
 /* ============ bestiário: virar a carta ============ */
 document.querySelectorAll<HTMLElement>('.beast').forEach(function (carta) {
