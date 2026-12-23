@@ -47,7 +47,7 @@ Imagens limpas em `docs/_carta-waken-sentry/` (`frente.png` e `verso.png`, 636×
 ### Ajustes pedidos pelo Felipe depois de ver a carta (23/12/2026, ainda não feitos)
 
 1. **Nome na frente da carta:** pôr "Waken Sentry" também na frente. No print, ele marcou a faixa de fumaça clara no pé da carta (onde a arte encontra a moldura), que é o lugar para o nome. Muda a decisão anterior de frente sem texto. Arquivos: `.beast-front` no `index.html` e `.beast-front` em `src/style.css`.
-2. **Mapa maior:** "ganhar mais espaço para ampliação do mapa ajustando as posições dos textos e quadros". **Perguntar antes de mexer** se é a aba Mapa (hoje o mapa tem no máximo 560px, com o quadro do trecho ao lado e a legenda embaixo) ou a janela do botão Ampliar (`#map-overlay`: título, texto, Fechar e legenda em volta do mapa), ou as duas. Pedir um print se ficar dúvida.
+2. **Mapa maior (respondido, plano aguardando ok):** é a aba Mapa. Tirar o botão Ampliar e a janela `#map-overlay`; mapa fora da caixa, à esquerda, ~70% da tela, rolando para baixo; painel à direita fixo na rolagem com o trecho sob o mouse; seletor de filtro Locais / NPCs / Bestiário (token do NPC abre a janela do NPC; criatura leva à carta, e a carta leva de volta ao mapa).
 
 A emenda da frente da carta (topo da arte + moldura original) é gerada de `docs/_carta-waken-sentry/frente.png`: 636×890, com os últimos 150px da original colados no pé e 60px de esfumado.
 
@@ -74,7 +74,7 @@ Sem cards gooey, sem "Fios em aberto" (volta como quadro de missões quando as m
 
 Na branch `feat/mapa-bestiario` (sem push), depois do `/clear`:
 
-1. Perguntar sobre o mapa maior (ajuste 2 acima) e fazer os dois ajustes.
+1. Com o ok do Felipe no plano (ajuste 2 acima), fazer os dois ajustes.
 2. O Felipe ainda **não aprovou** os três resumos do mapa (`src/data/mapa.ts`), a frase nova na introdução da aba Mapa ("Passe o mouse ou toque num ponto para ver o trecho.") nem o verso da carta (`index.html`). Pedir a aprovação antes de push e PR.
 3. Revisão final (Opus, esforço high) antes do PR.
 
