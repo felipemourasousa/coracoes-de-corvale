@@ -3210,10 +3210,12 @@ nav button:active {
   gap: 3px;
   z-index: 2;
 }
-/* grupo grande vira duas colunas, para não invadir o vizinho no celular */
+/* grupo grande vira duas colunas e cresce só para a direita do ponto, para
+   não invadir o vizinho quando o mapa é pequeno */
 .map-tokens:has(button:nth-child(3)) {
   display: grid;
   grid-template-columns: repeat(2, auto);
+  translate: 0 -50%;
 }
 .map-tokens:not(:has(button:not([hidden]))) {
   display: none;
