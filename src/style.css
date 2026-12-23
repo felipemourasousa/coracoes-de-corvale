@@ -3210,6 +3210,11 @@ nav button:active {
   gap: 3px;
   z-index: 2;
 }
+/* grupo grande vira duas colunas, para não invadir o vizinho no celular */
+.map-tokens:has(button:nth-child(3)) {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+}
 .map-tokens:not(:has(button:not([hidden]))) {
   display: none;
 }

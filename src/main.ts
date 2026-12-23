@@ -1273,7 +1273,7 @@ function grupoDeTokens(filtro: Filtro, ponto: PontoDoMapa, itens: ItemDoMapa[]):
   const grupo = document.createElement('div');
   grupo.className = 'map-tokens';
   grupo.dataset.filtro = filtro;
-  posicionar(grupo, ponto.tokens[0], ponto.tokens[1]);
+  posicionar(grupo, ...ponto.tokens[filtro === 'npcs' ? 'npcs' : 'bestiario']!);
   grupo.append(...itens.map((i) => i.pino));
   mapStage.appendChild(grupo);
   ITENS[filtro].push(...itens);

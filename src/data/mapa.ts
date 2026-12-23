@@ -6,8 +6,8 @@ export interface PontoDoMapa {
   capitulos: number[];
   npcs: string[]; // chaves de NPC_DATA
   criaturas: string[];
-  /* onde ficam os tokens de NPC e criatura, para não cobrir o marcador */
-  tokens: [number, number];
+  /* onde a mesa encontrou os NPCs e as criaturas do trecho */
+  tokens: { npcs?: [number, number]; bestiario?: [number, number] };
   /* centro do losango, nas coordenadas do viewBox do mapa (1200×1855) */
   x: number;
   y: number;
@@ -21,7 +21,7 @@ export const PONTOS_DO_MAPA: PontoDoMapa[] = [
     capitulos: [4, 5, 6],
     npcs: ['willow', 'beaks', 'aleonora', 'liafail'],
     criaturas: ['criatura'],
-    tokens: [700, 1360],
+    tokens: { npcs: [720, 1410], bestiario: [522, 1318] },
     x: 580,
     y: 1296,
   },
@@ -33,7 +33,7 @@ export const PONTOS_DO_MAPA: PontoDoMapa[] = [
     capitulos: [1, 2, 3, 4],
     npcs: ['lance', 'jade'],
     criaturas: [],
-    tokens: [400, 1445],
+    tokens: { npcs: [480, 1367] },
     x: 497,
     y: 1355,
   },
@@ -45,8 +45,8 @@ export const PONTOS_DO_MAPA: PontoDoMapa[] = [
     capitulos: [7, 8],
     npcs: ['rosa'],
     criaturas: [],
-    tokens: [676, 1150],
-    x: 676,
-    y: 1211,
+    tokens: { npcs: [638, 1248] },
+    x: 638,
+    y: 1224,
   },
 ];

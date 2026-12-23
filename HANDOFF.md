@@ -62,7 +62,7 @@ Sem cards gooey, sem "Fios em aberto" (volta como quadro de missões quando as m
 - **Imagens reaproveitadas** nos cards do Mundo, por falta de arte: campo de cevada (arte da estrada), vila de Corvale (arte da casa dos Tubroot) e Travessia do Sul (arte da antiga "cidade de destino").
 - **Arte da criatura:** na imagem ela segura uma lança; a crônica fala em espada.
 - **Imagens guardadas sem uso:** `asset-43` (card antigo da criatura) e `asset-45` a `asset-51` (8 imagens em WebP). Tudo em `public/assets/` é publicado no build; se alguma for de aventura além do que a mesa jogou (páginas 308–420), mover para fora de `public/`. A `asset-45` é a arte completa da Rosamund, da qual saíram os recortes.
-- Posição do marcador 3 no mapa foi escolhida a olho. O mapa mostra "South Crossing" e "The Marshes" ao sul, mas não há marcadores deles nem confirmação de que sejam a Travessia do Sul e os pântanos do texto.
+- Posições no mapa (marcador 3, casa dos Tubroot, criatura, cabana de Rosamund) corrigidas pelo Felipe em 23/12/2026. O mapa mostra "South Crossing" e "The Marshes" ao sul, mas não há marcadores deles nem confirmação de que sejam a Travessia do Sul e os pântanos do texto.
 - Logo Dados Críticos em resolução maior (atual tem 160px e pode ficar suave nas capas).
 - URL do canal Dados Críticos no YouTube para ligar o convite de acompanhar.
 - **Livro no notebook (1366×768):** o pé do livro dos personagens fica abaixo da dobra (o piso de 720px do `--hero-w` força rolagem). Já era assim.

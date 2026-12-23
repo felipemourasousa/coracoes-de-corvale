@@ -33,6 +33,18 @@ test('todo NPC e criatura já escrito aparece em um ponto do mapa', () => {
 });
 
 test('todo ponto com NPC ou criatura diz onde pôr os tokens', () => {
+  for (const ponto of PONTOS_DO_MAPA) {
+    assert.equal(!!ponto.tokens.npcs, ponto.npcs.length > 0, 'ponto ' + ponto.n);
+    assert.equal(!!ponto.tokens.bestiario, ponto.criaturas.length > 0, 'ponto ' + ponto.n);
+  }
+});
+
+test('o número desenhado no SVG fica no mesmo lugar do ponto clicável', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const desenhados = [...html.matchAll(/<text\s+x="(\d+)"\s+y="(\d+)"[^>]*>\s*(\d)\s*</g)];
   for (const ponto of PONTOS_DO_MAPA)
-    for (const valor of ponto.tokens) assert.equal(typeof valor, 'number');
+    assert.ok(
+      desenhados.some((m) => +m[1] === ponto.x && +m[2] === ponto.y && +m[3] === ponto.n),
+      'ponto ' + ponto.n,
+    );
 });
