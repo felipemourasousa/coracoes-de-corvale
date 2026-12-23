@@ -3510,6 +3510,15 @@ nav button:active {
   .map-info {
     position: static;
   }
+  /* no celular os pontos ficam miúdos: a legenda é o alvo de toque */
+  .map-figure .map-legend {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .map-figure .leg-item {
+    min-height: var(--btn-touch-h);
+    text-align: left;
+  }
   /* sete áreas: o menu desliza para o lado e centraliza a atual */
   nav {
     min-width: 0;

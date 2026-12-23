@@ -15,7 +15,7 @@ export const PONTOS_DO_MAPA: PontoDoMapa[] = [
     titulo: 'Corvale e arredores',
     resumo:
       'No campo de cevada, uma criatura de armadura antiga saiu do meio das espigas atrás de Willow, e o grupo a derrubou. Ao entardecer, na lareira da cidade, a vila discutiu o que fazer e quase se voltou contra os três.',
-    capitulos: [5, 6],
+    capitulos: [4, 5, 6],
     npcs: ['willow', 'beaks', 'aleonora', 'liafail'],
     x: 580,
     y: 1296,

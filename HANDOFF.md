@@ -12,7 +12,7 @@ Atualizado em 2026-12-23. Episódio 02 e as revisões da mesa já estão na `mai
 - **Sinal da fogueira de folhas verdes:** quem combinou com Beaks foi a Althea (corrigido na crônica do cap. 6, no card/grafo do Beaks e nas notas dos heróis).
 - **Virada de página:** a sombra do vinco central some enquanto a folha vira (classe `is-flipping`), para a folha não ficar por baixo dela.
 - **NPCs (7 cards; a criatura foi para o Bestiário):** Rosamund (antes Rosa), Jade, Lance Tubroot, Willow, A criatura da cevada, Beaks, Aleonora e Liafail Mackross. A criatura usa o nome oficial, Waken Sentry (decisão do Felipe em 23/12/2026). Sem placeholder de "novos rostos".
-- **Mundo:** lugares visitados no Ep. 02 (campo de cevada, vila de Corvale, lareira da cidade, cabana de Rosamund), três lugares citados e não visitados (pântanos do sul, Senhora Dolorosa, Travessia do Sul) e a história de Gwyrdolin no card "O que o vale conta". Mapa com marcador 3 (cabana de Rosamund, a nordeste de Corvale) e rota de ida e volta do Ep. 02, no mapa da página e no ampliado.
+- **Mundo:** lugares visitados no Ep. 02 (campo de cevada, vila de Corvale, lareira da cidade, cabana de Rosamund), três lugares citados e não visitados (pântanos do sul, Senhora Dolorosa, Travessia do Sul) e a história de Gwyrdolin no card "O que o vale conta". Na branch, o mapa saiu para a aba Mapa (marcador 3 na cabana de Rosamund, rota de ida e volta do Ep. 02).
 - Conteúdo em `src/data/` (episodios, personagens, npcs, lugares); `src/main.ts` é só lógica. Assets em `public/assets/` como `asset-NN`.
 - Arte nova: `asset-39`/`41` (Rosamund, card e rosto), `asset-40`/`42` (Aleonora), `asset-43`/`44` (criatura). A Jade está sem imagem por enquanto (a que estava no card era da Willow).
 - Verificação das revisões (PR #2): `tsc --noEmit` limpo; virada testada no navegador no desktop (botões até a contracapa e volta, cliques repetidos, arrasto e teclado) nos dois livros. Lint, format e build não foram rodados de novo nessa rodada.
@@ -52,10 +52,10 @@ Sem cards gooey, sem "Fios em aberto" (volta como quadro de missões quando as m
 
 ## Pendências
 
-- **Celular:** não foi conferido nada do Ep. 02 em tela pequena (cards de NPC, grafos, cards de lugar, mapa, páginas extras dos personagens). Sobra conhecida: menu cortado em 320px.
+- **Celular:** Mapa, Bestiário e menu conferidos em 320 e 375px (sem toque real). Ainda não conferidos em tela pequena: cards de NPC, grafos, cards de lugar e páginas extras dos personagens.
 - **Imagens reaproveitadas** nos cards do Mundo, por falta de arte: campo de cevada (arte da estrada), vila de Corvale (arte da casa dos Tubroot) e Travessia do Sul (arte da antiga "cidade de destino").
 - **Arte da criatura:** na imagem ela segura uma lança; a crônica fala em espada.
-- **Imagens guardadas sem uso:** `asset-45` a `asset-51` (7 imagens em WebP). Tudo em `public/assets/` é publicado no build; se alguma for de aventura além do que a mesa jogou (páginas 308–420), mover para fora de `public/`. A `asset-45` é a arte completa da Rosamund, da qual saíram os recortes.
+- **Imagens guardadas sem uso:** `asset-43` (card antigo da criatura) e `asset-45` a `asset-51` (8 imagens em WebP). Tudo em `public/assets/` é publicado no build; se alguma for de aventura além do que a mesa jogou (páginas 308–420), mover para fora de `public/`. A `asset-45` é a arte completa da Rosamund, da qual saíram os recortes.
 - Posição do marcador 3 no mapa foi escolhida a olho. O mapa mostra "South Crossing" e "The Marshes" ao sul, mas não há marcadores deles nem confirmação de que sejam a Travessia do Sul e os pântanos do texto.
 - Logo Dados Críticos em resolução maior (atual tem 160px e pode ficar suave nas capas).
 - URL do canal Dados Críticos no YouTube para ligar o convite de acompanhar.
