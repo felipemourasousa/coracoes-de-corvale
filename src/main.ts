@@ -694,7 +694,11 @@ class FlipBook {
       else requestAnimationFrame(andar);
     };
     flip.showCorner = (pos) => {
+      /* folha voltando: outro movimento do mouse encerraria a animação na hora */
+      if (this.state === 'read' && flip.calc) return;
       if (this.state !== 'fold_corner' || !flip.isPointOnCorners(pos)) {
+        /* saiu no meio da subida: volta de onde está, sem completar a subida antes */
+        if (this.state === 'fold_corner') this.pf!.getRender().animation = null;
         original(pos);
         return;
       }
