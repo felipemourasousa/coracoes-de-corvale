@@ -23,6 +23,8 @@ const TEMPO_VIRADA_MS = 1200; // virada automática (era 1500, +25% de velocidad
    A biblioteca gasta tempo/1000 ms por px, então aqui são 3 ms por px */
 const TEMPO_CANTO_MS = 3000;
 const TEMPO_PASSAGEM_MS = 400; // cada folha na passagem rápida até outro capítulo (dois cliques)
+const DOIS_TOQUES_MS = 400; // intervalo e distância máximos entre os dois toques
+const DOIS_TOQUES_PX = 60;
 const TEMPO_VIRADA_REDUZIDA_MS = 200;
 const LARGURA_MAX_RETRATO_PX = 760;
 const ORNAMENTO =
@@ -696,22 +698,54 @@ class FlipBook {
       true,
     );
     this.el.addEventListener('dblclick', (ev) => {
-      if (!origem || !this.pf || this.destino !== null) return;
-      const r = this.el.getBoundingClientRect();
-      /* mesma divisão que a biblioteca usa para o clique simples */
-      const meio = this.orientation() === 'portrait' ? 0.4 : 0.5;
-      const sentido = ev.clientX - r.left > r.width * meio ? 'proxima' : 'anterior';
-      const destino = inicioDoCapituloVizinho(inicios, ...origem, sentido);
-      if (destino === null) return;
-      if (MOVIMENTO_REDUZIDO) {
-        this.jumpToPage(destino);
+      if (origem) this.pularCapitulo(inicios, origem, ev.clientX);
+    });
+    /* no toque o navegador nem sempre manda dblclick: conta os dois toques aqui */
+    let toque = { x: 0, y: 0, fim: 0, origem: null as [number, number] | null };
+    let toqueAnterior: typeof toque | null = null;
+    this.el.addEventListener(
+      'touchstart',
+      (ev) => {
+        const t = ev.touches[0];
+        const origem = this.busy() ? null : this.paginasVisiveis();
+        toque = { x: t.clientX, y: t.clientY, fim: 0, origem };
+        if (ev.touches.length > 1) toqueAnterior = null; /* zoom com dois dedos */
+      },
+      { capture: true, passive: true },
+    );
+    this.el.addEventListener('touchend', (ev) => {
+      const t = ev.changedTouches[0];
+      const parado = Math.hypot(t.clientX - toque.x, t.clientY - toque.y) < ARRASTO_MIN_PX;
+      if (!parado || ev.touches.length) {
+        toqueAnterior = null;
         return;
       }
-      this.destino = destino;
-      this.sync();
-      if (this.state === 'flipping') this.apressarFolha();
-      else this.passarFolha();
+      toque.fim = ev.timeStamp;
+      const antes = toqueAnterior;
+      toqueAnterior = toque;
+      if (!antes?.origem || toque.fim - antes.fim > DOIS_TOQUES_MS) return;
+      if (Math.hypot(toque.x - antes.x, toque.y - antes.y) > DOIS_TOQUES_PX) return;
+      ev.preventDefault(); /* sem o clique que viria depois, que viraria mais uma folha */
+      toqueAnterior = null;
+      this.pularCapitulo(inicios, antes.origem, antes.x);
     });
+  }
+  pularCapitulo(inicios: number[], origem: [number, number], x: number) {
+    if (!this.pf || this.destino !== null) return;
+    const r = this.el.getBoundingClientRect();
+    /* mesma divisão que a biblioteca usa para o clique simples */
+    const meio = this.orientation() === 'portrait' ? 0.4 : 0.5;
+    const sentido = x - r.left > r.width * meio ? 'proxima' : 'anterior';
+    const destino = inicioDoCapituloVizinho(inicios, ...origem, sentido);
+    if (destino === null) return;
+    if (MOVIMENTO_REDUZIDO) {
+      this.jumpToPage(destino);
+      return;
+    }
+    this.destino = destino;
+    this.sync();
+    if (this.state === 'flipping') this.apressarFolha();
+    else this.passarFolha();
   }
   /* a folha do primeiro clique, já no ar, acelera de onde está em vez de saltar */
   apressarFolha() {
