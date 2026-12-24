@@ -7,7 +7,7 @@ import { DIARY_EPISODES } from './data/episodios';
 import { NPC_DATA, TYPE_LABEL } from './data/npcs';
 import { LUGARES } from './data/lugares';
 import { LOCAIS_DO_MAPA, PONTOS_DO_MAPA, type LocalDoMapa, type PontoDoMapa } from './data/mapa';
-import { cabecalhoEpisodio, emAberturas } from './paginas';
+import { cabecalhoEpisodio, emAberturas, inicioDoCapituloVizinho } from './paginas';
 import { atravessaCentro, slotDe } from './carrossel';
 import { ARRASTO_MIN_PX, aproximar, sentidoDoArrasto, type Ponto } from './arrasto';
 import { urlAsset } from './assets';
@@ -22,6 +22,7 @@ const TEMPO_VIRADA_MS = 1200; // virada automática (era 1500, +25% de velocidad
 /* canto que levanta com o mouse: metade da velocidade que tinha com a virada em 1500.
    A biblioteca gasta tempo/1000 ms por px, então aqui são 3 ms por px */
 const TEMPO_CANTO_MS = 3000;
+const TEMPO_PASSAGEM_MS = 400; // cada folha na passagem rápida até outro capítulo (dois cliques)
 const TEMPO_VIRADA_REDUZIDA_MS = 200;
 const LARGURA_MAX_RETRATO_PX = 760;
 const ORNAMENTO =
@@ -470,6 +471,8 @@ interface OpcoesLivro {
   height: number;
   minWidth: number;
   onSpread?: (idx: number) => void;
+  /* páginas em que os capítulos começam: liga os dois cliques que pulam de capítulo */
+  capitulos?: number[];
 }
 interface MetaFolha {
   kind: string;
@@ -487,6 +490,7 @@ class FlipBook {
   state = 'read';
   pendingPage: number | null = null;
   pendingRefresh = false;
+  destino: number | null = null; /* página que a passagem rápida está buscando */
   lastSize: [number, number] | null = null;
   meta: MetaFolha[] = [];
   pageEls!: NodeListOf<HTMLElement>;
@@ -565,6 +569,7 @@ class FlipBook {
         true,
       );
     });
+    if (opts.capitulos) this.ligarDoisCliques(opts.capitulos);
     /* folha única no toque: a biblioteca escolhe o sentido por onde o dedo está
      após 250ms, não por onde começou, e virava ao contrário. Aqui ela não recebe
      o arrasto; o toque simples segue com ela, pelo clique que o navegador gera */
@@ -649,17 +654,22 @@ class FlipBook {
       this.state = e.data;
       /* a biblioteca usa um tempo só; o evento chega antes de cada animação começar */
       if (!MOVIMENTO_REDUZIDO)
-        this.pf!.getSettings().flippingTime = this.busy() ? TEMPO_VIRADA_MS : TEMPO_CANTO_MS;
+        this.pf!.getSettings().flippingTime =
+          this.destino !== null
+            ? TEMPO_PASSAGEM_MS
+            : this.busy()
+              ? TEMPO_VIRADA_MS
+              : TEMPO_CANTO_MS;
       /* o vinco central não pode ficar por cima da folha que está sendo virada */
       this.el.classList.toggle(
         'is-flipping',
         this.state === 'flipping' || this.state === 'user_fold',
       );
       this.sync(); /* trava os controles durante a virada e solta ao fim */
-      if (this.state === 'read' && this.pendingRefresh) {
-        this.pendingRefresh = false;
-        this.refresh();
-      }
+      if (this.state !== 'read') return;
+      /* a biblioteca só termina de limpar a virada depois deste evento */
+      if (this.destino !== null) requestAnimationFrame(() => this.passarFolha());
+      else this.refreshPendente();
     });
     this.pf.loadFromHTML(this.pageEls);
     this.suavizarCanto();
@@ -673,6 +683,65 @@ class FlipBook {
       this.jumpToPage(target);
     }
     return true;
+  }
+  /* dois cliques: o primeiro vira a folha como sempre e o segundo continua, em ritmo
+     rápido, até o capítulo vizinho. A conta parte de onde o livro estava no primeiro */
+  ligarDoisCliques(inicios: number[]) {
+    let origem: [number, number] | null = null;
+    this.el.addEventListener(
+      'mousedown',
+      (ev) => {
+        /* segundo clique com a folha no ar: sem isto o navegador seleciona a palavra */
+        if (ev.detail > 1) ev.preventDefault();
+        else origem = this.busy() ? null : this.paginasVisiveis();
+      },
+      true,
+    );
+    this.el.addEventListener('dblclick', (ev) => {
+      if (!origem || !this.pf || this.destino !== null) return;
+      const r = this.el.getBoundingClientRect();
+      /* mesma divisão que a biblioteca usa para o clique simples */
+      const meio = this.orientation() === 'portrait' ? 0.4 : 0.5;
+      const sentido = ev.clientX - r.left > r.width * meio ? 'proxima' : 'anterior';
+      const destino = inicioDoCapituloVizinho(inicios, ...origem, sentido);
+      if (destino === null) return;
+      if (MOVIMENTO_REDUZIDO) {
+        this.jumpToPage(destino);
+        return;
+      }
+      this.destino = destino;
+      this.sync();
+      if (this.state === 'flipping') this.apressarFolha();
+      else this.passarFolha();
+    });
+  }
+  /* a folha do primeiro clique, já no ar, acelera de onde está em vez de saltar */
+  apressarFolha() {
+    const render = this.pf!.getRender();
+    if (!render.animation) return;
+    const ritmo = TEMPO_PASSAGEM_MS / TEMPO_VIRADA_MS;
+    render.animation.durationFrame *= ritmo;
+    render.animation.startedAt = render.timer - (render.timer - render.animation.startedAt) * ritmo;
+  }
+  passarFolha() {
+    if (this.destino === null) return;
+    const [primeira, ultima] = this.paginasVisiveis();
+    const falta = this.destino > ultima ? 1 : this.destino < primeira ? -1 : 0;
+    /* chegou, ou o diário foi fechado no meio do caminho */
+    if (!falta || this.el.offsetWidth < 10) {
+      this.destino = null;
+      this.pf!.getSettings().flippingTime = TEMPO_CANTO_MS;
+      this.sync();
+      this.refreshPendente();
+      return;
+    }
+    if (falta > 0) this.pf!.flipNext('bottom');
+    else this.pf!.flipPrev('bottom');
+  }
+  /* primeira e última página à vista; capa e contracapa aparecem sozinhas */
+  paginasVisiveis(): [number, number] {
+    const dupla = this.orientation() === 'landscape' && this.meta[this.current].kind === 'spread';
+    return [this.current, this.current + (dupla ? 1 : 0)];
   }
   /* com o canto já levantado, a biblioteca gruda a ponta da folha no mouse na hora.
      Aqui a ponta anda até ele na mesma velocidade da animação do canto */
@@ -694,6 +763,7 @@ class FlipBook {
       else requestAnimationFrame(andar);
     };
     flip.showCorner = (pos) => {
+      if (this.destino !== null) return; /* entre uma folha e outra da passagem rápida */
       /* folha voltando: outro movimento do mouse encerraria a animação na hora */
       if (this.state === 'read' && flip.calc) return;
       if (this.state !== 'fold_corner' || !flip.isPointOnCorners(pos)) {
@@ -714,7 +784,7 @@ class FlipBook {
   refresh() {
     if (!this.ensureInit()) return;
     if (this.el.offsetWidth < 10) return;
-    if (this.state !== 'read') {
+    if (this.state !== 'read' || this.destino !== null) {
       this.pendingRefresh = true;
       return;
     }
@@ -723,10 +793,15 @@ class FlipBook {
     this.el.classList.toggle('is-portrait', this.pf!.getOrientation() === 'portrait');
     this.sync();
   }
+  refreshPendente() {
+    if (!this.pendingRefresh) return;
+    this.pendingRefresh = false;
+    this.refresh();
+  }
   /* virando (automático) ou assentando depois de soltar o canto arrastado:
    nenhum comando novo entra até a folha pousar */
   busy() {
-    return this.state === 'flipping' || this.state === 'user_fold';
+    return this.destino !== null || this.state === 'flipping' || this.state === 'user_fold';
   }
   orientation() {
     return this.pf
@@ -808,6 +883,7 @@ class FlipBook {
       this.ensureInit();
       return;
     }
+    this.destino = null;
     /* virada que ficou no meio ao fechar terminaria depois do salto, uma folha adiante */
     this.pf!.getRender().finishAnimation();
     this.pf!.turnToPage(page);
@@ -1011,7 +1087,12 @@ const diaryBook = new FlipBook(
   diarySpreads(),
   'Diário da campanha',
   'Corações de Corvale',
-  { width: 930, height: 1432, minWidth: 330 },
+  {
+    width: 930,
+    height: 1432,
+    minWidth: 330,
+    capitulos: Object.values(PAGINA_DO_CAPITULO), // chaves numéricas: já vêm em ordem
+  },
 );
 /* chamado pela navegação quando uma área fica visível (ver goto) */
 function refreshBooks(view: string): void {

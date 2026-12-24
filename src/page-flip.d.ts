@@ -26,7 +26,7 @@ declare module 'page-flip' {
     x: number;
     y: number;
   }
-  /* `calc`, `do`, `isPointOnCorners` e o `animation` do render são privados na biblioteca: a versão está
+  /* `calc`, `do`, `isPointOnCorners` e o `animation` e o `timer` do render são privados na biblioteca: a versão está
      travada em 2.0.7 no package.json, conferir aqui antes de atualizar */
   export interface FlipController {
     calc: { getPosition(): Ponto } | null;
@@ -45,7 +45,8 @@ declare module 'page-flip' {
     flipPrev(corner?: string): void;
     turnToPage(page: number): void;
     getRender(): {
-      animation: object | null;
+      animation: { startedAt: number; durationFrame: number } | null;
+      timer: number;
       finishAnimation(): void;
       convertToPage(pos: Ponto): Ponto;
     };
