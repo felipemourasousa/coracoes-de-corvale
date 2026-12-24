@@ -3380,8 +3380,10 @@ nav button:active {
   outline: 2px solid var(--forest);
   outline-offset: 2px;
 }
-.map-npcs button:hover span {
-  filter: brightness(1.25);
+@media (hover: hover) and (pointer: fine) {
+  .map-npcs button:hover span {
+    filter: brightness(1.25);
+  }
 }
 /* o recorte fica no span: no botão, cortaria o anel de foco */
 .map-npcs span {
