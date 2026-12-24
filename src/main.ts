@@ -144,6 +144,21 @@ function heroSpreads(): Abertura[] {
       '<p>' +
       h.conceito +
       '</p>' +
+      '<span class="pg-num">' +
+      (i + 1) +
+      '</span></div>';
+    /* a arte aparece só uma vez (1ª folha); o texto dos episódios segue nas páginas
+       seguintes, frente e verso. Episódio novo = mais uma página de texto aqui. */
+    const procura =
+      '<div class="pg">' +
+      '<p class="pg-head">A comitiva · Folha ' +
+      (i + 1) +
+      ' de 3</p>' +
+      '<h3>' +
+      h.name +
+      '</h3><p class="epithet">' +
+      h.epithet +
+      '</p>' +
       '<h4>O que procura</h4><ul>' +
       objs +
       '</ul>' +
@@ -153,8 +168,6 @@ function heroSpreads(): Abertura[] {
       '<span class="pg-num">' +
       (i + 1) +
       '</span></div>';
-    /* a arte aparece só uma vez (1ª folha); o texto dos episódios segue nas páginas
-       seguintes, frente e verso. Episódio novo = mais uma página de texto aqui. */
     const itens = h.ep02.itens
       .map(function (o) {
         return '<li>' + o + '</li>';
@@ -179,13 +192,6 @@ function heroSpreads(): Abertura[] {
       '<span class="pg-num">' +
       (i + 1) +
       '</span></div>';
-    /* página à espera do Ep. 03: sem conteúdo inventado */
-    const vazia =
-      '<div class="pg"><p class="pg-head">A comitiva · Folha ' +
-      (i + 1) +
-      ' de 3</p><span class="pg-num">' +
-      (i + 1) +
-      '</span></div>';
     return [
       {
         name: h.name,
@@ -196,10 +202,10 @@ function heroSpreads(): Abertura[] {
       },
       {
         name: h.name,
-        leftLabel: h.name + ' · Episódio 02',
-        rightLabel: h.name + ' · espaço para os próximos episódios',
-        left: right2,
-        right: vazia,
+        leftLabel: h.name + ' · o que procura',
+        rightLabel: h.name + ' · Episódio 02',
+        left: procura,
+        right: right2,
       },
     ];
   }).flat();

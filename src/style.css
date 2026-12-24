@@ -1631,6 +1631,7 @@ main {
   padding: 6.4cqw 8cqw 6.2cqw 10cqw;
 }
 .hero-stage .pg .pg-head {
+  font-size: var(--text-caption);
   margin-bottom: 1.7cqw;
 }
 .hero-stage .pg h3 {
@@ -1646,10 +1647,10 @@ main {
   margin-bottom: 2.1cqw;
 }
 .hero-stage .pg .tag {
-  font-size: clamp(10.5px, 2.4cqw, 12.5px);
+  font-size: clamp(11.5px, 2.6cqw, 13px);
 }
 .hero-stage .pg p {
-  font-size: clamp(11px, 2.95cqw, 15px);
+  font-size: clamp(13px, 3.4cqw, 16px);
   line-height: 1.46;
   margin-bottom: 1.8cqw;
 }
@@ -1661,7 +1662,7 @@ main {
   margin-bottom: 1.9cqw;
 }
 .hero-stage .pg ul li {
-  font-size: clamp(11px, 2.88cqw, 14.8px);
+  font-size: clamp(13px, 3.35cqw, 15.8px);
   line-height: 1.42;
   margin-bottom: 0.8cqw;
   padding-left: 4.7cqw;
@@ -1749,13 +1750,12 @@ main {
   .hero-stage .book {
     aspect-ratio: 0.694;
   }
-  /* folha de texto no retrato: fonte e respiros menores para descrição,
-     quatro tópicos e nota caberem inteiros sem cortar no rodapé */
+  /* folha de texto no retrato: 12,5px é o piso; o limite é a lista mais longa
+     do episódio caber inteira em 320px */
   .hero-stage .pg {
     padding: 5.4cqw 7.5cqw 5.2cqw 9.5cqw;
   }
   .hero-stage .pg .pg-head {
-    font-size: 12px;
     margin-bottom: 1.2cqw;
   }
   .hero-stage .pg h3 {
@@ -1771,10 +1771,10 @@ main {
     margin-bottom: 1.6cqw;
   }
   .hero-stage .pg .tag {
-    font-size: 10px;
+    font-size: 11.5px;
   }
   .hero-stage .pg p {
-    font-size: 10.5px;
+    font-size: 12.5px;
     line-height: 1.38;
     margin-bottom: 1.4cqw;
   }
@@ -1786,7 +1786,7 @@ main {
     margin-bottom: 1.4cqw;
   }
   .hero-stage .pg ul li {
-    font-size: 10.5px;
+    font-size: 12.5px;
     line-height: 1.36;
     margin-bottom: 0.6cqw;
   }
@@ -3456,7 +3456,7 @@ nav button:active {
 /* ============ bestiário: carta que vira ============ */
 .beasts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 360px));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 400px));
   gap: var(--space-6);
   justify-content: center;
 }
@@ -3508,9 +3508,9 @@ nav button:active {
 .beast-text {
   position: relative;
   pointer-events: none;
-  padding: 4cqw 11cqw 9cqw;
+  padding: 4cqw 9cqw 9cqw;
   text-align: center;
-  font-size: max(11px, 3.5cqw);
+  font-size: max(12.5px, 3.5cqw);
   line-height: 1.38;
   color: var(--ink);
 }
@@ -3534,7 +3534,7 @@ nav button:active {
 }
 .beast-text h4 {
   margin-top: 0.6em;
-  font-size: 0.86em;
+  font-size: max(12px, 0.86em);
   text-transform: uppercase;
   letter-spacing: var(--tracking-eyebrow);
   color: var(--gold-ink);
@@ -3604,6 +3604,10 @@ nav button:active {
   nav button {
     flex: none;
     padding: 12px var(--space-3);
+  }
+  /* a carta usa a margem da seção: sem essa largura a letra do verso não cabe em 5:7 */
+  .beasts {
+    margin-inline: calc(-1 * var(--space-5));
   }
 }
 @media (max-width: 1000px) {
