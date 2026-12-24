@@ -10,9 +10,8 @@ export interface Heroi {
   conceito: string;
   tags: string[];
   objetivos: string[];
-  nota: string;
-  /* página extra do Episódio 02: itens do que mudou e nota de mão */
-  ep02: { itens: string[]; nota: string };
+  /* uma página por episódio: itens do que aconteceu e nota de mão */
+  episodios: { n: number; itens: string[]; nota: string }[];
 }
 export interface Capitulo {
   n: number;

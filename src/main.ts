@@ -107,9 +107,29 @@ function coverHTML(title: string, sub: string, back: boolean): string {
     '</div>'
   );
 }
+/* folhas de cada herói: arte, ficha (história e o que procura) e uma página por episódio */
 function heroSpreads(): Abertura[] {
-  return HEROES.map(function (h, i) {
-    const left =
+  return HEROES.flatMap(function (h, i) {
+    const lista = (itens: string[]) =>
+      '<ul>' + itens.map((item) => '<li>' + item + '</li>').join('') + '</ul>';
+    const folha = (classe: string, marca: string, corpo: string) =>
+      '<div class="pg ' +
+      classe +
+      '"><p class="pg-head">A comitiva · Folha ' +
+      (i + 1) +
+      ' de ' +
+      HEROES.length +
+      marca +
+      '</p><h3>' +
+      h.name +
+      '</h3><p class="epithet">' +
+      h.epithet +
+      '</p>' +
+      corpo +
+      '<span class="pg-num">' +
+      (i + 1) +
+      '</span></div>';
+    const arte =
       '<div class="pg-art">' +
       '<div class="class-row"><img draggable="false" src="' +
       h.icon +
@@ -124,97 +144,45 @@ function heroSpreads(): Abertura[] {
       '<p class="art-cap">' +
       h.caption +
       '</p></div>';
-    const tags = h.tags
-      .map(function (t) {
-        return '<span class="tag">' + t + '</span>';
-      })
-      .join('');
-    const objs = h.objetivos
-      .map(function (o) {
-        return '<li>' + o + '</li>';
-      })
-      .join('');
-    const right =
-      '<div class="pg pg-folgada">' +
-      '<p class="pg-head">A comitiva · Folha ' +
-      (i + 1) +
-      ' de 3</p>' +
-      '<h3>' +
-      h.name +
-      '</h3><p class="epithet">' +
-      h.epithet +
-      '</p>' +
+    const ficha = folha(
+      'pg-ficha',
+      '',
       '<div class="tags">' +
-      tags +
-      '</div>' +
-      '<p>' +
-      h.conceito +
-      '</p>' +
-      '<span class="pg-num">' +
-      (i + 1) +
-      '</span></div>';
-    /* a arte aparece só uma vez (1ª folha); o texto dos episódios segue nas páginas
-       seguintes, frente e verso. Episódio novo = mais uma página de texto aqui. */
-    const procura =
-      '<div class="pg pg-folgada">' +
-      '<p class="pg-head">A comitiva · Folha ' +
-      (i + 1) +
-      ' de 3</p>' +
-      '<h3>' +
-      h.name +
-      '</h3><p class="epithet">' +
-      h.epithet +
-      '</p>' +
-      '<h4>O que procura</h4><ul>' +
-      objs +
-      '</ul>' +
-      '<p class="hand-note">' +
-      h.nota +
-      '</p>' +
-      '<span class="pg-num">' +
-      (i + 1) +
-      '</span></div>';
-    const itens = h.ep02.itens
-      .map(function (o) {
-        return '<li>' + o + '</li>';
-      })
-      .join('');
-    const right2 =
-      '<div class="pg">' +
-      '<p class="pg-head">A comitiva · Folha ' +
-      (i + 1) +
-      ' de 3 · Episódio 02</p>' +
-      '<h3>' +
-      h.name +
-      '</h3><p class="epithet">' +
-      h.epithet +
-      '</p>' +
-      '<h4>O que mudou no Episódio 02</h4><ul>' +
-      itens +
-      '</ul>' +
-      '<p class="hand-note">' +
-      h.ep02.nota +
-      '</p>' +
-      '<span class="pg-num">' +
-      (i + 1) +
-      '</span></div>';
-    return [
-      {
-        name: h.name,
-        leftLabel: h.name + ' · arte',
-        rightLabel: h.name,
-        left: left,
-        right: right,
-      },
-      {
-        name: h.name,
-        leftLabel: h.name + ' · o que procura',
-        rightLabel: h.name + ' · Episódio 02',
-        left: procura,
-        right: right2,
-      },
+        h.tags.map((t) => '<span class="tag">' + t + '</span>').join('') +
+        '</div><p>' +
+        h.conceito +
+        '</p><h4>O que procura</h4>' +
+        lista(h.objetivos),
+    );
+    const paginas = [
+      { label: h.name + ' · arte', html: arte },
+      { label: h.name, html: ficha },
+      ...h.episodios.map(function (ep) {
+        const titulo = 'Episódio ' + String(ep.n).padStart(2, '0');
+        return {
+          label: h.name + ' · ' + titulo,
+          html: folha(
+            '',
+            ' · ' + titulo,
+            '<h4>O que aconteceu no ' +
+              titulo +
+              '</h4>' +
+              lista(ep.itens) +
+              '<p class="hand-note">' +
+              ep.nota +
+              '</p>',
+          ),
+        };
+      }),
     ];
-  }).flat();
+    return emAberturas(paginas).map(([left, right]) => ({
+      name: h.name,
+      leftLabel: left.label,
+      rightLabel: right ? right.label : h.name,
+      left: left.html,
+      right: right ? right.html : '<div class="pg"></div>',
+    }));
+  });
 }
 /* Paginação do diário: a imagem aparece só na abertura do capítulo
    (esquerda, com "Capítulo N" e o título; texto à direita). A continuação
@@ -898,10 +866,6 @@ class FlipBook {
     if (MOVIMENTO_REDUZIDO) this.pf!.turnToPage(page);
     else this.pf!.flip(page, 'bottom');
   }
-  /* abre direto numa abertura (aba do herói, retrato da comitiva) */
-  goToSpread(spreadIdx: number) {
-    this.flipToPage(1 + spreadIdx * 2);
-  }
   /* salto instantâneo, sem virada animada: o diário já nasce aberto no
    capítulo 1, sem passar pela capa fechada */
   jumpToPage(page: number) {
@@ -1088,17 +1052,22 @@ function scrollToId(id: string | null): void {
 }
 
 /* ============ livros ============ */
+const ABERTURAS_DOS_HEROIS = heroSpreads();
+/* página da arte de cada herói, que abre a parte dele no livro */
+const PAGINA_DO_HEROI = HEROES.map(
+  (h) => 1 + 2 * ABERTURAS_DOS_HEROIS.findIndex((a) => a.name === h.name),
+);
 const heroBook = new FlipBook(
   elemento('hero-book'),
   elemento('hero-controls'),
-  heroSpreads(),
+  ABERTURAS_DOS_HEROIS,
   'A Comitiva',
   'Uller, Althea e Kelvis · Corações de Corvale',
   {
     width: 640,
     height: 922,
     minWidth: 350,
-    capitulos: HEROES.map((_, i) => i * 4 + 1), // cada herói ocupa duas aberturas, quatro páginas
+    capitulos: PAGINA_DO_HEROI,
   },
 );
 const diaryBook = new FlipBook(
@@ -1122,7 +1091,7 @@ function openHero(i: number): void {
   goto('personagens');
   setTimeout(
     function () {
-      heroBook.goToSpread(i * 2);
+      heroBook.flipToPage(PAGINA_DO_HEROI[i]);
     },
     MOVIMENTO_REDUZIDO ? 60 : 480,
   );

@@ -21,9 +21,9 @@ Branch `feat/locais-mundo-campanha` (commits locais, sem push; PR só com o ok d
 - [x] **3. Mundo: visual aprovado pelo Felipe**, sem o selo. Commit `2839c62`; para voltar, `git revert 2839c62`. Contraste mínimo 8,5:1 de 320 a 1366px.
 - [x] **4. NPCs: arte do Beaks** (`asset-56` card, `asset-57` rosto) **e do Liafail Mackross** (`asset-58` e `asset-59`) no card, no grafo e no mapa. Originais em `docs/_retratos/*-original.webp` (fora do Git). Os textos das fichas não mudaram.
 
-- [x] **5. Personagens sem botões e livro maior** (pedido de 24/12/2026). Saíram as abas e os botões de folha; estes só aparecem com foco de teclado, como no diário. Dois cliques ou toques vão ao herói vizinho (`capitulos` no `heroBook`, 4 páginas por herói: Ep. 03 com abertura nova muda essa conta e a de `openHero`). Letra em `cqw`, sem teto; `.pg-folgada` aumenta a das páginas com menos texto. Arte na largura toda da folha. Texto cabe de 320 a 1920px.
-
-As fichas dos heróis ainda dizem "Rosa" em alguns itens (`src/data/personagens.ts`); o nome no site é Rosamund. Perguntar se troca.
+- [x] **5. Personagens sem botões e livro maior** (pedido de 24/12/2026). Saíram as abas e os botões de folha; estes só aparecem com foco de teclado, como no diário. Dois cliques ou toques vão ao herói vizinho (`PAGINA_DO_HEROI`). Arte na largura toda da folha.
+- [x] **6. Folhas dos heróis reorganizadas** (pedido dele): arte; ficha com história e "O que procura"; depois uma página por episódio (`episodios` em `personagens.ts`). Letra em `cqw`: ficha 3,6, episódios 3,9. Texto cabe de 320 a 1920px; em 320px a ficha fica com 11,7px, abaixo do piso de 12,5px.
+- [ ] Felipe conferir os itens do Episódio 01 dos três heróis, escritos a partir da crônica aprovada. As notas de mão antigas não mudaram.
 
 Ainda sem resposta dele: textos do Mundo, posição dos pins (a da Senhora Dolorosa é aproximada), sensação do canto da folha, se quer mudar o texto das fichas do Beaks e do Liafail e se quer push e PR.
 
@@ -33,7 +33,7 @@ Ainda sem resposta dele: textos do Mundo, posição dos pins (a da Senhora Dolor
 - **Episódio 01:** capítulos 1–4, páginas 1–22. Crônica trocada pela versão revisada pelo Felipe (PR #2).
 - **Episódio 02 ("Quando a paz dos vales quebrou", jogado em 18/12/2026):** capítulos **5–8**, páginas **23–46** (12 aberturas). Numeração de capítulos e páginas contínua, sem reset (o Ep. 03 começa no capítulo 9). Fim do episódio: o grupo na estrada de volta a Corvale, com a decisão em aberto entre seguir os rastros da criatura ou fazer o ritual na borda do pântano.
 - **Campanha:** a linha da timeline liga todos os episódios (calculada em `src/main.ts`). O quadro inteiro do episódio abre o diário na primeira página dele. O resumo do card é escrito a partir do texto aprovado dos capítulos (regra no README, passo 3 de "Episódio novo").
-- **Personagens:** a arte de cada herói aparece uma vez só (1ª abertura: arte + ficha). A 1ª abertura mostra arte à esquerda e nome, tags e conceito à direita; a 2ª, "O que procura" com a nota do Ep. 01 à esquerda e "O que mudou no Episódio 02" à direita. Montagem em `heroSpreads()` (`src/main.ts`); dados em `src/data/personagens.ts`. Não há mais página em branco: o Ep. 03 pede uma abertura nova no código.
+- **Personagens:** 1ª abertura com a arte e a ficha (tags, história, o que procura); depois uma página por episódio, montada de `episodios` em `src/data/personagens.ts` por `heroSpreads()` (`src/main.ts`). Com número ímpar de episódios, a última página fica em branco.
 - **Sinal da fogueira de folhas verdes:** quem combinou com Beaks foi a Althea (corrigido na crônica do cap. 6, no card/grafo do Beaks e nas notas dos heróis).
 - **Virada de página:** a sombra do vinco central some enquanto a folha vira (classe `is-flipping`), para a folha não ficar por baixo dela.
 - **NPCs (7 cards; a criatura foi para o Bestiário):** Rosamund (antes Rosa), Jade, Lance Tubroot, Willow, A criatura da cevada, Beaks, Aleonora e Liafail Mackross. A criatura usa o nome oficial, Waken Sentry (decisão do Felipe em 23/12/2026). Sem placeholder de "novos rostos".
