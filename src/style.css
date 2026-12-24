@@ -3190,12 +3190,12 @@ nav button:active {
   cursor: pointer;
   transition: scale 0.18s ease;
 }
-/* pin de local: a ponta de baixo é que marca o lugar */
+/* pin de local: a ponta marca o lugar, e no desenho ela fica embaixo, a 11,4% da esquerda */
 .map-pin {
   position: absolute;
-  width: clamp(16px, 2.6vw, 34px);
-  translate: -50% -100%;
-  transform-origin: 50% 100%;
+  width: clamp(14px, 2vw, 26px);
+  translate: -11.4% -100%;
+  transform-origin: 11.4% 100%;
   z-index: 2;
   cursor: pointer;
   filter: drop-shadow(0 2px 3px rgba(20, 10, 0, 0.55));
@@ -3204,6 +3204,10 @@ nav button:active {
 .map-pin img {
   display: block;
   width: 100%;
+}
+/* lugar só citado, onde a mesa ainda não foi */
+.map-pin.citado img {
+  filter: grayscale(1) brightness(2.6);
 }
 .map-pin.on {
   scale: 1.35;

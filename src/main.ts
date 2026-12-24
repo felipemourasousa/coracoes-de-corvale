@@ -1378,7 +1378,10 @@ const TITULO_DO_CAPITULO = new Map(
 );
 function itemLugar(local: LocalDoMapa): ItemDoMapa {
   const lugar = LUGARES.find((l) => l.titulo === local.titulo)!;
-  const pino = botao('map-pin', '<img src="' + urlAsset('/assets/asset-54.webp') + '" alt="" />');
+  const pino = botao(
+    local.capitulos.length ? 'map-pin' : 'map-pin citado',
+    '<img src="' + urlAsset('/assets/asset-55.webp') + '" alt="" />',
+  );
   posicionar(pino, local.x, local.y);
   pino.setAttribute('aria-label', local.titulo);
   pino.setAttribute('aria-pressed', 'false');
