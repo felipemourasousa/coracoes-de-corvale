@@ -381,7 +381,15 @@ export const NPC_DATA: Record<string, Npc> = {
     mystery:
       'O que a vila decide quando amanhecer. Também não se sabe se o sinal da fogueira de folhas verdes vai ser aceso, nem por quem.',
     nodes: [
-      { id: 'beaks', label: 'Beaks', initial: 'B', center: true, x: 50, y: 50 },
+      {
+        id: 'beaks',
+        label: 'Beaks',
+        img: urlAsset('/assets/asset-57.webp'),
+        pos: '50% 50%',
+        center: true,
+        x: 50,
+        y: 50,
+      },
       heroNode('althea', 16, 28),
       {
         id: 'aleonora',
@@ -441,7 +449,14 @@ export const NPC_DATA: Record<string, Npc> = {
       },
       heroNode('uller', 16, 28),
       heroNode('kelvis', 84, 28),
-      { id: 'beaks', label: 'Beaks', initial: 'B', x: 16, y: 78 },
+      {
+        id: 'beaks',
+        label: 'Beaks',
+        img: urlAsset('/assets/asset-57.webp'),
+        pos: '50% 50%',
+        x: 16,
+        y: 78,
+      },
       { id: 'vila', label: 'Vila de Corvale', initial: 'V', x: 84, y: 78 },
       { id: 'marechal', label: 'Marechal Vermelha', initial: 'M', mystery: true, x: 50, y: 12 },
     ],
@@ -498,7 +513,15 @@ export const NPC_DATA: Record<string, Npc> = {
     mystery:
       'Se a criatura da cevada é mesmo uma das criaturas do crepúsculo das histórias dele. Ninguém confirmou, mas a avó de Willow também contava histórias assim.',
     nodes: [
-      { id: 'liafail', label: 'Liafail Mackross', initial: 'L', center: true, x: 50, y: 50 },
+      {
+        id: 'liafail',
+        label: 'Liafail Mackross',
+        img: urlAsset('/assets/asset-59.webp'),
+        pos: '50% 50%',
+        center: true,
+        x: 50,
+        y: 50,
+      },
       { id: 'vila', label: 'Vila de Corvale', initial: 'V', x: 16, y: 78 },
       {
         id: 'crepusculo',

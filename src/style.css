@@ -3028,6 +3028,10 @@ nav button:active {
   .npc .npc-img:not(.cutout) img {
     object-position: 50% 24%;
   }
+  /* nestas artes a cabeça encosta no topo */
+  .npc:is([data-npc='beaks'], [data-npc='liafail']) .npc-img img {
+    object-position: 50% 0;
+  }
   .npc .npc-img::after {
     background: linear-gradient(180deg, transparent 60%, rgba(248, 240, 218, 0.9));
   }
@@ -3193,8 +3197,10 @@ nav button:active {
   width: 100%;
 }
 /* lugar só citado, onde a mesa ainda não foi */
+/* mesmo vermelho, mais claro: só a transparência escurecia sobre a mata e o rio */
 .map-pin.citado img {
-  filter: grayscale(1) brightness(2.6);
+  filter: saturate(0.75) brightness(1.4);
+  opacity: 0.75;
 }
 .map-pin.on {
   scale: 1.35;
