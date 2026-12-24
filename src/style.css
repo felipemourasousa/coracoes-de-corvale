@@ -2152,6 +2152,7 @@ html.npc-lock body {
 }
 .map-side {
   grid-area: 1 / 2;
+  container-type: inline-size;
   position: sticky;
   top: calc(var(--header-h) + var(--space-4));
   max-height: calc(100svh - var(--header-h) - var(--space-6));
@@ -3137,10 +3138,26 @@ nav button:active {
   background: var(--forest-3);
   color: var(--parchment);
 }
+/* colunas iguais: todo botão tem o mesmo tamanho, seja qual for o nome.
+   3 por linha no painel largo, alinhadas às abas de cima; 2 no estreito.
+   Lista longa rola dentro dela (o meio botão à mostra avisa), sem empurrar o quadro */
 .map-list {
-  display: flex;
-  flex-wrap: wrap;
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: var(--space-2);
+  max-height: calc(5.5 * (var(--btn-touch-h) + var(--space-2)));
+  scrollbar-width: thin;
+  overflow-y: auto;
+  /* espaço para o anel de foco não ser cortado */
+  margin: calc(-1 * var(--space-1));
+  padding: var(--space-1);
+}
+@container (min-width: 480px) {
+  .map-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 .map-chip {
   min-height: var(--btn-touch-h);
@@ -3149,7 +3166,8 @@ nav button:active {
   border: 1px solid rgba(168, 127, 45, 0.55);
   color: var(--forest);
   font-size: var(--text-small);
-  text-align: left;
+  line-height: var(--btn-leading);
+  text-align: center;
   cursor: pointer;
 }
 .map-chip[aria-pressed='true'] {
@@ -3196,9 +3214,11 @@ nav button:active {
   color: var(--ink-soft);
   line-height: var(--leading-body);
 }
+/* um por linha, todos do tamanho do maior */
 .map-actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-auto-rows: 1fr;
+  width: fit-content;
   gap: var(--space-2);
   margin-top: var(--space-4);
 }
