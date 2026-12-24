@@ -69,11 +69,18 @@ Sem cards gooey, sem "Fios em aberto" (volta como quadro de missões quando as m
 - **Arrasto no retrato (celular):** com o mouse, a folha só vira se o arrasto passar da borda da página. Comportamento da biblioteca, já existia; o toque usa swipe e não foi testado com toque real.
 - O resumo de cada card da timeline ainda é escrito à mão no `index.html`; poderia vir de `episodios.ts` para não duplicar.
 
-## Próximo passo
+## Próximo passo: auditoria de design (pedida em 23/12/2026, ainda não executada)
 
-Na branch `feat/mapa-bestiario` (sem push), depois do `/clear`:
+Pedido do Felipe: "faça uma auditoria de design na landingpage, indicando pontos a melhorar". Entregar só o relatório; nenhuma mudança no site sem ele escolher o que fazer. "Landing page" é como ele chama o site inteiro (as sete abas); em dúvida, confirmar.
 
-1. O Felipe conferir a aba Mapa e a carta.
+- Skills instaladas só neste projeto, em `.claude/skills/`: `refactoring-ui`, `web-typography` e `design-everyday-things` (wondelai, registradas em `skills-lock.json`; as pastas ficam fora do Git). Conteúdo conferido: só Markdown, sem scripts.
+- `DESIGN.md` é a autoridade visual; as skills da wondelai só consultam. Não reabrir o que está em "Decisões que não reabrir".
+- Ver o site em uso antes de opinar (desktop 1920 e 1366, celular 375 e 320). Servidor: `npm run dev -- --port 5199 --strictPort` (pode já estar ligado). **Nunca a porta 5173.**
+- Modelo e esforço: auditoria é revisão, Opus com esforço high.
+
+## Pendências da branch `feat/mapa-bestiario` (commits locais, sem push)
+
+1. O Felipe conferir a aba Mapa (filtros Cenas / Locais / NPCs / Bestiário). Se contar como é a casa dos Tubroot, trocar o texto do local (hoje vem do card do Mundo e fala mais de quem mora lá).
 2. Ele ainda **não aprovou** os três resumos das cenas (`src/data/mapa.ts`), a frase nova na introdução da aba Mapa ("Escolha o que marcar no mapa e passe o mouse ou toque num ponto.") nem o verso da carta (`index.html`). Pedir a aprovação antes de push e PR.
 3. Revisão final (Opus, esforço high) antes do PR.
 

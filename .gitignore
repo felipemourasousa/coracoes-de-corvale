@@ -6,3 +6,9 @@ dist/
 
 # Livro do cenário (uso privado da mesa, não distribuir)
 docs/
+
+# skills:start
+/.claude/skills/design-everyday-things
+/.claude/skills/refactoring-ui
+/.claude/skills/web-typography
+# skills:end
