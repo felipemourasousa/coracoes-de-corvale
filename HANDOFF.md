@@ -1,10 +1,10 @@
 # HANDOFF — Corações de Corvale
 
-Atualizado em 2026-12-24. Episódio 02 e as revisões da mesa já estão na `main`. Em andamento: branch local `feat/mapa-bestiario` (aba Mapa e aba Bestiário), com as duas abas **construídas e testadas, sem push**: textos aprovados pelo Felipe.
+Atualizado em 2026-12-24. Na `main` e no ar: Episódio 02, abas Mapa e Bestiário, auditoria de design, diário sem quadro e correção do arrasto no celular (PR #4).
 
 ## Estado atual
 
-- Projeto Vite + TypeScript. Site publicado pelo GitHub Pages a cada push na `main` (ver README). Sete áreas (na branch): Início, Personagens (livro StPageFlip), Campanha (timeline + diário em overlay), Mapa (pontos de `src/data/mapa.ts`), Mundo (lugares), NPCs (cards com painel de background e grafo de vínculos), Bestiário (carta que vira).
+- Projeto Vite + TypeScript. Site publicado pelo GitHub Pages a cada push na `main` (ver README). Sete áreas: Início, Personagens (livro StPageFlip), Campanha (timeline + diário em overlay), Mapa (pontos de `src/data/mapa.ts`), Mundo (lugares), NPCs (cards com painel de background e grafo de vínculos), Bestiário (carta que vira).
 - **Episódio 01:** capítulos 1–4, páginas 1–22. Crônica trocada pela versão revisada pelo Felipe (PR #2).
 - **Episódio 02 ("Quando a paz dos vales quebrou", jogado em 18/12/2026):** capítulos **5–8**, páginas **23–46** (12 aberturas). Numeração de capítulos e páginas contínua, sem reset (o Ep. 03 começa no capítulo 9). Fim do episódio: o grupo na estrada de volta a Corvale, com a decisão em aberto entre seguir os rastros da criatura ou fazer o ritual na borda do pântano.
 - **Campanha:** a linha da timeline liga todos os episódios (calculada em `src/main.ts`). O quadro inteiro do episódio abre o diário na primeira página dele. O resumo do card é escrito a partir do texto aprovado dos capítulos (regra no README, passo 3 de "Episódio novo").
@@ -12,12 +12,12 @@ Atualizado em 2026-12-24. Episódio 02 e as revisões da mesa já estão na `mai
 - **Sinal da fogueira de folhas verdes:** quem combinou com Beaks foi a Althea (corrigido na crônica do cap. 6, no card/grafo do Beaks e nas notas dos heróis).
 - **Virada de página:** a sombra do vinco central some enquanto a folha vira (classe `is-flipping`), para a folha não ficar por baixo dela.
 - **NPCs (7 cards; a criatura foi para o Bestiário):** Rosamund (antes Rosa), Jade, Lance Tubroot, Willow, A criatura da cevada, Beaks, Aleonora e Liafail Mackross. A criatura usa o nome oficial, Waken Sentry (decisão do Felipe em 23/12/2026). Sem placeholder de "novos rostos".
-- **Mundo:** lugares visitados no Ep. 02 (campo de cevada, vila de Corvale, lareira da cidade, cabana de Rosamund), três lugares citados e não visitados (pântanos do sul, Senhora Dolorosa, Travessia do Sul) e a história de Gwyrdolin no card "O que o vale conta". Na branch, o mapa saiu para a aba Mapa (marcador 3 na cabana de Rosamund, rota de ida e volta do Ep. 02).
+- **Mundo:** lugares visitados no Ep. 02 (campo de cevada, vila de Corvale, lareira da cidade, cabana de Rosamund), três lugares citados e não visitados (pântanos do sul, Senhora Dolorosa, Travessia do Sul) e a história de Gwyrdolin no card "O que o vale conta". O mapa saiu para a aba Mapa (marcador 3 na cabana de Rosamund, rota de ida e volta do Ep. 02).
 - Conteúdo em `src/data/` (episodios, personagens, npcs, lugares); `src/main.ts` é só lógica. Assets em `public/assets/` como `asset-NN`.
 - Arte nova: `asset-39`/`41` (Rosamund, card e rosto), `asset-40`/`42` (Aleonora), `asset-43`/`44` (criatura). A Jade está sem imagem por enquanto (a que estava no card era da Willow).
 - Verificação das revisões (PR #2): `tsc --noEmit` limpo; virada testada no navegador no desktop (botões até a contracapa e volta, cliques repetidos, arrasto e teclado) nos dois livros. Lint, format e build não foram rodados de novo nessa rodada.
 
-## Em andamento: aba Mapa e aba Bestiário (aprovado pelo Felipe em 23/12/2026)
+## Aba Mapa e aba Bestiário (publicadas em 24/12/2026)
 
 O projeto não tem pasta `openspec/`, então a lista de tarefas é esta. Termos em `GLOSSARY.md`.
 
@@ -42,7 +42,7 @@ Imagens limpas em `docs/_carta-waken-sentry/` (`frente.png` e `verso.png`, 636×
 - [x] Bestiário com a carta (`asset-52` frente, `asset-53` verso) e nome Waken Sentry.
 - [x] README e DESIGN.md.
 - [x] `npm test`, type-check, lint e format nos arquivos do projeto, build e conferência em 320, 375, 821, 1000 e 1280px.
-- [x] Felipe aprovou os três resumos das cenas, a introdução da aba Mapa e o verso da carta (23/12/2026). Falta: push e PR.
+- [x] Felipe aprovou os três resumos das cenas, a introdução da aba Mapa e o verso da carta (23/12/2026).
 
 ### Aba Mapa nova e nome na carta (feito em 23/12/2026, aguardando o Felipe ver)
 
@@ -88,7 +88,7 @@ Prioridade, da maior para a menor:
 
 Não testado: toque real, leitor de tela, Safari, Firefox, zoom de 200% e contraste dos selos do Mundo.
 
-## Pendências da branch `feat/mapa-bestiario` (commits locais, sem push)
+## Depois do PR #4
 
 1. O Felipe conferir a aba Mapa (filtros Cenas / Locais / NPCs / Bestiário). Se contar como é a casa dos Tubroot, trocar o texto do local (hoje vem do card do Mundo e fala mais de quem mora lá).
 2. Aprovados pelo Felipe em 23/12/2026: os três resumos das cenas, a frase da introdução da aba Mapa e o verso da carta.
@@ -97,6 +97,6 @@ Não testado: toque real, leitor de tela, Safari, Firefox, zoom de 200% e contra
 5. Diário sem quadro nem barra, ocupando a janela, com cabeçalho em cada folha e × no canto (24/12/2026): o Felipe aprovou o plano, falta conferir o resultado.
 6. Revisão final feita em 24/12/2026: testes, lint, build e as sete abas conferidos no build com a base do GitHub Pages, sem erro de carregamento; nenhum texto cortado no diário nem nas fichas, de 320 a 1920px.
 7. Arrasto no celular (folha única) virava ao contrário: corrigido em 24/12/2026, a pedido do Felipe. A `page-flip` escolhia o sentido por onde o dedo estava após 250ms; agora o `FlipBook` trata o arrasto em folha única e a regra fica em `src/arrasto.ts`, com teste. A folha vira ao soltar o dedo, sem acompanhar o movimento. Conferido nos dois livros com toque emulado (arrasto, toque simples, rolagem vertical e pinça); falta toque real.
-8. Push e PR, depois da conferência do Felipe (itens 1, 4 e 5).
+8. PR #4 com merge e publicação feitos em 24/12/2026. Falta conferir o arrasto num celular real.
 
 Depois, na sessão do Episódio 03: seguir o README ("Episódio novo"), com crônica aprovada capítulo a capítulo antes de subir. O Ep. 03 começa na página 47 e no capítulo 9.
