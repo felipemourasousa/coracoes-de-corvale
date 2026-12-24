@@ -69,14 +69,24 @@ Sem cards gooey, sem "Fios em aberto" (volta como quadro de missões quando as m
 - **Arrasto no retrato (celular):** com o mouse, a folha só vira se o arrasto passar da borda da página. Comportamento da biblioteca, já existia; o toque usa swipe e não foi testado com toque real.
 - O resumo de cada card da timeline ainda é escrito à mão no `index.html`; poderia vir de `episodios.ts` para não duplicar.
 
-## Próximo passo: auditoria de design (pedida em 23/12/2026, ainda não executada)
+## Auditoria de design (feita em 23/12/2026; nada mudado no site, Felipe escolhe o que fazer)
 
-Pedido do Felipe: "faça uma auditoria de design na landingpage, indicando pontos a melhorar". Entregar só o relatório; nenhuma mudança no site sem ele escolher o que fazer. "Landing page" é como ele chama o site inteiro (as sete abas); em dúvida, confirmar.
+Vista em 1920, 1366, 375 e 320px, com diário, livro, janela de NPC, carta, mapa e carrossel abertos. Celular emulado no Chromium, sem toque real. Servidor: `npm run dev -- --port 5199 --strictPort`. **Nunca a porta 5173.**
 
-- Skills instaladas só neste projeto, em `.claude/skills/`: `refactoring-ui`, `web-typography` e `design-everyday-things` (wondelai, registradas em `skills-lock.json`; as pastas ficam fora do Git). Conteúdo conferido: só Markdown, sem scripts.
-- `DESIGN.md` é a autoridade visual; as skills da wondelai só consultam. Não reabrir o que está em "Decisões que não reabrir".
-- Ver o site em uso antes de opinar (desktop 1920 e 1366, celular 375 e 320). Servidor: `npm run dev -- --port 5199 --strictPort` (pode já estar ligado). **Nunca a porta 5173.**
-- Modelo e esforço: auditoria é revisão, Opus com esforço high.
+Prioridade, da maior para a menor:
+
+- [ ] 1. **Home não leva à crônica.** "Descer aos Vales" só rola a página; não há botão para o episódio mais recente, nem no fecho que fala do diário.
+- [ ] 2. **Letra pequena.** Ficha dos heróis: 11px em 1366 e 10,5px em 375 (o piso do `DESIGN.md` no celular é ~12,5px). Verso da carta: texto 12,6/11,4px, subtítulos 10,8/9,8px.
+- [ ] 3. **Título da Home apagado no celular.** Contraste mediano 1,9:1 em 375 e 1,5:1 em 320, já contando a sombra (mínimo 3:1).
+- [ ] 4. **Mapa no celular: o primeiro toque num ponto falha.** O `mouseenter` redesenha o quadro, a altura muda, o mapa desloca e o clique cai fora do pino. No segundo toque a tela rola, mas o quadro para embaixo do cabeçalho (falta `scroll-margin-top`). Ver `ligarItem()` em `src/main.ts`.
+- [ ] 5. **O mapa abre sem nenhum ponto à vista** (pontos a ~1230–1320px numa janela de 768). Trocar o filtro não rola até eles, e o botão da Cena 1 não aparece marcado com a Cena 1 aberta.
+- [ ] 6. **Nomes que enganam.** As folhas de NPC no quadro do mapa parecem botões e não são. A tag "Rosa" da Campanha só abre o topo da aba NPCs, onde o card se chama Rosamund.
+- [ ] 7. **Rostos cortados** nos cards de Rosamund e Aleonora no celular.
+- [ ] 8. **Setas do teclado no diário** só funcionam depois de focar o livro; ao abrir, o foco está em "Fechar".
+
+Menores: card do Beaks diz que o sinal foi combinado com Uller (é a Althea; `index.html`, perto da linha 868); frase da comitiva na Home quebrada ("e um ferreiro viajante que procura a filha"); "O que o vale conta" com ~162 caracteres por linha; link "Background e vínculos" com contraste 3,95:1 no desktop (mínimo 4,5:1); botões do livro à esquerda sob título centralizado; cards laterais do carrossel dizem "Abrir a folha", mas o clique só os traz ao centro.
+
+Não testado: toque real, leitor de tela, Safari, Firefox, zoom de 200% e contraste dos selos do Mundo.
 
 ## Pendências da branch `feat/mapa-bestiario` (commits locais, sem push)
 
