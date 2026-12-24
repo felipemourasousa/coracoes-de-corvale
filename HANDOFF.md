@@ -1,6 +1,6 @@
 # HANDOFF — Corações de Corvale
 
-Atualizado em 2026-12-23. Episódio 02 e as revisões da mesa já estão na `main`. Em andamento: branch local `feat/mapa-bestiario` (aba Mapa e aba Bestiário), com as duas abas **construídas e testadas, sem push**: textos aprovados pelo Felipe.
+Atualizado em 2026-12-24. Episódio 02 e as revisões da mesa já estão na `main`. Em andamento: branch local `feat/mapa-bestiario` (aba Mapa e aba Bestiário), com as duas abas **construídas e testadas, sem push**: textos aprovados pelo Felipe.
 
 ## Estado atual
 
@@ -95,7 +95,10 @@ Não testado: toque real, leitor de tela, Safari, Firefox, zoom de 200% e contra
 3. Textos e visual da rodada 2 (frase da comitiva e "Trazer ao centro") aprovados pelo Felipe em 23/12/2026.
 4. Rodada 3 (letra das fichas e do verso da carta) feita em 23/12/2026; o Felipe aprovou o plano, falta conferir o resultado.
 5. Diário sem quadro nem barra, ocupando a janela, com cabeçalho em cada folha e × no canto (24/12/2026): o Felipe aprovou o plano, falta conferir o resultado.
-6. Revisão final (Opus, esforço high) antes do PR.
-7. Bug anterior a estas mudanças, a decidir: no celular (folha única), arrasto mais lento que ~250ms vira no sentido contrário (testado com toque emulado no diário, em 375px; igual no commit 57f8b41). Toque na folha e deslize rápido funcionam.
+6. Revisão final feita em 24/12/2026: testes, lint, build e as sete abas conferidos no build com a base do GitHub Pages, sem erro de carregamento; nenhum texto cortado no diário nem nas fichas, de 320 a 1920px. Sobra o item 7.
+7. **A decidir antes do PR: arrasto no celular (folha única) vira ao contrário.** Todo arrasto acima de ~250ms é afetado, e um deslize vertical também vira a folha. O defeito é anterior à branch, mas pesa mais agora, porque o diário não tem mais botões visíveis.
+   - Causa: a `page-flip` só trata o toque como arrasto depois de 250ms e escolhe o sentido pela posição do dedo naquele instante, não por onde ele começou (`UI.ts` e `getDirectionByPoint`).
+   - Correção testada só no navegador, com toque emulado no diário em 375px: em folha única, segurar o `touchstart` antes da biblioteca e virar no `touchend` pelo sentido do dedo. Arrasto rápido, de 400 e de 800ms, toque nas bordas e deslize vertical ficaram certos.
+   - Custo: em folha única a folha deixa de acompanhar o dedo e vira ao soltar (ajustar a frase do `DESIGN.md`). Falta testar no livro dos heróis e com toque real.
 
 Depois, na sessão do Episódio 03: seguir o README ("Episódio novo"), com crônica aprovada capítulo a capítulo antes de subir. O Ep. 03 começa na página 47 e no capítulo 9.
