@@ -983,6 +983,8 @@ function iniciarCarrossel(): void {
       } else {
         card.setAttribute('data-slot', String(depois));
       }
+      card.querySelector('.open-hint')!.textContent =
+        depois === 0 ? 'Abrir a folha' : 'Trazer ao centro';
     });
   }
 
