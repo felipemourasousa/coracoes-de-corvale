@@ -1,6 +1,16 @@
 # HANDOFF — Corações de Corvale
 
-Atualizado em 2026-12-24. Na `main` e no ar: Episódio 02, abas Mapa e Bestiário, auditoria de design, diário sem quadro e correção do arrasto no celular (PR #4).
+Atualizado em 2026-12-24. Na `main` e no ar: Episódio 02, abas Mapa e Bestiário, auditoria de design, diário sem quadro e correção do arrasto no celular (PR #4). Na branch `feat/locais-mundo-campanha`, sem push: a rodada abaixo.
+
+## Rodada de 24/12/2026: diário, mapa, Mundo e Campanha (o que valer aqui substitui o texto mais antigo deste arquivo)
+
+- [x] **Diário e livro de Personagens:** virada de 1500 para 1200 ms; canto que levanta com o mouse na metade da velocidade, sem saltar até o mouse (`suavizarCanto()` em `src/main.ts`, que usa métodos privados da `page-flip` 2.0.7).
+- [x] **Mapa:** sem Cenas e sem losangos numerados; a rota tracejada ficou. Oito locais com pin (`asset-54`), descrição e link por capítulo. O capítulo 2 (riacho) não tem local.
+- [x] **Mundo:** os mesmos oito lugares, com descrição física e uma frase por episódio. Saíram riacho, lareira, mata e névoa e "O que o vale conta". Campo e estrada de cevada viraram "Campos de Cevada".
+- [x] **Campanha:** arte de fundo, resumo curto com gancho (os dois aprovados pelo Felipe), sem tags e sem botão.
+- [ ] Felipe conferir os textos do Mundo, a posição dos pins (a da Senhora Dolorosa é aproximada) e a sensação do canto da folha.
+
+Fontes das descrições: casa dos Tubroot e árvores da seiva vêm da narração do Teuri (colada pelo Felipe em 24/12/2026); Campos de Cevada, Casa da Rosamund e Senhora Dolorosa, da crônica; Corvale, da crônica mais o Cap. I do livro (trinta casas, pomares, corvos); pântanos e Travessia do Sul, só do Cap. I.
 
 ## Estado atual
 
@@ -59,7 +69,7 @@ Sem cards gooey, sem "Fios em aberto" (volta como quadro de missões quando as m
 ## Pendências
 
 - **Celular:** Mapa, Bestiário e menu conferidos em 320 e 375px (sem toque real). Ainda não conferidos em tela pequena: cards de NPC, grafos, cards de lugar e páginas extras dos personagens.
-- **Imagens reaproveitadas** nos cards do Mundo, por falta de arte: campo de cevada (arte da estrada), vila de Corvale (arte da casa dos Tubroot) e Travessia do Sul (arte da antiga "cidade de destino").
+- **Imagens reaproveitadas** nos cards do Mundo, por falta de arte: casa dos Tubroot (arte de vila, sem pomar nem celeiro), árvores da seiva (arte de lago) e Travessia do Sul (arte da antiga "cidade de destino").
 - **Arte da criatura:** na imagem ela segura uma lança; a crônica fala em espada.
 - **Imagens guardadas sem uso:** `asset-43` (card antigo da criatura) e `asset-45` a `asset-51` (8 imagens em WebP). Tudo em `public/assets/` é publicado no build; se alguma for de aventura além do que a mesa jogou (páginas 308–420), mover para fora de `public/`. A `asset-45` é a arte completa da Rosamund, da qual saíram os recortes.
 - Posições no mapa (marcador 3, casa dos Tubroot, criatura, cabana de Rosamund) corrigidas pelo Felipe em 23/12/2026. O mapa mostra "South Crossing" e "The Marshes" ao sul, mas não há marcadores deles nem confirmação de que sejam a Travessia do Sul e os pântanos do texto.
@@ -67,7 +77,7 @@ Sem cards gooey, sem "Fios em aberto" (volta como quadro de missões quando as m
 - URL do canal Dados Críticos no YouTube para ligar o convite de acompanhar.
 - **Livro no notebook (1366×768):** o pé do livro dos personagens fica abaixo da dobra (o piso de 720px do `--hero-w` força rolagem). Já era assim.
 - **Arrasto com o mouse em folha única (janela estreita no PC):** a folha só vira se o arrasto passar da borda da página. Comportamento da biblioteca, já existia.
-- O resumo de cada card da timeline ainda é escrito à mão no `index.html`; poderia vir de `episodios.ts` para não duplicar.
+- O resumo de cada card da timeline é escrito à mão no `index.html`; poderia vir de `episodios.ts` para não duplicar.
 
 ## Auditoria de design (feita em 23/12/2026; correções em três rodadas: navegação [feita], visual e texto [feita], letra pequena [2, feita])
 

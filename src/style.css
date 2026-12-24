@@ -1864,122 +1864,77 @@ main {
   border-color: var(--fire-2);
   box-shadow: 0 0 16px rgba(217, 108, 44, 0.85);
 }
+/* a arte é o fundo do card e o texto vem por cima, sobre um véu escuro */
 .tl-card {
-  background: linear-gradient(165deg, #f8f0da, #efe2c2);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: 250px;
+  background: var(--forest);
   border: 1px solid rgba(168, 127, 45, 0.55);
   border-radius: 10px;
   box-shadow: var(--shadow);
   overflow: hidden;
-  cursor: pointer;
 }
-.tl-card .tl-top {
-  display: grid;
-  grid-template-columns: 300px 1fr;
-}
-.tl-card .tl-img {
-  position: relative;
-  min-height: 230px;
-}
-.tl-card .tl-img img {
+.tl-bg {
   position: absolute;
   inset: 0;
+  z-index: -2;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 1.2s ease;
 }
-.tl-card .tl-img::after {
+.tl-card::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent 55%, rgba(248, 240, 218, 0.9));
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(12, 32, 25, 0.78) 40%, rgba(12, 32, 25, 0.1)),
+    linear-gradient(0deg, rgba(12, 32, 25, 0.7), rgba(12, 32, 25, 0.12));
 }
 .tl-card .tl-body {
-  padding: var(--space-6);
+  padding: var(--space-5) var(--space-6);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
 }
 .tl-date {
   font-size: var(--text-caption);
   line-height: var(--leading-small);
   letter-spacing: var(--tracking-eyebrow);
   text-transform: uppercase;
-  color: var(--fire);
+  color: #f7bd80; /* fire-2 clareado: 4,5:1 sobre a arte */
   font-weight: 700;
 }
 .tl-card h3 {
   font-size: var(--text-card);
   font-weight: 900;
-  color: var(--forest);
-  margin: var(--space-2) 0 var(--space-3);
+  color: #f7efda;
+  margin: var(--space-1) 0 var(--space-2);
 }
-.tl-card .tl-body > p {
-  color: #3d2f1d;
+/* o botão do título cobre o card inteiro: um alvo só para mouse, toque e teclado */
+.tl-card h3 button {
+  text-align: left;
+}
+.tl-card h3 button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+}
+.tl-card h3 button:focus-visible {
+  outline: none;
+}
+.tl-card h3 button:focus-visible::after {
+  outline: 3px solid var(--fire-2);
+  outline-offset: -4px;
+}
+.tl-card .tl-body > p:last-child {
+  color: #f3ead2;
   font-size: var(--text-body);
   line-height: var(--leading-body);
-  max-width: 62ch;
-}
-/* tags do episódio: negrito itálico com marca-texto, sem pílula nem borda,
-   igual às tags do livro. Personagens/NPCs em amarelinho, lugares em laranja claro */
-.ep-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-4);
-  line-height: var(--leading-small);
-}
-.ep-tag {
-  font-size: 15px;
-  font-weight: 700;
-  font-style: italic;
-  color: #33240f;
-  padding: 0.16em 0.42em;
-  border-radius: 2px;
-  background: linear-gradient(
-    100deg,
-    rgba(243, 221, 154, 0) 0.02em,
-    rgba(243, 221, 154, 0.85) 0.3em,
-    rgba(240, 214, 140, 0.85) calc(100% - 0.3em),
-    rgba(243, 221, 154, 0) calc(100% - 0.02em)
-  );
-}
-.ep-tag.place {
-  background: linear-gradient(
-    100deg,
-    rgba(248, 203, 156, 0) 0.02em,
-    rgba(248, 203, 156, 0.82) 0.3em,
-    rgba(246, 192, 138, 0.82) calc(100% - 0.3em),
-    rgba(248, 203, 156, 0) calc(100% - 0.02em)
-  );
-}
-.ep-tag:focus-visible {
-  outline: 2px solid var(--fire);
-  outline-offset: 2px;
-}
-.tl-actions {
-  margin-top: var(--space-5);
-  display: flex;
-  gap: var(--space-2);
-  flex-wrap: wrap;
-}
-.btn-fire {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--btn-gap);
-  padding: var(--btn-pad-lg);
-  min-height: var(--btn-lg-h);
-  font-size: var(--text-body);
-  line-height: var(--btn-leading);
-  border: 1.5px solid transparent;
-  border-radius: var(--btn-radius);
-  background: var(--btn-fire-bg);
-  color: #fff7e8;
-  font-family: 'Texturina', serif;
-  font-weight: 700;
-  letter-spacing: var(--tracking-button);
-  box-shadow: 0 12px 26px -12px rgba(198, 90, 30, 0.85);
-}
-.btn-fire svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
+  max-width: 68ch;
 }
 /* diário em tela maior: overlay centralizado ocupando a maior parte da
    viewport, fundo desfocado e escurecido em verde para destacar o livro.
@@ -2266,25 +2221,24 @@ html.npc-lock body {
   max-width: 62ch;
   margin-bottom: var(--space-3);
 }
-.place .place-body p:last-child {
-  margin-bottom: 0;
-}
 .place.mystery .place-img img {
   filter: blur(3px) brightness(0.62) saturate(0.7);
   transform: scale(1.08);
 }
-.place.wide {
-  grid-column: 1/-1;
+/* o que aconteceu no lugar, uma linha por episódio */
+.place-log {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2) var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid rgba(168, 127, 45, 0.4);
+  font-size: var(--text-small);
+  line-height: var(--leading-body);
 }
-.place.wide .place-body {
-  columns: 22rem;
-  column-gap: var(--space-6);
-}
-.place.wide .place-body p {
-  break-inside: avoid;
-}
-.place .place-img.focus-river img {
-  object-position: 50% 70%;
+.place-log dt {
+  color: var(--fire-ink);
+  font-weight: 700;
+  white-space: nowrap;
 }
 /* mapa solto à esquerda (~70% da tela) e quadro que acompanha a rolagem */
 .map-layout {
@@ -2337,10 +2291,9 @@ html.npc-lock body {
   max-width: 62ch;
 }
 /* trajeto do Ep. 01 sobre o mapa: SVG na mesma proporção da arte
-   (1200x1855), então marcadores e rota escalam junto com o mapa,
-   na página e na ampliação. Ponto 1: vila de Corvale, junto ao rótulo
-   Ravensdale; ponto 2: casa dos Tubroot, a sudoeste. Os marcadores são
-   losangos de pergaminho com anel verde e número, no padrão do site */
+   (1200x1855), então a rota escala junto com o mapa,
+   na página. Os trajetos são desenhados no SVG; pins e tokens vêm de
+   src/data/mapa.ts */
 .map-canvas {
   position: relative;
   display: block;
@@ -2354,10 +2307,6 @@ html.npc-lock body {
   width: 100%;
   height: 100%;
   pointer-events: none;
-}
-.map-route text {
-  font-family: 'Texturina', serif;
-  font-weight: 900;
 }
 .map-quote {
   margin-top: var(--space-4);
@@ -2892,8 +2841,6 @@ nav button,
 .scroll-hint,
 .hero-tabs button,
 .book-btn,
-.ep-tag,
-.btn-fire,
 .npc .npc-link,
 .beast .npc-link,
 .diary-close {
@@ -2953,19 +2900,13 @@ nav button,
     color: #fff7e8;
     transform: translateY(-1px);
   }
-  .ep-tag:hover {
-    filter: brightness(0.94) saturate(1.25);
-    color: #241806;
-  }
-  .btn-fire:hover {
-    filter: brightness(1.08);
-    transform: translateY(-1px);
-    box-shadow: 0 16px 30px -12px rgba(198, 90, 30, 0.9);
-  }
   .npc .npc-link:hover,
   .beast .npc-link:hover {
     color: var(--fire-ink);
     text-decoration-color: currentColor;
+  }
+  .tl-card:hover .tl-bg {
+    transform: scale(1.04);
   }
   .tl-dot:hover i {
     border-color: var(--fire);
@@ -2977,7 +2918,6 @@ nav button:active,
 .scroll-hint:active,
 .hero-tabs button:active,
 .book-btn:active:not(:disabled):not([aria-disabled='true']),
-.btn-fire:active,
 .npc .npc-link:active,
 .beast .npc-link:active {
   transform: scale(0.98);
@@ -2994,13 +2934,6 @@ nav button:active {
 }
 .book-btn:active:not(:disabled):not([aria-disabled='true']) {
   background: rgba(217, 108, 44, 0.45);
-}
-.ep-tag:active {
-  filter: brightness(0.9) saturate(1.3);
-}
-.btn-fire:active {
-  filter: brightness(0.92);
-  box-shadow: 0 8px 18px -10px rgba(198, 90, 30, 0.85);
 }
 .portrait:active {
   transform: scale(0.99);
@@ -3082,17 +3015,12 @@ nav button:active {
   .portrait .art {
     height: 352px;
   }
-  .tl-card .tl-top {
-    grid-template-columns: 1fr;
-  }
-  .tl-card .tl-img {
-    min-height: 190px;
-  }
-  .tl-card .tl-img::after {
-    background: linear-gradient(180deg, transparent 55%, rgba(248, 240, 218, 0.92));
-  }
   .tl-card .tl-body {
     padding: var(--space-5);
+  }
+  /* o texto ocupa a largura toda: o véu também */
+  .tl-card::before {
+    background: linear-gradient(0deg, rgba(12, 32, 25, 0.88), rgba(12, 32, 25, 0.76));
   }
   .places {
     grid-template-columns: 1fr;
@@ -3135,13 +3063,6 @@ nav button:active {
     height: 44px;
     top: 24px;
   }
-  .tl-card {
-    overflow: visible;
-  }
-  .tl-card .tl-top {
-    border-radius: 10px 10px 0 0;
-    overflow: hidden;
-  }
   .hero-in {
     padding-bottom: var(--space-7);
   }
@@ -3166,19 +3087,6 @@ nav button:active {
   .book-btn {
     padding: 10px 16px;
     min-height: var(--btn-touch-h);
-  }
-  .ep-tags {
-    gap: var(--space-3);
-  }
-  .ep-tag {
-    position: relative;
-    padding: 0.3em 0.5em;
-  }
-  /* alvo de toque de 44px sem engordar o marca-texto */
-  .ep-tag::after {
-    content: '';
-    position: absolute;
-    inset: -6px -4px;
   }
   .npc .npc-link,
   .beast .npc-link {
@@ -3251,25 +3159,6 @@ nav button:active {
   }
 }
 /* ============ mapa: pontos e quadro do trecho ============ */
-.map-point {
-  position: absolute;
-  width: max(28px, 7%);
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  border: 2px solid transparent;
-  cursor: pointer;
-  z-index: 1;
-  transition:
-    border-color 0.18s ease,
-    box-shadow 0.18s ease,
-    scale 0.18s ease;
-}
-.map-point.on {
-  border-color: var(--fire);
-  box-shadow: 0 0 12px rgba(237, 160, 78, 0.9);
-  scale: 1.15;
-}
 .map-tokens {
   position: absolute;
   translate: -50% -50%;
@@ -3301,27 +3190,30 @@ nav button:active {
   cursor: pointer;
   transition: scale 0.18s ease;
 }
-.map-token-lugar {
+/* pin de local: a ponta de baixo é que marca o lugar */
+.map-pin {
   position: absolute;
-  translate: -50% -50%;
+  width: clamp(16px, 2.6vw, 34px);
+  translate: -50% -100%;
+  transform-origin: 50% 100%;
   z-index: 2;
-  /* os três ficam juntos no mapa; no celular o alvo de toque é a lista */
-  width: clamp(18px, 3.6vw, 48px);
-  display: grid;
-  place-items: center;
-  background: #f6ecd2;
-  color: var(--forest);
+  cursor: pointer;
+  filter: drop-shadow(0 2px 3px rgba(20, 10, 0, 0.55));
+  transition: scale 0.18s ease;
 }
-.map-token-lugar svg {
-  width: 62%;
-  height: 62%;
+.map-pin img {
+  display: block;
+  width: 100%;
+}
+.map-pin.on {
+  scale: 1.35;
+  z-index: 3;
 }
 .map-token img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-/* só os do grupo: os marcadores de local já são posicionados no mapa */
 .map-tokens .on {
   position: relative;
   z-index: 1;
@@ -3329,10 +3221,6 @@ nav button:active {
 .map-token.on {
   scale: 1.2;
   outline-color: var(--fire);
-}
-/* fora de Cenas os losangos não são clicáveis: ficam só de referência */
-.map-stage:not([data-filtro='cenas']) .map-marks {
-  opacity: 0.4;
 }
 .map-stage [hidden] {
   display: none;
@@ -3382,7 +3270,7 @@ nav button:active {
   color: var(--ink-soft);
   font-style: italic;
 }
-.map-point:focus-visible,
+.map-pin:focus-visible,
 .map-token:focus-visible,
 .map-filters button:focus-visible,
 .map-chip:focus-visible,
@@ -3416,53 +3304,6 @@ nav button:active {
   margin-top: var(--space-3);
   color: var(--ink-soft);
   line-height: var(--leading-body);
-}
-/* etiquetas em folha, redesenhadas a partir das Tracking Cards */
-.map-npcs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-4);
-  list-style: none;
-  padding: 0;
-}
-.map-npcs button {
-  display: flex;
-  align-items: center;
-  min-height: var(--btn-touch-h);
-  cursor: pointer;
-}
-.map-npcs button:focus-visible {
-  outline: 2px solid var(--forest);
-  outline-offset: 2px;
-}
-@media (hover: hover) and (pointer: fine) {
-  .map-npcs button:hover span {
-    filter: brightness(1.25);
-  }
-}
-/* o recorte fica no span: no botão, cortaria o anel de foco */
-.map-npcs span {
-  padding: var(--space-2) var(--space-5);
-  background: var(--forest-3);
-  color: var(--parchment);
-  font-size: var(--text-small);
-  clip-path: polygon(
-    0 50%,
-    9% 18%,
-    28% 4%,
-    30% 13%,
-    58% 0,
-    80% 12%,
-    79% 20%,
-    100% 50%,
-    80% 82%,
-    81% 90%,
-    58% 100%,
-    30% 87%,
-    28% 96%,
-    9% 82%
-  );
 }
 .map-actions {
   display: flex;
@@ -3655,7 +3496,7 @@ nav button:active {
     grid-area: auto;
   }
   /* ao rolar até um pino, sobra folga embaixo para o resto do grupo aparecer */
-  .map-point,
+  .map-pin,
   .map-token {
     scroll-margin-bottom: 128px;
   }

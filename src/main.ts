@@ -6,10 +6,10 @@ import { HEROES } from './data/personagens';
 import { DIARY_EPISODES } from './data/episodios';
 import { NPC_DATA, TYPE_LABEL } from './data/npcs';
 import { LUGARES } from './data/lugares';
-import { LOCAIS_DO_MAPA, PONTOS_DO_MAPA, type PontoDoMapa } from './data/mapa';
+import { LOCAIS_DO_MAPA, PONTOS_DO_MAPA, type LocalDoMapa, type PontoDoMapa } from './data/mapa';
 import { cabecalhoEpisodio, emAberturas } from './paginas';
 import { atravessaCentro, slotDe } from './carrossel';
-import { ARRASTO_MIN_PX, sentidoDoArrasto } from './arrasto';
+import { ARRASTO_MIN_PX, aproximar, sentidoDoArrasto, type Ponto } from './arrasto';
 import { urlAsset } from './assets';
 
 function elemento(id: string): HTMLElement {
@@ -18,7 +18,10 @@ function elemento(id: string): HTMLElement {
   return el;
 }
 const MOVIMENTO_REDUZIDO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TEMPO_VIRADA_MS = 1500; // virada automática (era 3000, dobrada a pedido do Felipe); arrastar segue no ritmo da mão
+const TEMPO_VIRADA_MS = 1200; // virada automática (era 1500, +25% de velocidade a pedido do Felipe); arrastar segue no ritmo da mão
+/* canto que levanta com o mouse: metade da velocidade que tinha com a virada em 1500.
+   A biblioteca gasta tempo/1000 ms por px, então aqui são 3 ms por px */
+const TEMPO_CANTO_MS = 3000;
 const TEMPO_VIRADA_REDUZIDA_MS = 200;
 const LARGURA_MAX_RETRATO_PX = 760;
 const ORNAMENTO =
@@ -63,9 +66,7 @@ interface PaginaDiario {
     return (
       '<article class="' +
       p.classe +
-      '"><div class="place-img' +
-      (p.focoRio ? ' focus-river' : '') +
-      '"><img src="' +
+      '"><div class="place-img"><img src="' +
       p.img +
       '" alt="' +
       p.alt +
@@ -73,12 +74,15 @@ interface PaginaDiario {
       p.selo +
       '</span><h3>' +
       p.titulo +
-      '</h3></div><div class="place-body">' +
-      p.paras
-        .map(function (t) {
-          return '<p>' + t + '</p>';
+      '</h3></div><div class="place-body"><p>' +
+      p.descricao +
+      '</p><dl class="place-log">' +
+      p.historia
+        .map(function (h) {
+          return '<dt>Ep. ' + String(h.ep).padStart(2, '0') + '</dt><dd>' + h.texto + '</dd>';
         })
         .join('') +
+      '</dl>' +
       '</div></article>'
     );
   }).join('');
@@ -643,6 +647,9 @@ class FlipBook {
     });
     this.pf.on('changeState', (e) => {
       this.state = e.data;
+      /* a biblioteca usa um tempo só; o evento chega antes de cada animação começar */
+      if (!MOVIMENTO_REDUZIDO)
+        this.pf!.getSettings().flippingTime = this.busy() ? TEMPO_VIRADA_MS : TEMPO_CANTO_MS;
       /* o vinco central não pode ficar por cima da folha que está sendo virada */
       this.el.classList.toggle(
         'is-flipping',
@@ -655,6 +662,7 @@ class FlipBook {
       }
     });
     this.pf.loadFromHTML(this.pageEls);
+    this.suavizarCanto();
     this.el.classList.add('pf-ready');
     this.el.classList.toggle('is-portrait', this.pf!.getOrientation() === 'portrait');
     this.current = this.pf!.getCurrentPageIndex();
@@ -665,6 +673,37 @@ class FlipBook {
       this.jumpToPage(target);
     }
     return true;
+  }
+  /* com o canto já levantado, a biblioteca gruda a ponta da folha no mouse na hora.
+     Aqui a ponta anda até ele na mesma velocidade da animação do canto */
+  suavizarCanto() {
+    const flip = this.pf!.getFlipController();
+    const original = flip.showCorner.bind(flip);
+    let alvo: Ponto | null = null;
+    let antes = 0;
+    const andar = (agora: number) => {
+      if (!alvo || !flip.calc || this.state !== 'fold_corner') {
+        alvo = null;
+        return;
+      }
+      const passo = ((agora - antes) * 1000) / TEMPO_CANTO_MS;
+      antes = agora;
+      const ponta = aproximar(flip.calc.getPosition(), alvo, passo);
+      flip.do(ponta);
+      if (ponta === alvo) alvo = null;
+      else requestAnimationFrame(andar);
+    };
+    flip.showCorner = (pos) => {
+      if (this.state !== 'fold_corner' || !flip.isPointOnCorners(pos)) {
+        original(pos);
+        return;
+      }
+      const parado = !alvo;
+      alvo = this.pf!.getRender().convertToPage(pos);
+      if (!parado) return;
+      antes = performance.now();
+      requestAnimationFrame(andar);
+    };
   }
   /* recalcula tamanho/orientação ao voltar a ficar visível ou quando o
    contêiner muda de tamanho; no meio da virada, espera a folha pousar */
@@ -1167,21 +1206,11 @@ document.addEventListener('keydown', function (ev) {
   if (ev.key === 'ArrowLeft') diaryBook.prev();
 });
 
-/* o quadro inteiro do episódio abre o diário; tags e botões mantêm a ação própria */
-document.querySelectorAll<HTMLElement>('.tl-card').forEach(function (card) {
-  const btn = card.querySelector<HTMLElement>('[data-diary]');
-  if (!btn) return;
-  card.addEventListener('click', function (ev) {
-    if ((ev.target as HTMLElement).closest('button, a')) return;
-    btn.click();
-  });
-});
-
 /* ============ mapa: filtros, tokens e quadro ao lado ============
    Passar o mouse mostra o item no quadro. Clicar ou tocar fixa, e o hover em
    outro item é só uma espiada que volta ao fixado: o mouse pode cruzar os
    vizinhos a caminho do botão do quadro. */
-type Filtro = 'cenas' | 'locais' | 'npcs' | 'bestiario';
+type Filtro = 'locais' | 'npcs' | 'bestiario';
 interface ItemDoMapa {
   chave: string;
   html: string;
@@ -1192,10 +1221,10 @@ interface ItemDoMapa {
 const mapInfo = elemento('map-info');
 const mapStage = elemento('map-stage');
 const mapList = elemento('map-list');
-const ITENS: Record<Filtro, ItemDoMapa[]> = { cenas: [], locais: [], npcs: [], bestiario: [] };
+const ITENS: Record<Filtro, ItemDoMapa[]> = { locais: [], npcs: [], bestiario: [] };
 let itemFixado: ItemDoMapa | null = null;
 let itemNaTela: ItemDoMapa | null = null;
-let filtroAtual: Filtro = 'cenas';
+let filtroAtual: Filtro = 'locais';
 
 function botao(classe: string, html: string): HTMLButtonElement {
   const b = document.createElement('button');
@@ -1259,63 +1288,43 @@ function ligarItem(item: ItemDoMapa): void {
   });
 }
 
-function itemCena(ponto: PontoDoMapa): ItemDoMapa {
-  const folhas = ponto.npcs
+const TITULO_DO_CAPITULO = new Map(
+  DIARY_EPISODES.flatMap((ep) => ep.chapters).map((c) => [c.n, c.title]),
+);
+function itemLugar(local: LocalDoMapa): ItemDoMapa {
+  const lugar = LUGARES.find((l) => l.titulo === local.titulo)!;
+  const pino = botao('map-pin', '<img src="' + urlAsset('/assets/asset-54.webp') + '" alt="" />');
+  posicionar(pino, local.x, local.y);
+  pino.setAttribute('aria-label', local.titulo);
+  pino.setAttribute('aria-pressed', 'false');
+  mapStage.appendChild(pino);
+  const atalho = botao('map-chip', local.titulo);
+  atalho.setAttribute('aria-pressed', 'false');
+  const capitulos = local.capitulos
     .map(
-      (chave) =>
-        '<li><button type="button" data-npc-ver="' +
-        chave +
-        '"><span>' +
-        NPC_DATA[chave].title.split(',')[0] +
-        '</span></button></li>',
+      (n) =>
+        '<button type="button" data-capitulo="' +
+        n +
+        '">Capítulo ' +
+        n +
+        ': ' +
+        TITULO_DO_CAPITULO.get(n) +
+        '</button>',
     )
     .join('');
-  const botoes = ponto.capitulos
-    .map((n) => '<button type="button" data-capitulo="' + n + '">Ler o capítulo ' + n + '</button>')
-    .join('');
-  const pino = botao('map-point', '');
-  posicionar(pino, ponto.x, ponto.y);
-  pino.setAttribute('aria-label', 'Cena ' + ponto.n + ': ' + ponto.titulo);
-  pino.setAttribute('aria-pressed', 'false');
-  mapStage.appendChild(pino);
-  const atalho = botao('map-chip', '<b>' + ponto.n + '</b> ' + ponto.titulo);
-  atalho.setAttribute('aria-pressed', 'false');
-  return {
-    chave: String(ponto.n),
-    pino,
-    atalho,
-    html:
-      '<p class="map-info-num">Cena ' +
-      ponto.n +
-      '</p><h3>' +
-      ponto.titulo +
-      '</h3><p>' +
-      ponto.resumo +
-      '</p><ul class="map-npcs" aria-label="NPCs do trecho">' +
-      folhas +
-      '</ul><div class="map-actions">' +
-      botoes +
-      '</div>',
-  };
-}
-const CASINHA =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">' +
-  '<path d="M3 11.5 12 4l9 7.5M6 10v10h12V10M10.5 20v-5h3v5" /></svg>';
-function itemLugar(local: (typeof LOCAIS_DO_MAPA)[number]): ItemDoMapa {
-  const lugar = LUGARES.find((l) => l.titulo === local.titulo)!;
-  const pino = botao('map-token map-token-lugar', CASINHA);
-  posicionar(pino, local.x, local.y);
-  pino.setAttribute('aria-label', local.nome);
-  pino.setAttribute('aria-pressed', 'false');
-  mapStage.appendChild(pino);
-  const atalho = botao('map-chip', local.nome);
-  atalho.setAttribute('aria-pressed', 'false');
   return {
     chave: local.titulo,
     pino,
     atalho,
     html:
-      '<p class="map-info-num">Local</p><h3>' + local.nome + '</h3><p>' + lugar.paras[0] + '</p>',
+      '<p class="map-info-num">' +
+      lugar.selo +
+      '</p><h3>' +
+      local.titulo +
+      '</h3><p>' +
+      lugar.descricao +
+      '</p>' +
+      (capitulos && '<div class="map-actions">' + capitulos + '</div>'),
   };
 }
 /* o token usa o mesmo retrato (ou inicial) do centro do grafo de vínculos */
@@ -1366,7 +1375,6 @@ function grupoDeTokens(filtro: Filtro, ponto: PontoDoMapa, itens: ItemDoMapa[]):
   ITENS[filtro].push(...itens);
 }
 PONTOS_DO_MAPA.forEach(function (ponto) {
-  ITENS.cenas.push(itemCena(ponto));
   grupoDeTokens(
     'npcs',
     ponto,
@@ -1416,10 +1424,8 @@ mapInfo.addEventListener('click', function (ev) {
   if (capitulo) openDiary(PAGINA_DO_CAPITULO[Number(capitulo.dataset.capitulo)], capitulo);
   const acao = alvo.closest<HTMLElement>('[data-acao]');
   if (acao) itemNaTela?.abrir?.(acao);
-  const folha = alvo.closest<HTMLElement>('[data-npc-ver]');
-  if (folha) openNpc(folha.dataset.npcVer!, folha);
 });
-filtrarMapa('cenas');
+filtrarMapa('locais');
 
 /* "Ver no mapa" na carta: abre o Mapa já no Bestiário e desce até o token */
 document.querySelectorAll<HTMLElement>('[data-ver-no-mapa]').forEach(function (b) {
