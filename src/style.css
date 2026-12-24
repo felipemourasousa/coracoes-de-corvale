@@ -2169,10 +2169,15 @@ html.npc-lock body {
 }
 .place .place-img {
   position: relative;
-  height: 250px;
+  display: flex;
+  align-items: flex-end;
+  min-height: 290px;
+  padding-top: 64px; /* no celular o texto é alto: sobra arte em cima */
   overflow: hidden;
 }
 .place .place-img img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -2181,45 +2186,29 @@ html.npc-lock body {
 .place:hover .place-img img {
   transform: scale(1.05);
 }
-.place .place-img .veil {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 45%, rgba(12, 32, 25, 0.78));
+/* o véu é do texto e cresce com ele: fechado atrás das letras, some nos 80px de cima */
+.place .place-text {
+  position: relative;
+  width: 100%;
+  padding: 80px var(--space-5) var(--space-5);
+  background: linear-gradient(0deg, rgba(12, 32, 25, 0.84) calc(100% - 80px), transparent);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
 }
-.place .place-img h3 {
-  position: absolute;
-  left: var(--space-5);
-  right: var(--space-5);
-  bottom: var(--space-4);
+.place .place-text h3 {
   color: #f7efda;
   font-size: var(--text-card);
   font-weight: 900;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  margin-bottom: var(--space-2);
 }
-.place .place-img .visited {
-  position: absolute;
-  top: var(--space-4);
-  left: var(--space-4);
-  padding: var(--space-1) var(--space-3);
-  border-radius: 999px;
-  background: rgba(15, 41, 32, 0.72);
-  color: var(--fire-2);
-  font-size: var(--text-caption);
-  line-height: var(--leading-small);
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
-  font-weight: 700;
-  border: 1px solid rgba(237, 160, 78, 0.55);
-}
-.place .place-body {
-  padding: var(--space-5);
-  color: #3d2f1d;
-}
-.place .place-body p {
+.place .place-text p {
+  color: #f3ead2;
   font-size: var(--text-body);
   line-height: var(--leading-body);
   max-width: 62ch;
-  margin-bottom: var(--space-3);
+}
+.place .place-body {
+  padding: var(--space-4) var(--space-5);
+  color: #3d2f1d;
 }
 .place.mystery .place-img img {
   filter: blur(3px) brightness(0.62) saturate(0.7);
@@ -2230,8 +2219,6 @@ html.npc-lock body {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: var(--space-2) var(--space-3);
-  padding-top: var(--space-3);
-  border-top: 1px solid rgba(168, 127, 45, 0.4);
   font-size: var(--text-small);
   line-height: var(--leading-body);
 }

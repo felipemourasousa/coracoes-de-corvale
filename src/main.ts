@@ -71,13 +71,11 @@ interface PaginaDiario {
       p.img +
       '" alt="' +
       p.alt +
-      '" loading="lazy"><div class="veil"></div><span class="visited">' +
-      p.selo +
-      '</span><h3>' +
+      '" loading="lazy"><div class="place-text"><h3>' +
       p.titulo +
-      '</h3></div><div class="place-body"><p>' +
+      '</h3><p>' +
       p.descricao +
-      '</p><dl class="place-log">' +
+      '</p></div></div><div class="place-body"><dl class="place-log">' +
       p.historia
         .map(function (h) {
           return '<dt>Ep. ' + String(h.ep).padStart(2, '0') + '</dt><dd>' + h.texto + '</dd>';
