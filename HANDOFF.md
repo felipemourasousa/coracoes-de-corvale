@@ -1,6 +1,8 @@
 # HANDOFF — Corações de Corvale
 
-Atualizado em 2026-12-24. Na `main` e no ar: Episódio 02, abas Mapa e Bestiário, auditoria de design, diário sem quadro e correção do arrasto no celular (PR #4). Na branch `feat/locais-mundo-campanha`, sem push: a rodada abaixo.
+Atualizado em 2026-12-24. Na `main` e no ar: Episódio 02, abas Mapa e Bestiário, auditoria de design, diário sem quadro, correção do arrasto no celular (PR #4) e as rodadas 1 e 2 abaixo (PR #5). A rodada 3 (PR #6) está na `main` e no ar. Branches já mescladas foram apagadas.
+
+**Próximo passo:** o Felipe responder os itens em aberto da rodada 2; depois, Episódio 03 (ver o fim deste arquivo).
 
 ## Rodada de 24/12/2026: diário, mapa, Mundo e Campanha (o que valer aqui substitui o texto mais antigo deste arquivo)
 
@@ -14,7 +16,7 @@ Fontes das descrições: casa dos Tubroot e árvores da seiva vêm da narração
 
 ## Rodada 2 de 24/12/2026: pedidos do Felipe
 
-Branch `feat/locais-mundo-campanha` (commits locais, sem push; PR só com o ok dele). Site local: `npm run dev -- --port 5199 --strictPort`; se a porta estiver ocupada, pode ser o servidor da sessão anterior ainda no ar. O Felipe aprovou o visual novo dos cards da Campanha.
+Merge feito em 24/12/2026 (PR #5). Site local: `npm run dev -- --port 5199 --strictPort`; se a porta estiver ocupada, pode ser o servidor da sessão anterior ainda no ar. O Felipe aprovou o visual novo dos cards da Campanha.
 
 - [x] **1. Diário: dois cliques passam as folhas até o capítulo vizinho.** Regra em `inicioDoCapituloVizinho()` (`src/paginas.ts`, com teste); passagem em `ligarDoisCliques()` e `passarFolha()` (`src/main.ts`), 400 ms por folha (`TEMPO_PASSAGEM_MS`). No meio do capítulo 1, para trás volta à página 1; no último, para a frente só vira a folha. Com movimento reduzido, salta direto. Vale também com dois toques (pedido do Felipe). Conferido com mouse e com toque emulado de celular e tablet; falta conferir num aparelho real.
 - [x] **2. Mapa: pin novo** (`asset-55`, ponta a 11,4% da esquerda). Não visitado no mesmo vermelho, mais pálido e translúcido (`.map-pin.citado`), como o Felipe pediu. O `asset-54` ficou sem uso; não foi apagado.
@@ -25,7 +27,15 @@ Branch `feat/locais-mundo-campanha` (commits locais, sem push; PR só com o ok d
 - [x] **6. Folhas dos heróis reorganizadas** (pedido dele): arte; ficha com história e "O que procura"; depois uma página por episódio (`episodios` em `personagens.ts`). Letra em `cqw`: ficha 3,6, episódios 3,9. Texto cabe de 320 a 1920px; em 320px a ficha fica com 11,7px, abaixo do piso de 12,5px.
 - [x] Itens do Episódio 01 dos três heróis aprovados pelo Felipe, escritos a partir da crônica. As notas de mão antigas não mudaram.
 
-Ainda sem resposta dele: textos do Mundo, posição dos pins (a da Senhora Dolorosa é aproximada), sensação do canto da folha, se quer mudar o texto das fichas do Beaks e do Liafail e se quer push e PR.
+Ainda sem resposta dele: textos do Mundo, posição dos pins (a da Senhora Dolorosa é aproximada), sensação do canto da folha e se quer mudar o texto das fichas do Beaks e do Liafail.
+
+## Rodada 3 de 24/12/2026: botões do mapa do mesmo tamanho (PR #6)
+
+- [x] **Lista de Locais, NPCs e Bestiário** (`.map-list` em `src/style.css`): grade de colunas iguais, 3 por linha com o painel a partir de 480px e 2 abaixo disso. Acima de 5 linhas, a lista rola dentro dela. Item novo em `src/data/` entra na grade sem mexer no CSS.
+- [x] **Botões dentro do quadro** (`.map-actions`): um por linha, todos do tamanho do maior.
+- [x] Medido de 320 a 1920px e com 32 botões simulados. Regra registrada no `DESIGN.md`.
+- Limite conhecido: quando a lista passar a rolar, o mouse sobre um pino marca o botão, mas não rola a lista até ele. Hoje tudo cabe.
+- `npm run lint` acusa erros em scripts temporários de `.playwright-mcp/` (fora do Git). Para checar só o projeto: `npx eslint . --ignore-pattern ".playwright-mcp/**"`.
 
 ## Estado atual
 
