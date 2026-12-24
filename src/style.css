@@ -3234,19 +3234,37 @@ nav button:active {
   cursor: pointer;
   transition: scale 0.18s ease;
 }
+.map-token-lugar {
+  position: absolute;
+  translate: -50% -50%;
+  z-index: 2;
+  /* os três ficam juntos no mapa; no celular o alvo de toque é a lista */
+  width: clamp(18px, 3.6vw, 48px);
+  display: grid;
+  place-items: center;
+  background: #f6ecd2;
+  color: var(--forest);
+}
+.map-token-lugar svg {
+  width: 62%;
+  height: 62%;
+}
 .map-token img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.map-token.on {
+/* só os do grupo: os marcadores de local já são posicionados no mapa */
+.map-tokens .on {
   position: relative;
   z-index: 1;
+}
+.map-token.on {
   scale: 1.2;
   outline-color: var(--fire);
 }
-/* fora de Locais os losangos não são clicáveis: ficam só de referência */
-.map-stage:not([data-filtro='locais']) .map-marks {
+/* fora de Cenas os losangos não são clicáveis: ficam só de referência */
+.map-stage:not([data-filtro='cenas']) .map-marks {
   opacity: 0.4;
 }
 .map-stage [hidden] {
@@ -3262,6 +3280,7 @@ nav button:active {
 }
 .map-filters button {
   flex: 1;
+  font-size: var(--text-small);
   min-height: var(--btn-touch-h);
   border-radius: 999px;
   color: var(--forest);

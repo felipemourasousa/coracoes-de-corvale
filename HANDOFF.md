@@ -42,11 +42,11 @@ Imagens limpas em `docs/_carta-waken-sentry/` (`frente.png` e `verso.png`, 636×
 - [x] Bestiário com a carta (`asset-52` frente, `asset-53` verso) e nome Waken Sentry.
 - [x] README e DESIGN.md.
 - [x] `npm test`, type-check, lint e format nos arquivos do projeto, build e conferência em 320, 375, 821, 1000 e 1280px.
-- [ ] **Felipe aprovar os três resumos do mapa e o texto do verso da carta.** Depois: push e PR.
+- [ ] **Felipe aprovar os três resumos das cenas e o texto do verso da carta.** Depois: push e PR.
 
 ### Aba Mapa nova e nome na carta (feito em 23/12/2026, aguardando o Felipe ver)
 
-Mapa solto à esquerda (~70%), sem botão nem janela de ampliar; quadro à direita que acompanha a rolagem, com seletor Locais / NPCs / Bestiário; tokens de NPC abrem a janela do NPC, o da criatura leva à carta, e a carta tem "Ver no mapa". "Waken Sentry" também na frente da carta. Posição dos tokens: campo `tokens` em `src/data/mapa.ts`. Não há versão maior da arte do mapa no PDF: em 1920px ela é ampliada cerca de 10%.
+Mapa solto à esquerda (~70%), sem botão nem janela de ampliar; quadro à direita que acompanha a rolagem, com seletor Cenas / Locais / NPCs / Bestiário (Cenas é a jornada numerada; Locais são os três lugares físicos, com texto do Mundo); tokens de NPC abrem a janela do NPC, o da criatura leva à carta, e a carta tem "Ver no mapa". "Waken Sentry" também na frente da carta. Posição dos tokens: campo `tokens` em `src/data/mapa.ts`. Não há versão maior da arte do mapa no PDF: em 1920px ela é ampliada cerca de 10%.
 
 A emenda da frente da carta (topo da arte + moldura original) é gerada de `docs/_carta-waken-sentry/frente.png`: 636×890, com os últimos 150px da original colados no pé e 60px de esfumado.
 
@@ -74,7 +74,7 @@ Sem cards gooey, sem "Fios em aberto" (volta como quadro de missões quando as m
 Na branch `feat/mapa-bestiario` (sem push), depois do `/clear`:
 
 1. O Felipe conferir a aba Mapa e a carta.
-2. Ele ainda **não aprovou** os três resumos do mapa (`src/data/mapa.ts`), a frase nova na introdução da aba Mapa ("Escolha o que marcar no mapa e passe o mouse ou toque num ponto.") nem o verso da carta (`index.html`). Pedir a aprovação antes de push e PR.
+2. Ele ainda **não aprovou** os três resumos das cenas (`src/data/mapa.ts`), a frase nova na introdução da aba Mapa ("Escolha o que marcar no mapa e passe o mouse ou toque num ponto.") nem o verso da carta (`index.html`). Pedir a aprovação antes de push e PR.
 3. Revisão final (Opus, esforço high) antes do PR.
 
 Depois, na sessão do Episódio 03: seguir o README ("Episódio novo"), com crônica aprovada capítulo a capítulo antes de subir. O Ep. 03 começa na página 47 e no capítulo 9.

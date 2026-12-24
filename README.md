@@ -30,7 +30,7 @@ A pasta do Drive serve como cópia/backup do código-fonte, sem `node_modules` e
 - `src/data/personagens.ts` — heróis da comitiva
 - `src/data/npcs.ts` — NPCs, background e grafos de vínculos
 - `src/data/lugares.ts` — lugares do Mundo
-- `src/data/mapa.ts` — pontos do mapa (resumo, capítulos, NPCs, criaturas e posição dos tokens), com teste em `tests/`
+- `src/data/mapa.ts` — cenas do mapa (resumo, capítulos, NPCs, criaturas e posição dos tokens) e locais físicos, com teste em `tests/`
 - `public/assets/` — imagens WebP e fontes WOFF2
 
 ## Episódio novo
@@ -39,7 +39,7 @@ A pasta do Drive serve como cópia/backup do código-fonte, sem `node_modules` e
 2. Adicionar os capítulos e o episódio em `src/data/episodios.ts`. A numeração das páginas continua sozinha (Ep. 01 termina na 22; Ep. 02 começa na 23). A dos capítulos é contínua e vai no campo `n` de cada capítulo, sem reiniciar por episódio (Ep. 01: 1–4; Ep. 02: 5–8; o próximo começa no 9).
 3. Adicionar o card do episódio na timeline em `index.html`, com o número dele no botão do diário (`data-diary="2"`). O resumo do card é escrito a partir do texto aprovado dos capítulos, não do que se lembra da sessão. O quadro inteiro abre o diário na primeira página do episódio.
 4. Atualizar personagens, NPCs e lugares só com o que a sessão revelou.
-   No mapa, somar o capítulo, os NPCs e as criaturas novas ao ponto certo em `src/data/mapa.ts` (ponto novo pede também o losango no SVG e um lugar para os tokens). Criatura nova ganha uma carta na área Bestiário do `index.html`.
+   No mapa, somar o capítulo, os NPCs e as criaturas novas ao ponto certo em `src/data/mapa.ts` (cena nova pede também o losango no SVG e um lugar para os tokens; local novo entra em `LOCAIS_DO_MAPA` com o título do card do Mundo). Criatura nova ganha uma carta na área Bestiário do `index.html`.
 5. `npm test`, `npm run lint`, `npm run format:check` e `npm run build` limpos, e conferência visual desktop/celular.
 
 ## Publicação (GitHub Pages)

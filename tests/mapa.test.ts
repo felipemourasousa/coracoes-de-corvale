@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { PONTOS_DO_MAPA } from '../src/data/mapa.ts';
+import { LOCAIS_DO_MAPA, PONTOS_DO_MAPA } from '../src/data/mapa.ts';
 
 // episodios.ts e npcs.ts usam import.meta.env (só existe no Vite): lê o texto.
 const ler = (arquivo: string): string =>
@@ -47,4 +47,10 @@ test('o número desenhado no SVG fica no mesmo lugar do ponto clicável', () => 
       desenhados.some((m) => +m[1] === ponto.x && +m[2] === ponto.y && +m[3] === ponto.n),
       'ponto ' + ponto.n,
     );
+});
+
+test('todo local do mapa tem descrição na aba Mundo', () => {
+  assert.equal(LOCAIS_DO_MAPA.length, 3);
+  for (const local of LOCAIS_DO_MAPA)
+    assert.ok(ler('lugares.ts').includes("titulo: '" + local.titulo + "'"), local.titulo);
 });

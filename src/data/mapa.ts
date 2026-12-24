@@ -51,3 +51,11 @@ export const PONTOS_DO_MAPA: PontoDoMapa[] = [
     y: 1224,
   },
 ];
+
+/* lugares físicos do filtro Locais; a descrição vem do card de mesmo título em
+   lugares.ts, e as posições foram apontadas pelo Felipe no mapa */
+export const LOCAIS_DO_MAPA = [
+  { titulo: 'A vila de Corvale', nome: 'Vila de Corvale', x: 615, y: 1295 },
+  { titulo: 'A casa dos Tubroot', nome: 'Casa dos Tubroot', x: 480, y: 1367 },
+  { titulo: 'A cabana de Rosamund', nome: 'Cabana de Rosamund', x: 645, y: 1235 },
+];

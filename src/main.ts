@@ -6,7 +6,7 @@ import { HEROES } from './data/personagens';
 import { DIARY_EPISODES } from './data/episodios';
 import { NPC_DATA, TYPE_LABEL } from './data/npcs';
 import { LUGARES } from './data/lugares';
-import { PONTOS_DO_MAPA, type PontoDoMapa } from './data/mapa';
+import { LOCAIS_DO_MAPA, PONTOS_DO_MAPA, type PontoDoMapa } from './data/mapa';
 import { cabecalhoEpisodio, emAberturas } from './paginas';
 import { atravessaCentro, slotDe } from './carrossel';
 import { urlAsset } from './assets';
@@ -1130,7 +1130,7 @@ document.querySelectorAll<HTMLElement>('.tl-card').forEach(function (card) {
    Passar o mouse mostra o item no quadro. Clicar ou tocar fixa, e o hover em
    outro item é só uma espiada que volta ao fixado: o mouse pode cruzar os
    vizinhos a caminho do botão do quadro. */
-type Filtro = 'locais' | 'npcs' | 'bestiario';
+type Filtro = 'cenas' | 'locais' | 'npcs' | 'bestiario';
 interface ItemDoMapa {
   chave: string;
   html: string;
@@ -1141,10 +1141,10 @@ interface ItemDoMapa {
 const mapInfo = elemento('map-info');
 const mapStage = elemento('map-stage');
 const mapList = elemento('map-list');
-const ITENS: Record<Filtro, ItemDoMapa[]> = { locais: [], npcs: [], bestiario: [] };
+const ITENS: Record<Filtro, ItemDoMapa[]> = { cenas: [], locais: [], npcs: [], bestiario: [] };
 let itemFixado: ItemDoMapa | null = null;
 let itemNaTela: ItemDoMapa | null = null;
-let filtroAtual: Filtro = 'locais';
+let filtroAtual: Filtro = 'cenas';
 
 function botao(classe: string, html: string): HTMLButtonElement {
   const b = document.createElement('button');
@@ -1168,7 +1168,8 @@ function fixarItem(item: ItemDoMapa | null): void {
   itemFixado = item;
   ITENS[filtroAtual].forEach((i) => {
     i.atalho.setAttribute('aria-pressed', String(i === item));
-    if (filtroAtual === 'locais') i.pino.setAttribute('aria-pressed', String(i === item));
+    /* token que abre janela não é botão de liga e desliga */
+    if (!i.abrir) i.pino.setAttribute('aria-pressed', String(i === item));
   });
   if (item) mostrarItem(item);
 }
@@ -1199,7 +1200,7 @@ function ligarItem(item: ItemDoMapa): void {
   });
 }
 
-function itemLocal(ponto: PontoDoMapa): ItemDoMapa {
+function itemCena(ponto: PontoDoMapa): ItemDoMapa {
   const folhas = ponto.npcs
     .map((chave) => '<li>' + NPC_DATA[chave].title.split(',')[0] + '</li>')
     .join('');
@@ -1208,7 +1209,7 @@ function itemLocal(ponto: PontoDoMapa): ItemDoMapa {
     .join('');
   const pino = botao('map-point', '');
   posicionar(pino, ponto.x, ponto.y);
-  pino.setAttribute('aria-label', 'Ponto ' + ponto.n + ': ' + ponto.titulo);
+  pino.setAttribute('aria-label', 'Cena ' + ponto.n + ': ' + ponto.titulo);
   pino.setAttribute('aria-pressed', 'false');
   mapStage.appendChild(pino);
   const atalho = botao('map-chip', '<b>' + ponto.n + '</b> ' + ponto.titulo);
@@ -1218,7 +1219,7 @@ function itemLocal(ponto: PontoDoMapa): ItemDoMapa {
     pino,
     atalho,
     html:
-      '<p class="map-info-num">Ponto ' +
+      '<p class="map-info-num">Cena ' +
       ponto.n +
       '</p><h3>' +
       ponto.titulo +
@@ -1229,6 +1230,26 @@ function itemLocal(ponto: PontoDoMapa): ItemDoMapa {
       '</ul><div class="map-actions">' +
       botoes +
       '</div>',
+  };
+}
+const CASINHA =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">' +
+  '<path d="M3 11.5 12 4l9 7.5M6 10v10h12V10M10.5 20v-5h3v5" /></svg>';
+function itemLugar(local: (typeof LOCAIS_DO_MAPA)[number]): ItemDoMapa {
+  const lugar = LUGARES.find((l) => l.titulo === local.titulo)!;
+  const pino = botao('map-token map-token-lugar', CASINHA);
+  posicionar(pino, local.x, local.y);
+  pino.setAttribute('aria-label', local.nome);
+  pino.setAttribute('aria-pressed', 'false');
+  mapStage.appendChild(pino);
+  const atalho = botao('map-chip', local.nome);
+  atalho.setAttribute('aria-pressed', 'false');
+  return {
+    chave: local.titulo,
+    pino,
+    atalho,
+    html:
+      '<p class="map-info-num">Local</p><h3>' + local.nome + '</h3><p>' + lugar.paras[0] + '</p>',
   };
 }
 /* o token usa o mesmo retrato (ou inicial) do centro do grafo de vínculos */
@@ -1279,7 +1300,7 @@ function grupoDeTokens(filtro: Filtro, ponto: PontoDoMapa, itens: ItemDoMapa[]):
   ITENS[filtro].push(...itens);
 }
 PONTOS_DO_MAPA.forEach(function (ponto) {
-  ITENS.locais.push(itemLocal(ponto));
+  ITENS.cenas.push(itemCena(ponto));
   grupoDeTokens(
     'npcs',
     ponto,
@@ -1295,6 +1316,7 @@ PONTOS_DO_MAPA.forEach(function (ponto) {
     ),
   );
 });
+ITENS.locais.push(...LOCAIS_DO_MAPA.map(itemLugar));
 Object.values(ITENS).flat().forEach(ligarItem);
 
 function filtrarMapa(filtro: Filtro): void {
@@ -1321,7 +1343,7 @@ mapInfo.addEventListener('click', function (ev) {
   const acao = alvo.closest<HTMLElement>('[data-acao]');
   if (acao) itemNaTela?.abrir?.(acao);
 });
-filtrarMapa('locais');
+filtrarMapa('cenas');
 
 /* "Ver no mapa" na carta: abre o Mapa já no Bestiário e desce até o token */
 document.querySelectorAll<HTMLElement>('[data-ver-no-mapa]').forEach(function (b) {
