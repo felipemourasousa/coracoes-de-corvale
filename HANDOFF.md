@@ -16,12 +16,12 @@ Fontes das descrições: casa dos Tubroot e árvores da seiva vêm da narração
 
 Branch `feat/locais-mundo-campanha` (commits locais, sem push; PR só com o ok dele). Site local: `npm run dev -- --port 5199 --strictPort`; se a porta estiver ocupada, pode ser o servidor da sessão anterior ainda no ar. O Felipe aprovou o visual novo dos cards da Campanha.
 
-- [x] **1. Diário: dois cliques passam as folhas até o capítulo vizinho.** Regra em `inicioDoCapituloVizinho()` (`src/paginas.ts`, com teste); passagem em `ligarDoisCliques()` e `passarFolha()` (`src/main.ts`), 400 ms por folha (`TEMPO_PASSAGEM_MS`). No meio do capítulo 1, para trás volta à página 1; no último, para a frente só vira a folha. Com movimento reduzido, salta direto. Conferido no navegador com mouse, em abertura dupla e folha única; toque não testado.
-- [x] **2. Mapa: pin novo** (`asset-55`, ponta a 11,4% da esquerda). Não visitado em cinza claro (`.map-pin.citado`). Opções em `docs/_pin/opcoes-nao-visitado.png`. O `asset-54` ficou sem uso; não foi apagado.
-- [x] **3. Mundo: teste visual** no commit `2839c62`; para voltar, `git revert 2839c62`. Contraste mínimo 8,5:1 de 320 a 1366px.
-- [ ] **4. NPCs: arte do Beaks e do Liafail Mackross** no card e no grafo (hoje usam a inicial). **As duas imagens não chegaram na mensagem: pedir de novo.** Em `docs/_retratos/` há `beaks-p321.png` e `mackross-p321.png`, recortes do livro; só usar se ele disser que são essas. Card em `index.html` (`data-npc="beaks"` e `"liafail"`), retrato em `nodes` de `src/data/npcs.ts` (`img` e `pos` no lugar de `initial`; o token do mapa usa o mesmo retrato, e o Beaks também aparece no grafo de outro NPC). Conferir se o texto da ficha precisa de ajuste: ele pediu para "atualizar a ficha deles".
+- [x] **1. Diário: dois cliques passam as folhas até o capítulo vizinho.** Regra em `inicioDoCapituloVizinho()` (`src/paginas.ts`, com teste); passagem em `ligarDoisCliques()` e `passarFolha()` (`src/main.ts`), 400 ms por folha (`TEMPO_PASSAGEM_MS`). No meio do capítulo 1, para trás volta à página 1; no último, para a frente só vira a folha. Com movimento reduzido, salta direto. Vale também com dois toques (pedido do Felipe). Conferido com mouse e com toque emulado de celular e tablet; falta conferir num aparelho real.
+- [x] **2. Mapa: pin novo** (`asset-55`, ponta a 11,4% da esquerda). Não visitado no mesmo vermelho, mais pálido e translúcido (`.map-pin.citado`), como o Felipe pediu. O `asset-54` ficou sem uso; não foi apagado.
+- [x] **3. Mundo: visual aprovado pelo Felipe**, sem o selo. Commit `2839c62`; para voltar, `git revert 2839c62`. Contraste mínimo 8,5:1 de 320 a 1366px.
+- [x] **4. NPCs: arte do Beaks** (`asset-56` card, `asset-57` rosto) **e do Liafail Mackross** (`asset-58` e `asset-59`) no card, no grafo e no mapa. Originais em `docs/_retratos/*-original.webp` (fora do Git). Os textos das fichas não mudaram.
 
-Ainda sem resposta dele: cor do pin não visitado, se o Mundo fica assim e se faz falta o "citado, ainda não visitado" no card, dois cliques no toque, textos do Mundo, posição dos pins (a da Senhora Dolorosa é aproximada), sensação do canto da folha e se quer push e PR.
+Ainda sem resposta dele: textos do Mundo, posição dos pins (a da Senhora Dolorosa é aproximada), sensação do canto da folha, se quer mudar o texto das fichas do Beaks e do Liafail e se quer push e PR.
 
 ## Estado atual
 
