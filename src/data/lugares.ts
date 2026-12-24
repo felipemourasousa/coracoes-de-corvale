@@ -102,7 +102,7 @@ export const LUGARES: Lugar[] = [
     selo: 'Citado · ainda não visitado',
     titulo: 'Os pântanos do sul',
     descricao:
-      'Uma planície de brejos, canais parados e juncos doentes, que segue para o sudeste até onde a vista alcança. Árvores mortas e retorcidas saem da água oleosa, e quase não há chão seco onde pisar.',
+      'Uma planície de brejos e canais parados no sul dos Vales, que segue para o sudeste até onde a vista alcança. Quase não há chão seco onde pisar.',
     historia: [
       {
         ep: 2,

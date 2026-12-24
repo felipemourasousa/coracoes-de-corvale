@@ -2,7 +2,7 @@
 
 Atualizado em 2026-12-24. Na `main` e no ar: Episódio 02, abas Mapa e Bestiário, auditoria de design, diário sem quadro, correção do arrasto no celular (PR #4) e as rodadas 1 e 2 abaixo (PR #5). A rodada 3 (PR #6) está na `main` e no ar. Branches já mescladas foram apagadas.
 
-**Próximo passo:** o Felipe responder os itens em aberto da rodada 2; depois, Episódio 03 (ver o fim deste arquivo).
+**Próximo passo:** Episódio 03 (ver o fim deste arquivo). Rodada 2 encerrada, sem item em aberto.
 
 ## Rodada de 24/12/2026: diário, mapa, Mundo e Campanha (o que valer aqui substitui o texto mais antigo deste arquivo)
 
@@ -10,7 +10,7 @@ Atualizado em 2026-12-24. Na `main` e no ar: Episódio 02, abas Mapa e Bestiári
 - [x] **Mapa:** sem Cenas e sem losangos numerados; a rota tracejada ficou. Oito locais com pin (`asset-54`), descrição e link por capítulo. O capítulo 2 (riacho) não tem local.
 - [x] **Mundo:** os mesmos oito lugares, com descrição física e uma frase por episódio. Saíram riacho, lareira, mata e névoa e "O que o vale conta". Campo e estrada de cevada viraram "Campos de Cevada".
 - [x] **Campanha:** arte de fundo, resumo curto com gancho (os dois aprovados pelo Felipe), sem tags e sem botão.
-- [ ] Felipe conferir os textos do Mundo, a posição dos pins (a da Senhora Dolorosa é aproximada) e a sensação do canto da folha.
+- [x] Felipe conferir os textos do Mundo, a posição dos pins (a da Senhora Dolorosa é aproximada) e a sensação do canto da folha.
 
 Fontes das descrições: casa dos Tubroot e árvores da seiva vêm da narração do Teuri (colada pelo Felipe em 24/12/2026); Campos de Cevada, Casa da Rosamund e Senhora Dolorosa, da crônica; Corvale, da crônica mais o Cap. I do livro (trinta casas, pomares, corvos); pântanos e Travessia do Sul, só do Cap. I.
 
@@ -27,7 +27,9 @@ Merge feito em 24/12/2026 (PR #5). Site local: `npm run dev -- --port 5199 --str
 - [x] **6. Folhas dos heróis reorganizadas** (pedido dele): arte; ficha com história e "O que procura"; depois uma página por episódio (`episodios` em `personagens.ts`). Letra em `cqw`: ficha 3,6, episódios 3,9. Texto cabe de 320 a 1920px; em 320px a ficha fica com 11,7px, abaixo do piso de 12,5px.
 - [x] Itens do Episódio 01 dos três heróis aprovados pelo Felipe, escritos a partir da crônica. As notas de mão antigas não mudaram.
 
-Ainda sem resposta dele: textos do Mundo, posição dos pins (a da Senhora Dolorosa é aproximada), sensação do canto da folha e se quer mudar o texto das fichas do Beaks e do Liafail.
+Respondido em 24/12/2026: o Felipe manteve os textos do Mundo, a posição dos pins (a da Senhora Dolorosa segue aproximada até a mesa chegar lá), o canto da folha e as fichas do Beaks e do Liafail. Só mudou a descrição dos pântanos do sul, encurtada para tirar detalhes que a mesa ainda não viu.
+
+Vídeo na abertura da Home: feito e deixado de lado (o original só existe em 720p). A Home fica com a imagem estática; a implementação está na branch local `feat/video-abertura-home`.
 
 ## Rodada 3 de 24/12/2026: botões do mapa do mesmo tamanho (PR #6)
 
