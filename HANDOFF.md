@@ -23,7 +23,7 @@ Branch `feat/locais-mundo-campanha` (commits locais, sem push; PR só com o ok d
 
 - [x] **5. Personagens sem botões e livro maior** (pedido de 24/12/2026). Saíram as abas e os botões de folha; estes só aparecem com foco de teclado, como no diário. Dois cliques ou toques vão ao herói vizinho (`PAGINA_DO_HEROI`). Arte na largura toda da folha.
 - [x] **6. Folhas dos heróis reorganizadas** (pedido dele): arte; ficha com história e "O que procura"; depois uma página por episódio (`episodios` em `personagens.ts`). Letra em `cqw`: ficha 3,6, episódios 3,9. Texto cabe de 320 a 1920px; em 320px a ficha fica com 11,7px, abaixo do piso de 12,5px.
-- [ ] Felipe conferir os itens do Episódio 01 dos três heróis, escritos a partir da crônica aprovada. As notas de mão antigas não mudaram.
+- [x] Itens do Episódio 01 dos três heróis aprovados pelo Felipe, escritos a partir da crônica. As notas de mão antigas não mudaram.
 
 Ainda sem resposta dele: textos do Mundo, posição dos pins (a da Senhora Dolorosa é aproximada), sensação do canto da folha, se quer mudar o texto das fichas do Beaks e do Liafail e se quer push e PR.
 
