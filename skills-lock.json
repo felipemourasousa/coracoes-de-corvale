@@ -1,0 +1,29 @@
+{
+  "skills": {
+    "design-everyday-things": {
+      "commit": "1fe0d9a7a3884fdedf04171d4fa483af27a6280a",
+      "computedHash": "c6994c3deff2a006b18f4a68ea135cb87da9280f48a9f15bb246228d630c2227",
+      "installMode": "copy",
+      "skillPath": "design-everyday-things/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "refactoring-ui": {
+      "commit": "1fe0d9a7a3884fdedf04171d4fa483af27a6280a",
+      "computedHash": "d0a62955f44820e4d042e168c11953d1a37e2c4ccecb093b150e6b69ab611764",
+      "installMode": "copy",
+      "skillPath": "refactoring-ui/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "web-typography": {
+      "commit": "1fe0d9a7a3884fdedf04171d4fa483af27a6280a",
+      "computedHash": "2158c1f49bca0b6089b517bfbe7e89a89b8ea6d1aebedecf418eac3435c41d17",
+      "installMode": "copy",
+      "skillPath": "web-typography/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

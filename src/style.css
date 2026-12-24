@@ -488,6 +488,20 @@ main {
   text-shadow: 0 4px 30px rgba(0, 0, 0, 0.55);
   margin: var(--space-3) 0 var(--space-2);
 }
+@media (max-width: 820px) {
+  /* a neve fica atrás do título; o véu vai junto do texto, acima da névoa */
+  .hero h1 {
+    position: relative;
+  }
+  .hero h1::before {
+    content: '';
+    position: absolute;
+    inset: -56px -64px;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgba(12, 32, 25, 0.52) 55%, transparent);
+    pointer-events: none;
+  }
+}
 .hero .hero-sub {
   font-size: clamp(var(--text-lead), 2.4vw, 1.375rem);
   line-height: 1.55;
@@ -504,8 +518,14 @@ main {
   margin: var(--space-5) auto 0;
   color: var(--fire-2);
 }
-.scroll-hint {
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
   margin-top: var(--space-5);
+}
+.scroll-hint {
   display: inline-flex;
   align-items: center;
   gap: var(--btn-gap);
@@ -521,6 +541,11 @@ main {
   border-radius: var(--btn-radius);
   background: var(--btn-fire-bg);
   box-shadow: 0 12px 26px -12px rgba(198, 90, 30, 0.85);
+}
+.scroll-hint.ghost {
+  border-color: rgba(237, 160, 78, 0.65);
+  background: rgba(15, 41, 32, 0.45);
+  box-shadow: none;
 }
 .scroll-hint svg {
   width: 18px;
@@ -980,10 +1005,10 @@ main {
 .hero-stage {
   width: min(1000px, 96vw);
 }
-/* controles no cabeçalho: sobra altura para o livro crescer.
-   180px = respiros do overlay/modal + cabeçalho + dica */
+/* o livro ocupa a janela: 24px de respiro na altura e 56px de cada lado para o ×.
+   O piso de 660px mantém as duas folhas em janela muito baixa (aí o painel rola) */
 .diary-stage {
-  width: min(1240px, 100%, max(680px, calc((100svh - 180px) * 1.298)));
+  width: max(660px, min(100% - 112px, calc((100svh - 24px) * 1.298)));
 }
 .book {
   position: relative;
@@ -1543,11 +1568,11 @@ main {
 .view-personagens .ornament {
   color: var(--fire-2);
 }
-/* barra única acima do livro: abas de um lado, virada de folha do outro */
+/* barra única acima do livro, centralizada: abas e virada de folha, em uma linha ou duas */
 .hero-toolbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: var(--space-2) var(--space-5);
   flex-wrap: wrap;
   width: var(--hero-w);
@@ -1606,6 +1631,7 @@ main {
   padding: 6.4cqw 8cqw 6.2cqw 10cqw;
 }
 .hero-stage .pg .pg-head {
+  font-size: clamp(12px, 2.95cqw, 15px);
   margin-bottom: 1.7cqw;
 }
 .hero-stage .pg h3 {
@@ -1621,10 +1647,10 @@ main {
   margin-bottom: 2.1cqw;
 }
 .hero-stage .pg .tag {
-  font-size: clamp(10.5px, 2.4cqw, 12.5px);
+  font-size: clamp(12.5px, 2.6cqw, 13px);
 }
 .hero-stage .pg p {
-  font-size: clamp(11px, 2.95cqw, 15px);
+  font-size: clamp(13px, 3.4cqw, 16px);
   line-height: 1.46;
   margin-bottom: 1.8cqw;
 }
@@ -1636,7 +1662,7 @@ main {
   margin-bottom: 1.9cqw;
 }
 .hero-stage .pg ul li {
-  font-size: clamp(11px, 2.88cqw, 14.8px);
+  font-size: clamp(13px, 3.35cqw, 15.8px);
   line-height: 1.42;
   margin-bottom: 0.8cqw;
   padding-left: 4.7cqw;
@@ -1724,13 +1750,13 @@ main {
   .hero-stage .book {
     aspect-ratio: 0.694;
   }
-  /* folha de texto no retrato: fonte e respiros menores para descrição,
-     quatro tópicos e nota caberem inteiros sem cortar no rodapé */
+  /* folha de texto no retrato: 12,5px é o piso; o limite é a lista mais longa
+     do episódio caber inteira em 320px */
   .hero-stage .pg {
     padding: 5.4cqw 7.5cqw 5.2cqw 9.5cqw;
   }
   .hero-stage .pg .pg-head {
-    font-size: 12px;
+    font-size: var(--text-caption);
     margin-bottom: 1.2cqw;
   }
   .hero-stage .pg h3 {
@@ -1746,10 +1772,10 @@ main {
     margin-bottom: 1.6cqw;
   }
   .hero-stage .pg .tag {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .hero-stage .pg p {
-    font-size: 10.5px;
+    font-size: 12.5px;
     line-height: 1.38;
     margin-bottom: 1.4cqw;
   }
@@ -1761,7 +1787,7 @@ main {
     margin-bottom: 1.4cqw;
   }
   .hero-stage .pg ul li {
-    font-size: 10.5px;
+    font-size: 12.5px;
     line-height: 1.36;
     margin-bottom: 0.6cqw;
   }
@@ -1960,8 +1986,6 @@ main {
    Abertura e fechamento suaves em ~300ms (fade + leve escala/subida). */
 html.diary-lock,
 html.diary-lock body,
-html.map-lock,
-html.map-lock body,
 html.npc-lock,
 html.npc-lock body {
   overflow: hidden;
@@ -2019,11 +2043,6 @@ html.npc-lock body {
   opacity: 1;
   transform: none;
 }
-/* cabeçalho único: título, grupo de folha e Fechar na mesma barra.
-   Proximidade: Folha anterior + posição + Virar a folha formam um grupo
-   com gap interno de 8px e posição sem padding lateral sobrando; o Fechar
-   é outro grupo, separado por 24px. Larguras fixas justas nos controles
-   para o rótulo/posição mudarem sem empurrar o título nem quebrar a barra */
 .diary-modal-head {
   align-self: stretch;
   display: flex;
@@ -2052,29 +2071,67 @@ html.npc-lock body {
 .diary-close {
   flex: none;
 }
+/* o livro cabe na janela: sem rolagem, nem a que a folha virando criaria */
+#diary-overlay {
+  padding: var(--space-3);
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+@media (max-height: 532px) {
+  #diary-overlay {
+    overflow-y: auto;
+  }
+}
+#diary-overlay .diary-modal {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  /* só o fade: com transform, o × fixo se ancoraria no modal e pularia */
+  transform: none;
+}
 .diary-modal .diary-stage {
   padding: 0;
 }
-.diary-modal .book-controls {
-  margin-top: 0;
-  flex: none;
-  flex-wrap: nowrap;
-  gap: var(--space-2);
+.diary-x {
+  position: fixed;
+  top: var(--space-1);
+  right: var(--space-1);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--btn-touch-h);
+  height: var(--btn-touch-h);
+  border-radius: 50%;
+  /* em tela baixa o × cai sobre o papel */
+  background: rgba(10, 28, 21, 0.72);
+  color: #f6ecd2;
+  cursor: pointer;
 }
-#diary-controls .book-btn {
-  width: 162px;
+.diary-x svg {
+  width: 22px;
+  height: 22px;
+}
+.diary-x:focus-visible {
+  outline: 2px solid var(--btn-focus-dark);
+  outline-offset: -2px;
+}
+#diary-controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--space-3);
   justify-content: center;
-  white-space: nowrap;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
 }
-#diary-controls .book-pos {
-  width: 124px;
-  min-width: 0;
-  white-space: nowrap;
+#diary-controls:focus-within {
+  opacity: 1;
 }
-.diary-modal .book-hint {
-  color: #b7a67f;
-  margin-top: var(--space-2);
-  font-size: var(--text-caption);
+#diary-controls > * {
+  background-color: var(--forest);
 }
 .pg-scene.scene-right .scene-title {
   padding: 9cqw 9cqw 8cqw 10cqw;
@@ -2082,38 +2139,64 @@ html.npc-lock body {
 /* livro maior no overlay: os tetos de fonte sobem na mesma proporção,
    para o texto continuar escalando com a folha (paginação intacta) */
 .diary-modal .pg .pg-head {
-  font-size: clamp(10px, 2.55cqw, 17px);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2cqw;
+  margin: -3cqw 0 3cqw;
+  font-size: clamp(10px, 2.3cqw, 21px);
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.pg-head b,
+.pg-head i {
+  display: block;
+}
+.pg-head b {
+  font-family: 'Texturina', serif;
+  font-size: 1.2em;
+  color: var(--forest);
+}
+.pg-head i {
+  font-weight: 400;
+}
+.pg-head span:last-child {
+  text-align: right;
+  text-transform: uppercase;
 }
 .diary-modal .pg-diary p {
-  font-size: clamp(13px, 4cqw, 25px);
+  font-size: clamp(12px, 4cqw, 37px);
 }
 .diary-modal .pg h3 {
-  font-size: clamp(27px, 6.8cqw, 40px);
+  font-size: clamp(27px, 6.8cqw, 60px);
 }
 .diary-modal .pg .hand-note {
-  font-size: clamp(19px, 4.7cqw, 27px);
+  font-size: clamp(19px, 4.7cqw, 40px);
 }
 .diary-modal .pg-foot .foot-title {
-  font-size: clamp(8.5px, 2.2cqw, 15px);
+  font-size: clamp(8.5px, 2.2cqw, 22px);
 }
 .diary-modal .pg-foot .foot-num {
-  font-size: clamp(13px, 3.4cqw, 22px);
+  font-size: clamp(13px, 3.4cqw, 33px);
 }
 .diary-modal .pg-scene .cap-kicker {
-  font-size: clamp(11px, 2.6cqw, 17px);
+  font-size: clamp(11px, 2.6cqw, 26px);
 }
 .diary-modal .pg-scene .scene-title h3 {
-  font-size: clamp(26px, 6.6cqw, 45px);
+  font-size: clamp(26px, 6.6cqw, 68px);
   color: #f7efda;
 }
 .diary-modal .cover h3 {
-  font-size: clamp(28px, 8.5cqw, 54px);
+  font-size: clamp(28px, 8.5cqw, 80px);
 }
 .diary-modal .cover .cover-sub {
-  font-size: clamp(14px, 3.6cqw, 23px);
+  font-size: clamp(14px, 3.6cqw, 34px);
 }
 
 /* mundo */
+.view-mapa,
+.view-bestiario,
 .view-mundo {
   padding: var(--space-8) 0 var(--space-9);
 }
@@ -2193,95 +2276,58 @@ html.npc-lock body {
 .place.wide {
   grid-column: 1/-1;
 }
+.place.wide .place-body {
+  columns: 22rem;
+  column-gap: var(--space-6);
+}
 .place.wide .place-body p {
-  max-width: none;
+  break-inside: avoid;
 }
 .place .place-img.focus-river img {
   object-position: 50% 70%;
 }
-.map-panel {
-  margin: var(--space-8) auto 0;
-  border-radius: 10px;
-  border: 1px solid rgba(168, 127, 45, 0.55);
-  background:
-    radial-gradient(600px 300px at 50% 40%, rgba(255, 250, 235, 0.75), transparent 70%),
-    linear-gradient(165deg, #f8f0da, #efe2c2);
-  box-shadow: var(--shadow);
-  padding: var(--space-7) var(--space-6);
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+/* mapa solto à esquerda (~70% da tela) e quadro que acompanha a rolagem */
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(280px, 3fr);
+  gap: var(--space-5);
+  align-items: start;
+  padding: 0 var(--gutter);
 }
-.map-panel h3 {
-  font-size: 2rem;
-  font-weight: 900;
-  color: var(--forest);
-}
-.map-panel > p {
-  max-width: 820px;
-  margin: var(--space-3) auto 0;
-  color: var(--ink-soft);
-  font-size: var(--text-lead);
-  line-height: var(--leading-body);
-}
-/* mapa emoldurado no padrão das artes do site: borda dourada, filete
-   interno e sombra; o botão inteiro amplia, com o selo de lupa no canto */
 .map-figure {
-  max-width: 680px;
-  margin: var(--space-6) auto 0;
+  grid-area: 1 / 1;
+  margin: 0;
 }
-.map-open {
-  display: block;
-  width: 100%;
+.map-side {
+  grid-area: 1 / 2;
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-4));
+  max-height: calc(100svh - var(--header-h) - var(--space-6));
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-1);
+}
+.map-stage {
   position: relative;
-  padding: 0;
   border-radius: 6px;
   overflow: hidden;
   border: 1px solid rgba(168, 127, 45, 0.55);
   box-shadow: var(--shadow);
-  cursor: zoom-in;
   background: #e8d9b8;
 }
-.map-open img {
+.map-stage img {
   width: 100%;
   height: auto;
 }
-.map-open::after {
+.map-stage::after {
   content: '';
   position: absolute;
   inset: var(--space-3);
   border: 1px solid rgba(246, 236, 210, 0.5);
   border-radius: 3px;
   pointer-events: none;
-}
-.map-zoom {
-  position: absolute;
-  right: var(--space-4);
-  bottom: var(--space-4);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--btn-gap);
-  padding: var(--space-1) var(--space-3);
-  border-radius: 999px;
-  background: rgba(15, 41, 32, 0.78);
-  color: var(--fire-2);
-  font-size: var(--text-caption);
-  line-height: var(--leading-small);
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
-  font-weight: 700;
-  border: 1px solid rgba(237, 160, 78, 0.55);
-  transition: filter 0.18s ease;
-}
-.map-zoom svg {
-  width: 14px;
-  height: 14px;
-  flex: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  .map-open:hover .map-zoom {
-    filter: brightness(1.15);
-  }
 }
 .map-figure figcaption {
   margin: var(--space-4) auto 0;
@@ -2313,48 +2359,6 @@ html.npc-lock body {
   font-family: 'Texturina', serif;
   font-weight: 900;
 }
-.map-legend {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: var(--space-1) var(--space-4);
-  margin-top: var(--space-2);
-  font-size: var(--text-small);
-  line-height: var(--leading-small);
-}
-.map-legend .leg-item {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-.map-legend .leg-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  flex: none;
-  transform: rotate(45deg);
-  background: #f6ecd2;
-  border: 2px solid var(--forest);
-  box-shadow:
-    inset 0 0 0 2px #f6ecd2,
-    inset 0 0 0 3.5px var(--fire);
-}
-.map-legend .leg-num i {
-  transform: rotate(-45deg);
-  font-style: normal;
-  font-family: 'Texturina', serif;
-  font-weight: 900;
-  font-size: 12px;
-  line-height: 1;
-  color: var(--forest);
-}
-.map-legend-dark {
-  color: #d8c9a4;
-  margin-top: var(--space-3);
-}
 .map-quote {
   margin-top: var(--space-4);
   display: flex;
@@ -2378,18 +2382,6 @@ html.npc-lock body {
   color: var(--ink-soft);
   letter-spacing: 0.01em;
 }
-/* mapa ampliado: mesmo overlay do diário, imagem maior que a tela e
-   rolagem do overlay para explorar os nomes */
-.map-modal {
-  width: min(1120px, 100%);
-}
-.map-full {
-  width: 100%;
-  height: auto;
-  border-radius: 6px;
-  border: 1px solid rgba(237, 160, 78, 0.4);
-}
-
 /* npcs */
 .view-npcs {
   padding: var(--space-8) 0 var(--space-9);
@@ -2461,7 +2453,8 @@ html.npc-lock body {
   line-height: var(--leading-body);
   margin-top: var(--space-1);
 }
-.npc .npc-link {
+.npc .npc-link,
+.beast .npc-link {
   font-size: var(--text-body);
   line-height: var(--btn-leading);
   letter-spacing: var(--tracking-button);
@@ -2902,6 +2895,7 @@ nav button,
 .ep-tag,
 .btn-fire,
 .npc .npc-link,
+.beast .npc-link,
 .diary-close {
   transition:
     background-color 0.18s ease,
@@ -2968,8 +2962,9 @@ nav button,
     transform: translateY(-1px);
     box-shadow: 0 16px 30px -12px rgba(198, 90, 30, 0.9);
   }
-  .npc .npc-link:hover {
-    color: #b6531c;
+  .npc .npc-link:hover,
+  .beast .npc-link:hover {
+    color: var(--fire-ink);
     text-decoration-color: currentColor;
   }
   .tl-dot:hover i {
@@ -2983,7 +2978,8 @@ nav button:active,
 .hero-tabs button:active,
 .book-btn:active:not(:disabled):not([aria-disabled='true']),
 .btn-fire:active,
-.npc .npc-link:active {
+.npc .npc-link:active,
+.beast .npc-link:active {
   transform: scale(0.98);
   transition-duration: 0.1s;
 }
@@ -3110,6 +3106,13 @@ nav button:active {
   .npc .npc-img {
     min-height: 210px;
   }
+  /* arte em retrato: a caixa cresce com a tela e o corte fica no rosto */
+  .npc .npc-img:not(.cutout, .initial) {
+    min-height: min(80vw, 400px);
+  }
+  .npc .npc-img:not(.cutout) img {
+    object-position: 50% 24%;
+  }
   .npc .npc-img::after {
     background: linear-gradient(180deg, transparent 60%, rgba(248, 240, 218, 0.9));
   }
@@ -3152,12 +3155,11 @@ nav button:active {
     padding: var(--space-9) var(--gutter);
   }
   .view-campanha,
+  .view-mapa,
+  .view-bestiario,
   .view-mundo,
   .view-npcs {
     padding: var(--space-8) 0;
-  }
-  .map-panel {
-    padding: var(--space-7) var(--space-5);
   }
   /* alvo de toque: md e sm sobem para 44px, padding horizontal contido */
   .hero-tabs button,
@@ -3178,13 +3180,16 @@ nav button:active {
     position: absolute;
     inset: -6px -4px;
   }
-  .npc .npc-link {
+  .npc .npc-link,
+  .beast .npc-link {
     min-height: var(--btn-touch-h);
   }
 }
 @media (max-width: 760px) {
-  /* diário quase tela cheia em retrato: folha única o maior que couber */
-  .diary-overlay {
+  /* diário quase tela cheia em retrato: folha única o maior que couber;
+     os 104px deixam o × fora do livro */
+  .diary-overlay,
+  #diary-overlay {
     padding: var(--space-2);
   }
   .diary-modal {
@@ -3204,29 +3209,8 @@ nav button:active {
   .diary-modal .diary-sub {
     font-size: var(--text-caption);
   }
-  /* controles na própria linha, compactos, com a posição centrada abaixo */
-  .diary-modal .book-controls {
-    order: 3;
-    flex: 1 1 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-top: 0;
-  }
-  #diary-controls .book-btn {
-    width: 150px;
-    padding: 10px 12px;
-  }
-  #diary-controls .book-pos {
-    order: 3;
-    flex: 1 1 100%;
-    width: auto;
-    font-size: var(--text-caption);
-  }
   .diary-stage {
-    width: min(100%, max(330px, calc((100svh - 200px) * 0.649)));
-  }
-  .diary-modal .book-hint {
-    margin-top: var(--space-2);
+    width: min(100%, max(330px, calc((100svh - 104px) * 0.649)));
   }
   /* reserva de altura antes da inicialização; depois quem manda é a biblioteca */
   .book {
@@ -3251,12 +3235,6 @@ nav button:active {
     padding: 10px 16px;
   }
 }
-/* tela baixa: a dica sai para o livro caber sem rolar o overlay */
-@media (max-height: 720px) {
-  .diary-modal .book-hint {
-    display: none;
-  }
-}
 @media print {
   .reveal {
     opacity: 1;
@@ -3272,6 +3250,429 @@ nav button:active {
     display: none !important;
   }
 }
+/* ============ mapa: pontos e quadro do trecho ============ */
+.map-point {
+  position: absolute;
+  width: max(28px, 7%);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  z-index: 1;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    scale 0.18s ease;
+}
+.map-point.on {
+  border-color: var(--fire);
+  box-shadow: 0 0 12px rgba(237, 160, 78, 0.9);
+  scale: 1.15;
+}
+.map-tokens {
+  position: absolute;
+  translate: -50% -50%;
+  display: flex;
+  gap: 3px;
+  z-index: 2;
+}
+/* grupo grande vira duas colunas e cresce só para a direita do ponto, para
+   não invadir o vizinho quando o mapa é pequeno */
+.map-tokens:has(button:nth-child(3)) {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  translate: 0 -50%;
+}
+.map-tokens:not(:has(button:not([hidden]))) {
+  display: none;
+}
+.map-token {
+  width: clamp(24px, 3.6vw, 48px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #f6ecd2;
+  outline: 2px solid var(--forest);
+  background: var(--forest-3);
+  color: var(--parchment);
+  font-family: 'Texturina', serif;
+  font-weight: 900;
+  cursor: pointer;
+  transition: scale 0.18s ease;
+}
+.map-token-lugar {
+  position: absolute;
+  translate: -50% -50%;
+  z-index: 2;
+  /* os três ficam juntos no mapa; no celular o alvo de toque é a lista */
+  width: clamp(18px, 3.6vw, 48px);
+  display: grid;
+  place-items: center;
+  background: #f6ecd2;
+  color: var(--forest);
+}
+.map-token-lugar svg {
+  width: 62%;
+  height: 62%;
+}
+.map-token img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* só os do grupo: os marcadores de local já são posicionados no mapa */
+.map-tokens .on {
+  position: relative;
+  z-index: 1;
+}
+.map-token.on {
+  scale: 1.2;
+  outline-color: var(--fire);
+}
+/* fora de Cenas os losangos não são clicáveis: ficam só de referência */
+.map-stage:not([data-filtro='cenas']) .map-marks {
+  opacity: 0.4;
+}
+.map-stage [hidden] {
+  display: none;
+}
+.map-filters {
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: 999px;
+  border: 1px solid rgba(168, 127, 45, 0.55);
+  background: #fbf5e4;
+}
+.map-filters button {
+  flex: 1;
+  font-size: var(--text-small);
+  min-height: var(--btn-touch-h);
+  border-radius: 999px;
+  color: var(--forest);
+  font-weight: 700;
+  cursor: pointer;
+}
+.map-filters button[aria-pressed='true'] {
+  background: var(--forest-3);
+  color: var(--parchment);
+}
+.map-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.map-chip {
+  min-height: var(--btn-touch-h);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--btn-radius);
+  border: 1px solid rgba(168, 127, 45, 0.55);
+  color: var(--forest);
+  font-size: var(--text-small);
+  text-align: left;
+  cursor: pointer;
+}
+.map-chip[aria-pressed='true'] {
+  border-color: var(--forest-3);
+  background: rgba(31, 70, 54, 0.1);
+}
+.map-where {
+  margin-top: var(--space-2);
+  color: var(--ink-soft);
+  font-style: italic;
+}
+.map-point:focus-visible,
+.map-token:focus-visible,
+.map-filters button:focus-visible,
+.map-chip:focus-visible,
+.map-actions button:focus-visible {
+  outline: 2px solid var(--fire);
+  outline-offset: 2px;
+}
+.map-info {
+  text-align: left;
+  padding: var(--space-5);
+  border: 1px solid rgba(168, 127, 45, 0.55);
+  border-radius: 10px;
+  background: #fbf5e4;
+  /* a rolagem até o quadro não pode parar atrás do cabeçalho fixo */
+  scroll-margin-top: calc(var(--header-h) + var(--space-4));
+}
+.map-info-num {
+  color: var(--fire-ink);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+.map-info h3 {
+  margin-top: var(--space-1);
+  font-size: var(--text-title-sm);
+  line-height: 1.18;
+  color: var(--forest);
+}
+.map-info h3 + p {
+  margin-top: var(--space-3);
+  color: var(--ink-soft);
+  line-height: var(--leading-body);
+}
+/* etiquetas em folha, redesenhadas a partir das Tracking Cards */
+.map-npcs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  list-style: none;
+  padding: 0;
+}
+.map-npcs button {
+  display: flex;
+  align-items: center;
+  min-height: var(--btn-touch-h);
+  cursor: pointer;
+}
+.map-npcs button:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .map-npcs button:hover span {
+    filter: brightness(1.25);
+  }
+}
+/* o recorte fica no span: no botão, cortaria o anel de foco */
+.map-npcs span {
+  padding: var(--space-2) var(--space-5);
+  background: var(--forest-3);
+  color: var(--parchment);
+  font-size: var(--text-small);
+  clip-path: polygon(
+    0 50%,
+    9% 18%,
+    28% 4%,
+    30% 13%,
+    58% 0,
+    80% 12%,
+    79% 20%,
+    100% 50%,
+    80% 82%,
+    81% 90%,
+    58% 100%,
+    30% 87%,
+    28% 96%,
+    9% 82%
+  );
+}
+.map-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+.map-actions button {
+  min-height: var(--btn-touch-h);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--btn-radius);
+  border: 1px solid var(--forest-3);
+  color: var(--forest);
+  font-weight: 700;
+  font-size: var(--text-small);
+  cursor: pointer;
+}
+.map-actions button:hover {
+  background: rgba(31, 70, 54, 0.1);
+}
+
+/* ============ bestiário: carta que vira ============ */
+.beasts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 400px));
+  gap: var(--space-6);
+  justify-content: center;
+}
+.beast-zoom {
+  perspective: 1400px;
+  transition: scale 0.25s ease;
+}
+/* as duas faces ocupam a mesma célula: a carta cresce se o texto pedir */
+.beast-flip {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0.1, 0.2, 1);
+}
+.beast-flip.flipped {
+  transform: rotateY(180deg);
+}
+.beast-face {
+  grid-area: 1 / 1;
+  position: relative;
+  min-width: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  backface-visibility: hidden;
+  container-type: inline-size;
+}
+.beast-front img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: 636 / 890;
+}
+.beast-back {
+  transform: rotateY(180deg);
+  background: url(/assets/asset-53.webp) center / 100% 100%;
+}
+.beast-turn {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  border-radius: inherit;
+}
+.beast-turn:focus-visible {
+  outline: 3px solid var(--fire);
+  outline-offset: -5px;
+}
+/* o texto deixa o clique passar para o botão de virar */
+.beast-text {
+  position: relative;
+  pointer-events: none;
+  padding: 4cqw 9cqw 9cqw;
+  text-align: center;
+  font-size: max(12.5px, 3.5cqw);
+  line-height: 1.38;
+  color: var(--ink);
+}
+.beast-text h3 {
+  font-family: 'Texturina', serif;
+  font-size: 7cqw;
+  line-height: 1.1;
+  text-transform: uppercase;
+  /* o título fica em claro dentro da faixa escura, como na carta oficial */
+  margin-bottom: 7cqw;
+  color: #f6ecd2;
+  text-shadow: 0 2px 4px rgba(44, 24, 8, 0.85);
+}
+.beast-kind {
+  color: var(--fire-ink);
+  font-style: italic;
+  font-weight: 700;
+  padding-bottom: 0.5em;
+  margin-bottom: 0.6em;
+  border-bottom: 1px solid rgba(90, 52, 24, 0.35);
+}
+.beast-text h4 {
+  margin-top: 0.6em;
+  font-size: max(12px, 0.86em);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--gold-ink);
+}
+.beast-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4em;
+  margin-top: 0.6em;
+  padding: 0;
+  list-style: none;
+}
+.beast-tags li {
+  padding: 0 0.4em;
+  background: #f5dd94;
+  font-style: italic;
+}
+.beast .npc-link {
+  pointer-events: auto;
+  min-height: var(--btn-touch-h);
+  color: var(--forest);
+  font-weight: 700;
+  font-size: max(13px, 1em);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.beast-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9cqw;
+  pointer-events: none;
+  text-align: center;
+  font-family: 'Texturina', serif;
+  font-weight: 900;
+  font-size: 7cqw;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.beast-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 1.2em;
+}
+.beast-credit {
+  font-size: max(12px, 0.82em);
+  color: var(--ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .beast-zoom:hover {
+    scale: 1.04;
+  }
+}
+@media (max-width: 820px) {
+  /* sete áreas: o menu desliza para o lado e centraliza a atual */
+  nav {
+    min-width: 0;
+    overflow-x: auto;
+    justify-content: flex-start;
+    scrollbar-width: none;
+  }
+  nav button {
+    flex: none;
+    padding: 12px var(--space-3);
+  }
+  /* a carta usa a margem da seção: sem essa largura a letra do verso não cabe em 5:7 */
+  .beasts {
+    margin-inline: calc(-1 * var(--space-5));
+  }
+}
+@media (max-width: 1000px) {
+  /* coluna única: filtros e quadro acima do mapa */
+  .map-layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 var(--space-3);
+  }
+  .map-side {
+    grid-area: auto;
+    position: static;
+    max-height: none;
+  }
+  .map-figure {
+    grid-area: auto;
+  }
+  /* ao rolar até um pino, sobra folga embaixo para o resto do grupo aparecer */
+  .map-point,
+  .map-token {
+    scroll-margin-bottom: 128px;
+  }
+}
+@media (min-width: 821px) and (max-width: 1150px) {
+  nav {
+    gap: 0;
+  }
+  nav button {
+    padding: 12px var(--space-2);
+    font-size: var(--text-small);
+  }
+  .brand .b-sub {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

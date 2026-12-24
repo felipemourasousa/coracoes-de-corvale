@@ -231,7 +231,7 @@ export const NPC_DATA: Record<string, Npc> = {
       },
       {
         id: 'criatura',
-        label: 'A criatura da cevada',
+        label: 'Waken Sentry',
         img: urlAsset('/assets/asset-44.webp'),
         pos: '50% 50%',
         mystery: true,
@@ -287,18 +287,18 @@ export const NPC_DATA: Record<string, Npc> = {
     ],
   },
   criatura: {
-    title: 'A criatura da cevada',
+    title: 'Waken Sentry',
     role: 'Armadura antiga de Gwyrdolin que saiu do campo',
     bg: [
       'Uma figura de armadura antiga e enferrujada, coberta de musgo e limo, que pingava água fétida e cheirava a algo morto havia muito tempo. Saiu da cevada com a espada erguida sobre Willow. O elmo estava oco por dentro e, na espada, havia uma insígnia que Althea depois reconheceu num desenho do livro de capa dourada.',
       'Kelvis a abraçou e sentiu o corpo mole como fruta podre, que de repente ficava rígido. Uller acertou uma flecha na cabeça, e Rudolph a derrubou mordendo o braço da espada. Um fio de fumaça escapou e ela ficou imóvel, mas parecia deixar ao redor uma presença errada e faminta. Os rastros na cevada vinham do sul. Uller cercou o corpo com um círculo de sal.',
     ],
     mystery:
-      'Quem ela era e de onde saiu. Seu nome não foi revelado em jogo. Rosamund diz que pode haver outros corpos, animais contaminados ou outra fonte de miasma, e que os rastros ainda não foram seguidos.',
+      'Quem ela era e de onde saiu. Rosamund diz que pode haver outros corpos, animais contaminados ou outra fonte de miasma, e que os rastros ainda não foram seguidos.',
     nodes: [
       {
         id: 'criatura',
-        label: 'A criatura',
+        label: 'Waken Sentry',
         img: urlAsset('/assets/asset-44.webp'),
         pos: '50% 50%',
         mystery: true,
@@ -510,7 +510,7 @@ export const NPC_DATA: Record<string, Npc> = {
       },
       {
         id: 'criatura',
-        label: 'A criatura da cevada',
+        label: 'Waken Sentry',
         img: urlAsset('/assets/asset-44.webp'),
         pos: '50% 50%',
         mystery: true,
