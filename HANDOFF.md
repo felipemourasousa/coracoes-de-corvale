@@ -93,6 +93,7 @@ Não testado: toque real, leitor de tela, Safari, Firefox, zoom de 200% e contra
 1. O Felipe conferir a aba Mapa (filtros Cenas / Locais / NPCs / Bestiário). Se contar como é a casa dos Tubroot, trocar o texto do local (hoje vem do card do Mundo e fala mais de quem mora lá).
 2. Aprovados pelo Felipe em 23/12/2026: os três resumos das cenas, a frase da introdução da aba Mapa e o verso da carta.
 3. Textos e visual da rodada 2 (frase da comitiva e "Trazer ao centro") aprovados pelo Felipe em 23/12/2026.
-4. Revisão final (Opus, esforço high) antes do PR.
+4. Rodada 3 (letra das fichas e do verso da carta) feita em 23/12/2026; o Felipe aprovou o plano, falta conferir o resultado.
+5. Revisão final (Opus, esforço high) antes do PR.
 
 Depois, na sessão do Episódio 03: seguir o README ("Episódio novo"), com crônica aprovada capítulo a capítulo antes de subir. O Ep. 03 começa na página 47 e no capítulo 9.
