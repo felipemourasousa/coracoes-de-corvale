@@ -311,26 +311,20 @@
             procura e uma nota por episódio jogado.
           </p>
         </div>
-        <div class="hero-toolbar">
-          <div class="hero-tabs" role="group" aria-label="Escolher personagem">
-            <button data-hero-tab="0"><img src="/assets/asset-13.webp" alt="" />Uller</button>
-            <button data-hero-tab="1"><img src="/assets/asset-15.webp" alt="" />Althea</button>
-            <button data-hero-tab="2"><img src="/assets/asset-17.webp" alt="" />Kelvis</button>
-          </div>
-          <div class="book-controls hero-controls" id="hero-controls"></div>
-        </div>
         <div class="book-stage hero-stage">
           <div
             class="book"
             id="hero-book"
             tabindex="0"
             role="region"
-            aria-label="Livro de personagens. Arraste o canto da página, use os botões ou as setas do teclado para virar as folhas."
+            aria-label="Livro de personagens. Clique ou arraste a página, ou use as setas do teclado para virar as folhas."
           ></div>
         </div>
+        <!-- fora da vista até receber foco, como no diário -->
+        <div class="book-controls" id="hero-controls"></div>
         <p class="book-hint">
-          Toque na capa para abrir. Arraste o canto da página para virar, ou use os botões e as
-          setas do teclado.
+          Um toque vira a folha. Dois toques à direita vão para o próximo personagem; à esquerda,
+          para o anterior.
         </p>
       </section>
 

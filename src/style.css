@@ -1531,11 +1531,11 @@ main {
   text-align: center;
 }
 
-/* personagens: compacto para menu + barra + livro caberem na tela sem rolar.
-   A largura do livro é limitada pela altura da janela (261px = menu, título,
-   barra, dica e respiros), sem distorcer a folha de 500x720. */
+/* personagens: compacto para menu + livro caberem na tela sem rolar.
+   A largura do livro é limitada pela altura da janela (216px = menu, título,
+   dica e respiros), sem distorcer a folha de 640x922. */
 .view-personagens {
-  --hero-w: min(1000px, 96vw, max(720px, calc((100svh - 312px) * 1.389)));
+  --hero-w: min(1280px, 96vw, max(720px, calc((100svh - 216px) * 1.389)));
   background:
     radial-gradient(900px 480px at 50% -60px, rgba(237, 160, 78, 0.18), transparent 62%),
     linear-gradient(180deg, var(--forest-2), var(--forest) 40%, var(--forest-2));
@@ -1544,7 +1544,7 @@ main {
   min-height: calc(100svh - var(--header-h));
 }
 .view-personagens .section-head {
-  max-width: 760px;
+  max-width: 980px;
   margin-bottom: var(--space-3);
 }
 .view-personagens .section-head .ornament {
@@ -1559,6 +1559,7 @@ main {
   font-size: clamp(1.75rem, 3vw, 2.25rem);
 }
 .view-personagens .section-head p {
+  max-width: none; /* uma linha só no desktop: a altura fica para o livro */
   color: #d8c9a4;
   margin-top: var(--space-2);
   font-size: var(--text-body);
@@ -1568,56 +1569,6 @@ main {
 .view-personagens .ornament {
   color: var(--fire-2);
 }
-/* barra única acima do livro, centralizada: abas e virada de folha, em uma linha ou duas */
-.hero-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2) var(--space-5);
-  flex-wrap: wrap;
-  width: var(--hero-w);
-  margin: 0 auto var(--space-3);
-}
-.hero-tabs {
-  display: flex;
-  gap: var(--space-2);
-  flex-wrap: wrap;
-}
-.hero-tabs button {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--btn-gap);
-  padding: var(--btn-pad-md);
-  border-radius: var(--btn-radius);
-  min-height: var(--btn-md-h);
-  border: 1.5px solid rgba(237, 160, 78, 0.45);
-  color: #e9dcbc;
-  font-family: 'Texturina', serif;
-  font-weight: 700;
-  font-size: var(--text-small);
-  line-height: var(--btn-leading);
-  letter-spacing: var(--tracking-button);
-  background: rgba(15, 41, 32, 0.4);
-}
-.hero-tabs button img {
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
-}
-.hero-tabs button.active {
-  background: var(--btn-fire-bg);
-  border-color: var(--fire-2);
-  color: #fff7e8;
-  box-shadow: 0 10px 24px -10px rgba(217, 108, 44, 0.8);
-}
-.hero-controls {
-  margin-top: 0;
-  gap: var(--space-2);
-  flex-wrap: nowrap;
-}
-.hero-controls .book-pos {
-  min-width: 88px;
-}
 .hero-stage {
   width: var(--hero-w);
   padding: 0;
@@ -1625,72 +1576,105 @@ main {
 .hero-stage .book {
   aspect-ratio: 1.389;
 }
-/* respiro interno um pouco menor nas folhas dos heróis, para o texto
-   continuar cabendo quando o livro encolhe pela altura da janela */
+/* letra em cqw, sem teto: a folha cresce e o texto cresce junto. O piso de 12,5px só
+   entra na folha estreita do celular. As medidas de base são as da página do episódio,
+   a mais cheia; .pg-folgada aumenta a letra nas páginas com menos texto */
 .hero-stage .pg {
-  padding: 6.4cqw 8cqw 6.2cqw 10cqw;
+  padding: 5.4cqw 7.5cqw 5.2cqw 9.5cqw;
 }
 .hero-stage .pg .pg-head {
-  font-size: clamp(12px, 2.95cqw, 15px);
-  margin-bottom: 1.7cqw;
+  font-size: max(12px, 2.95cqw);
+  margin-bottom: 1.4cqw;
 }
 .hero-stage .pg h3 {
-  font-size: clamp(23px, 6.2cqw, 33px);
-  margin-bottom: 0.7cqw;
+  font-size: 6.6cqw;
+  margin-bottom: 0.6cqw;
 }
 .hero-stage .pg .epithet {
-  font-size: clamp(13px, 3.35cqw, 17.5px);
-  margin-bottom: 0.9cqw;
+  font-size: max(12.5px, 3.9cqw);
+  margin-bottom: 1cqw;
 }
 .hero-stage .pg .tags {
-  gap: 0.7cqw 1.9cqw;
-  margin-bottom: 2.1cqw;
+  gap: 1cqw 1.9cqw;
+  margin-bottom: 2.4cqw;
 }
 .hero-stage .pg .tag {
-  font-size: clamp(12.5px, 2.6cqw, 13px);
+  font-size: max(12.5px, 3.9cqw);
 }
 .hero-stage .pg p {
-  font-size: clamp(13px, 3.4cqw, 16px);
+  font-size: max(12.5px, 4.7cqw);
   line-height: 1.46;
   margin-bottom: 1.8cqw;
 }
 .hero-stage .pg h4 {
-  font-size: clamp(14.5px, 3.45cqw, 18px);
-  margin-bottom: 1.05cqw;
+  font-size: 4.3cqw;
+  margin-bottom: 1cqw;
 }
 .hero-stage .pg ul {
-  margin-bottom: 1.9cqw;
+  margin-bottom: 1.6cqw;
 }
 .hero-stage .pg ul li {
-  font-size: clamp(13px, 3.35cqw, 15.8px);
-  line-height: 1.42;
-  margin-bottom: 0.8cqw;
-  padding-left: 4.7cqw;
+  font-size: max(12.5px, 4.3cqw);
+  line-height: 1.38;
+  margin-bottom: 1.4cqw;
+  padding-left: 4.9cqw;
 }
 .hero-stage .pg ul li::before {
-  top: 1.35cqw;
+  top: 2cqw;
 }
 .hero-stage .pg .hand-note {
-  font-size: clamp(15px, 4.2cqw, 22px);
-  line-height: 1.18;
+  font-size: max(13.5px, 4.7cqw);
+  line-height: 1.15;
+  margin-top: auto;
   margin-bottom: 0.5cqw;
 }
 .hero-stage .pg .pg-num {
-  bottom: 6.2cqw;
+  bottom: 5.2cqw;
 }
+.hero-stage .pg-folgada h4 {
+  font-size: 5.2cqw;
+  margin: 2cqw 0 2.4cqw;
+}
+.hero-stage .pg-folgada ul li {
+  font-size: 4.7cqw;
+  line-height: 1.4;
+  margin-bottom: 1.8cqw;
+  padding-left: 5.6cqw;
+}
+.hero-stage .pg-folgada ul li::before {
+  top: 2.3cqw;
+}
+/* folha estreita (celular pequeno): o cabeçalho está no piso e ocupa mais, a lista cede */
+@container (max-width: 340px) {
+  .hero-stage .pg ul li {
+    font-size: 12.5px;
+    margin-bottom: 0.8cqw;
+  }
+  .hero-stage .pg p:not(.pg-head, .epithet, .hand-note) {
+    font-size: 4.4cqw;
+  }
+  .hero-stage .pg .hand-note {
+    font-size: 13.5px;
+  }
+}
+/* a arte usa a largura toda da folha: a da Althea é larga e sobrava vão em cima */
 .hero-stage .pg-art {
-  padding: 7cqw 10cqw 7cqw 8cqw;
+  padding: 6.5cqw 0;
 }
 .hero-stage .pg-art .class-row {
-  margin-bottom: 1cqw;
+  margin: 0 0 1cqw 8cqw;
 }
 .hero-stage .pg-art .class-row img {
   width: 8.6cqw;
   height: 8.6cqw;
 }
+.hero-stage .pg-art img.hero-art {
+  width: 100%;
+  object-position: 50% 100%;
+}
 /* legenda da arte sempre em uma linha só */
 .hero-stage .pg-art .art-cap {
-  font-size: clamp(15px, 4.3cqw, 21.5px);
+  font-size: max(15px, 4.8cqw);
   margin-top: 1.5cqw;
   white-space: nowrap;
 }
@@ -1709,7 +1693,7 @@ main {
 @media (max-width: 820px) {
   /* retrato: folha única, largura limitada pela altura para a dica caber */
   .view-personagens {
-    --hero-w: min(96vw, max(320px, calc((100svh - 380px) * 0.694)));
+    --hero-w: min(96vw, max(320px, calc((100svh - 250px) * 0.694)));
     padding: var(--space-3) 0 var(--space-4);
   }
   .view-personagens .section-head {
@@ -1724,82 +1708,8 @@ main {
   .view-personagens .section-head p {
     font-size: var(--text-small);
   }
-  .hero-toolbar {
-    justify-content: center;
-    gap: var(--space-2);
-    margin-bottom: var(--space-2);
-    width: min(96vw, 1000px);
-  }
-  .hero-tabs {
-    justify-content: center;
-  }
-  .hero-controls {
-    justify-content: center;
-    gap: var(--space-2);
-  }
-  /* a aba ativa já diz quem está na folha: a posição fica só para leitor
-     de tela, e os dois botões cabem numa linha */
-  .hero-controls .book-pos {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    min-width: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
   .hero-stage .book {
     aspect-ratio: 0.694;
-  }
-  /* folha de texto no retrato: 12,5px é o piso; o limite é a lista mais longa
-     do episódio caber inteira em 320px */
-  .hero-stage .pg {
-    padding: 5.4cqw 7.5cqw 5.2cqw 9.5cqw;
-  }
-  .hero-stage .pg .pg-head {
-    font-size: var(--text-caption);
-    margin-bottom: 1.2cqw;
-  }
-  .hero-stage .pg h3 {
-    font-size: 21px;
-    margin-bottom: 0.5cqw;
-  }
-  .hero-stage .pg .epithet {
-    font-size: 12.5px;
-    margin-bottom: 0.7cqw;
-  }
-  .hero-stage .pg .tags {
-    gap: 0.6cqw 1.6cqw;
-    margin-bottom: 1.6cqw;
-  }
-  .hero-stage .pg .tag {
-    font-size: 12.5px;
-  }
-  .hero-stage .pg p {
-    font-size: 12.5px;
-    line-height: 1.38;
-    margin-bottom: 1.4cqw;
-  }
-  .hero-stage .pg h4 {
-    font-size: 13.5px;
-    margin-bottom: 0.8cqw;
-  }
-  .hero-stage .pg ul {
-    margin-bottom: 1.4cqw;
-  }
-  .hero-stage .pg ul li {
-    font-size: 12.5px;
-    line-height: 1.36;
-    margin-bottom: 0.6cqw;
-  }
-  .hero-stage .pg .hand-note {
-    font-size: 13.5px;
-    line-height: 1.15;
-  }
-  .hero-stage .pg .pg-num {
-    bottom: 5.2cqw;
-  }
-  .hero-stage .pg-art {
-    padding: 6.5cqw 10cqw 6.5cqw 8cqw;
   }
 }
 
@@ -2072,6 +1982,7 @@ html.npc-lock body {
   outline: 2px solid var(--btn-focus-dark);
   outline-offset: -2px;
 }
+#hero-controls,
 #diary-controls {
   position: fixed;
   left: 0;
@@ -2082,9 +1993,11 @@ html.npc-lock body {
   opacity: 0;
   pointer-events: none;
 }
+#hero-controls:focus-within,
 #diary-controls:focus-within {
   opacity: 1;
 }
+#hero-controls > *,
 #diary-controls > * {
   background-color: var(--forest);
 }
@@ -2826,7 +2739,6 @@ footer p {
 .brand .b-name,
 nav button,
 .scroll-hint,
-.hero-tabs button,
 .book-btn,
 .npc .npc-link,
 .beast .npc-link,
@@ -2849,7 +2761,6 @@ nav button,
     transform 0.18s ease;
 }
 .scroll-hint:focus-visible,
-.hero-tabs button:focus-visible,
 .book-btn:focus-visible {
   outline: 2px solid var(--btn-focus-dark);
   outline-offset: 2px;
@@ -2870,16 +2781,6 @@ nav button,
     filter: brightness(1.08);
     transform: translateY(-1px);
     box-shadow: 0 16px 30px -12px rgba(198, 90, 30, 0.9);
-  }
-  .hero-tabs button:hover {
-    border-color: var(--fire-2);
-    color: #fff3d9;
-    background: rgba(217, 108, 44, 0.22);
-    transform: translateY(-1px);
-  }
-  .hero-tabs button.active:hover {
-    filter: brightness(1.08);
-    color: #fff7e8;
   }
   .book-btn:hover:not(:disabled):not([aria-disabled='true']) {
     background: rgba(217, 108, 44, 0.32);
@@ -2903,7 +2804,6 @@ nav button,
 .brand:active,
 nav button:active,
 .scroll-hint:active,
-.hero-tabs button:active,
 .book-btn:active:not(:disabled):not([aria-disabled='true']),
 .npc .npc-link:active,
 .beast .npc-link:active {
@@ -2914,9 +2814,6 @@ nav button:active {
   background: rgba(217, 108, 44, 0.2);
 }
 .scroll-hint:active {
-  filter: brightness(0.92);
-}
-.hero-tabs button.active:active {
   filter: brightness(0.92);
 }
 .book-btn:active:not(:disabled):not([aria-disabled='true']) {
@@ -3074,7 +2971,6 @@ nav button:active {
     padding: var(--space-8) 0;
   }
   /* alvo de toque: md e sm sobem para 44px, padding horizontal contido */
-  .hero-tabs button,
   .book-btn {
     padding: 10px 16px;
     min-height: var(--btn-touch-h);

@@ -135,7 +135,7 @@ function heroSpreads(): Abertura[] {
       })
       .join('');
     const right =
-      '<div class="pg">' +
+      '<div class="pg pg-folgada">' +
       '<p class="pg-head">A comitiva · Folha ' +
       (i + 1) +
       ' de 3</p>' +
@@ -156,7 +156,7 @@ function heroSpreads(): Abertura[] {
     /* a arte aparece só uma vez (1ª folha); o texto dos episódios segue nas páginas
        seguintes, frente e verso. Episódio novo = mais uma página de texto aqui. */
     const procura =
-      '<div class="pg">' +
+      '<div class="pg pg-folgada">' +
       '<p class="pg-head">A comitiva · Folha ' +
       (i + 1) +
       ' de 3</p>' +
@@ -470,7 +470,6 @@ interface OpcoesLivro {
   width: number;
   height: number;
   minWidth: number;
-  onSpread?: (idx: number) => void;
   /* páginas em que os capítulos começam: liga os dois cliques que pulam de capítulo */
   capitulos?: number[];
 }
@@ -484,7 +483,6 @@ class FlipBook {
   el: HTMLElement;
   spreads: Abertura[];
   opts: OpcoesLivro;
-  onSpread: (idx: number) => void;
   pf: PageFlip | null = null;
   current = 0;
   state = 'read';
@@ -508,7 +506,6 @@ class FlipBook {
     this.el = el;
     this.spreads = spreads;
     this.opts = opts;
-    this.onSpread = opts.onSpread ?? (() => {});
 
     /* monta as folhas: capa e contracapa duras, miolo macio */
     this.meta = [{ kind: 'cover', label: 'Capa' }];
@@ -874,7 +871,6 @@ class FlipBook {
         (meta.spread! + 1) +
         '/' +
         this.spreads.length;
-    this.onSpread(meta.kind === 'spread' ? meta.spread! : -1);
   }
   next() {
     if (!this.ensureInit() || this.busy()) return; /* clique repetido não enfileira */
@@ -1092,7 +1088,6 @@ function scrollToId(id: string | null): void {
 }
 
 /* ============ livros ============ */
-const heroTabs = document.querySelectorAll<HTMLElement>('[data-hero-tab]');
 const heroBook = new FlipBook(
   elemento('hero-book'),
   elemento('hero-controls'),
@@ -1100,17 +1095,10 @@ const heroBook = new FlipBook(
   'A Comitiva',
   'Uller, Althea e Kelvis · Corações de Corvale',
   {
-    width: 500,
-    height: 720,
+    width: 640,
+    height: 922,
     minWidth: 350,
-    onSpread: function (idx) {
-      heroTabs.forEach(function (t, i) {
-        /* cada herói ocupa duas aberturas (folha e página do Ep. 02) */
-        const ativo = i === Math.floor(idx / 2);
-        t.classList.toggle('active', ativo);
-        t.setAttribute('aria-pressed', ativo ? 'true' : 'false');
-      });
-    },
+    capitulos: HEROES.map((_, i) => i * 4 + 1), // cada herói ocupa duas aberturas, quatro páginas
   },
 );
 const diaryBook = new FlipBook(
@@ -1142,11 +1130,6 @@ function openHero(i: number): void {
 document.querySelectorAll<HTMLElement>('[data-hero]').forEach(function (b) {
   b.addEventListener('click', function () {
     openHero(parseInt(b.getAttribute('data-hero')!, 10));
-  });
-});
-heroTabs.forEach(function (t) {
-  t.addEventListener('click', function () {
-    heroBook.goToSpread(parseInt(t.getAttribute('data-hero-tab')!, 10) * 2);
   });
 });
 /* ============ carrossel da comitiva ============

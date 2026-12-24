@@ -21,6 +21,10 @@ Branch `feat/locais-mundo-campanha` (commits locais, sem push; PR só com o ok d
 - [x] **3. Mundo: visual aprovado pelo Felipe**, sem o selo. Commit `2839c62`; para voltar, `git revert 2839c62`. Contraste mínimo 8,5:1 de 320 a 1366px.
 - [x] **4. NPCs: arte do Beaks** (`asset-56` card, `asset-57` rosto) **e do Liafail Mackross** (`asset-58` e `asset-59`) no card, no grafo e no mapa. Originais em `docs/_retratos/*-original.webp` (fora do Git). Os textos das fichas não mudaram.
 
+- [x] **5. Personagens sem botões e livro maior** (pedido de 24/12/2026). Saíram as abas e os botões de folha; estes só aparecem com foco de teclado, como no diário. Dois cliques ou toques vão ao herói vizinho (`capitulos` no `heroBook`, 4 páginas por herói: Ep. 03 com abertura nova muda essa conta e a de `openHero`). Letra em `cqw`, sem teto; `.pg-folgada` aumenta a das páginas com menos texto. Arte na largura toda da folha. Texto cabe de 320 a 1920px.
+
+As fichas dos heróis ainda dizem "Rosa" em alguns itens (`src/data/personagens.ts`); o nome no site é Rosamund. Perguntar se troca.
+
 Ainda sem resposta dele: textos do Mundo, posição dos pins (a da Senhora Dolorosa é aproximada), sensação do canto da folha, se quer mudar o texto das fichas do Beaks e do Liafail e se quer push e PR.
 
 ## Estado atual
