@@ -1568,7 +1568,7 @@ main {
 .view-personagens .ornament {
   color: var(--fire-2);
 }
-/* barra única acima do livro: abas de um lado, virada de folha do outro */
+/* barra única acima do livro, centralizada: abas e virada de folha, em uma linha ou duas */
 .hero-toolbar {
   display: flex;
   align-items: center;
