@@ -9,6 +9,7 @@ import { LUGARES } from './data/lugares';
 import { LOCAIS_DO_MAPA, PONTOS_DO_MAPA, type PontoDoMapa } from './data/mapa';
 import { cabecalhoEpisodio, emAberturas } from './paginas';
 import { atravessaCentro, slotDe } from './carrossel';
+import { ARRASTO_MIN_PX, sentidoDoArrasto } from './arrasto';
 import { urlAsset } from './assets';
 
 function elemento(id: string): HTMLElement {
@@ -560,6 +561,31 @@ class FlipBook {
         true,
       );
     });
+    /* folha única no toque: a biblioteca escolhe o sentido por onde o dedo está
+     após 250ms, não por onde começou, e virava ao contrário. Aqui ela não recebe
+     o arrasto; o toque simples segue com ela, pelo clique que o navegador gera */
+    let inicio: [number, number] | null = null;
+    el.addEventListener(
+      'touchstart',
+      (ev) => {
+        inicio = null; /* segundo dedo (zoom) também cancela o arrasto */
+        if (this.orientation() !== 'portrait') return;
+        ev.stopPropagation();
+        if (ev.touches.length === 1) inicio = [ev.touches[0].clientX, ev.touches[0].clientY];
+      },
+      true,
+    );
+    el.addEventListener('touchcancel', () => {
+      inicio = null;
+    });
+    el.addEventListener('touchend', (ev) => {
+      if (!inicio) return;
+      const fim = ev.changedTouches[0];
+      const sentido = sentidoDoArrasto(fim.clientX - inicio[0], fim.clientY - inicio[1]);
+      inicio = null;
+      if (sentido === 'proxima') this.next();
+      if (sentido === 'anterior') this.prev();
+    });
     /* A biblioteca só recalcula o tamanho da folha no resize da janela.
      Se o contêiner mudar por outro caminho (overlay assentando na
      primeira abertura, barra de rolagem, fonte que chega, painel que
@@ -601,7 +627,7 @@ class FlipBook {
       flippingTime: MOVIMENTO_REDUZIDO ? TEMPO_VIRADA_REDUZIDA_MS : TEMPO_VIRADA_MS,
       showPageCorners: !MOVIMENTO_REDUZIDO,
       mobileScrollSupport: true,
-      swipeDistance: 30,
+      swipeDistance: ARRASTO_MIN_PX,
       clickEventForward: true,
       useMouseEvents: true,
       disableFlipByClick: false,

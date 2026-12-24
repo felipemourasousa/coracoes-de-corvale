@@ -66,7 +66,7 @@ Sem cards gooey, sem "Fios em aberto" (volta como quadro de missões quando as m
 - Logo Dados Críticos em resolução maior (atual tem 160px e pode ficar suave nas capas).
 - URL do canal Dados Críticos no YouTube para ligar o convite de acompanhar.
 - **Livro no notebook (1366×768):** o pé do livro dos personagens fica abaixo da dobra (o piso de 720px do `--hero-w` força rolagem). Já era assim.
-- **Arrasto no retrato (celular):** com o mouse, a folha só vira se o arrasto passar da borda da página. Comportamento da biblioteca, já existia; o toque usa swipe e não foi testado com toque real.
+- **Arrasto com o mouse em folha única (janela estreita no PC):** a folha só vira se o arrasto passar da borda da página. Comportamento da biblioteca, já existia.
 - O resumo de cada card da timeline ainda é escrito à mão no `index.html`; poderia vir de `episodios.ts` para não duplicar.
 
 ## Auditoria de design (feita em 23/12/2026; correções em três rodadas: navegação [feita], visual e texto [feita], letra pequena [2, feita])
@@ -95,10 +95,8 @@ Não testado: toque real, leitor de tela, Safari, Firefox, zoom de 200% e contra
 3. Textos e visual da rodada 2 (frase da comitiva e "Trazer ao centro") aprovados pelo Felipe em 23/12/2026.
 4. Rodada 3 (letra das fichas e do verso da carta) feita em 23/12/2026; o Felipe aprovou o plano, falta conferir o resultado.
 5. Diário sem quadro nem barra, ocupando a janela, com cabeçalho em cada folha e × no canto (24/12/2026): o Felipe aprovou o plano, falta conferir o resultado.
-6. Revisão final feita em 24/12/2026: testes, lint, build e as sete abas conferidos no build com a base do GitHub Pages, sem erro de carregamento; nenhum texto cortado no diário nem nas fichas, de 320 a 1920px. Sobra o item 7.
-7. **A decidir antes do PR: arrasto no celular (folha única) vira ao contrário.** Todo arrasto acima de ~250ms é afetado, e um deslize vertical também vira a folha. O defeito é anterior à branch, mas pesa mais agora, porque o diário não tem mais botões visíveis.
-   - Causa: a `page-flip` só trata o toque como arrasto depois de 250ms e escolhe o sentido pela posição do dedo naquele instante, não por onde ele começou (`UI.ts` e `getDirectionByPoint`).
-   - Correção testada só no navegador, com toque emulado no diário em 375px: em folha única, segurar o `touchstart` antes da biblioteca e virar no `touchend` pelo sentido do dedo. Arrasto rápido, de 400 e de 800ms, toque nas bordas e deslize vertical ficaram certos.
-   - Custo: em folha única a folha deixa de acompanhar o dedo e vira ao soltar (ajustar a frase do `DESIGN.md`). Falta testar no livro dos heróis e com toque real.
+6. Revisão final feita em 24/12/2026: testes, lint, build e as sete abas conferidos no build com a base do GitHub Pages, sem erro de carregamento; nenhum texto cortado no diário nem nas fichas, de 320 a 1920px.
+7. Arrasto no celular (folha única) virava ao contrário: corrigido em 24/12/2026, a pedido do Felipe. A `page-flip` escolhia o sentido por onde o dedo estava após 250ms; agora o `FlipBook` trata o arrasto em folha única e a regra fica em `src/arrasto.ts`, com teste. A folha vira ao soltar o dedo, sem acompanhar o movimento. Conferido nos dois livros com toque emulado (arrasto, toque simples, rolagem vertical e pinça); falta toque real.
+8. Push e PR, depois da conferência do Felipe (itens 1, 4 e 5).
 
 Depois, na sessão do Episódio 03: seguir o README ("Episódio novo"), com crônica aprovada capítulo a capítulo antes de subir. O Ep. 03 começa na página 47 e no capítulo 9.
