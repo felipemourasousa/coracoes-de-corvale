@@ -96,5 +96,6 @@ Não testado: toque real, leitor de tela, Safari, Firefox, zoom de 200% e contra
 4. Rodada 3 (letra das fichas e do verso da carta) feita em 23/12/2026; o Felipe aprovou o plano, falta conferir o resultado.
 5. Diário sem quadro nem barra, ocupando a janela, com cabeçalho em cada folha e × no canto (24/12/2026): o Felipe aprovou o plano, falta conferir o resultado.
 6. Revisão final (Opus, esforço high) antes do PR.
+7. Bug anterior a estas mudanças, a decidir: no celular (folha única), arrasto mais lento que ~250ms vira no sentido contrário (testado com toque emulado no diário, em 375px; igual no commit 57f8b41). Toque na folha e deslize rápido funcionam.
 
 Depois, na sessão do Episódio 03: seguir o README ("Episódio novo"), com crônica aprovada capítulo a capítulo antes de subir. O Ep. 03 começa na página 47 e no capítulo 9.

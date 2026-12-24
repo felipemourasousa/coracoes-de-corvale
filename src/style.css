@@ -1008,7 +1008,7 @@ main {
 /* o livro ocupa a janela: 24px de respiro na altura e 56px de cada lado para o ×.
    O piso de 660px mantém as duas folhas em janela muito baixa (aí o painel rola) */
 .diary-stage {
-  width: min(100% - 112px, max(660px, calc((100svh - 24px) * 1.298)));
+  width: max(660px, min(100% - 112px, calc((100svh - 24px) * 1.298)));
 }
 .book {
   position: relative;
@@ -2088,6 +2088,8 @@ html.npc-lock body {
   border: 0;
   background: none;
   box-shadow: none;
+  /* só o fade: com transform, o × fixo se ancoraria no modal e pularia */
+  transform: none;
 }
 .diary-modal .diary-stage {
   padding: 0;
@@ -2102,6 +2104,8 @@ html.npc-lock body {
   width: var(--btn-touch-h);
   height: var(--btn-touch-h);
   border-radius: 50%;
+  /* em tela baixa o × cai sobre o papel */
+  background: rgba(10, 28, 21, 0.72);
   color: #f6ecd2;
   cursor: pointer;
 }
@@ -3186,6 +3190,7 @@ nav button:active {
 @media (max-width: 760px) {
   /* diário quase tela cheia em retrato: folha única o maior que couber;
      os 104px deixam o × fora do livro */
+  .diary-overlay,
   #diary-overlay {
     padding: var(--space-2);
   }
