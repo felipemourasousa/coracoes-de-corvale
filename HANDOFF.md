@@ -12,6 +12,21 @@ Atualizado em 2026-12-24. Na `main` e no ar: Episódio 02, abas Mapa e Bestiári
 
 Fontes das descrições: casa dos Tubroot e árvores da seiva vêm da narração do Teuri (colada pelo Felipe em 24/12/2026); Campos de Cevada, Casa da Rosamund e Senhora Dolorosa, da crônica; Corvale, da crônica mais o Cap. I do livro (trinta casas, pomares, corvos); pântanos e Travessia do Sul, só do Cap. I.
 
+## Próxima rodada: pedidos do Felipe em 24/12/2026 (nada começado)
+
+Retomar na branch `feat/locais-mundo-campanha` (commits locais, sem push; PR só com o ok dele). Site local: `npm run dev -- --port 5199 --strictPort`; se a porta estiver ocupada, pode ser o servidor da sessão anterior ainda no ar. O Felipe aprovou o visual novo dos cards da Campanha.
+
+- [ ] **1. Diário: dois cliques pulam de capítulo.** Dois cliques na página da direita vão para o começo do próximo capítulo; na da esquerda, para o capítulo anterior (no capítulo 3, volta para o 2). Quer a animação de várias folhas passando, não um corte seco.
+  - Em `src/main.ts`: `PAGINA_DO_CAPITULO` tem a página inicial de cada capítulo, e `FlipBook` tem `next()`, `prev()` e `jumpToPage()` (este sem animação). O diário é um livro só, com os dois episódios seguidos.
+  - Hoje um clique já vira a folha, e o `mousedown` durante a virada é bloqueado (`busy()`). Ideia: o primeiro clique vira normalmente e o `dblclick` continua virando até o capítulo, com tempo menor por folha, sem atrasar o clique simples. Conferir se o `dblclick` chega com o bloqueio atual.
+  - `flippingTime` é regravado a cada `changeState` (1200 na virada, 3000 no canto): a passagem rápida precisa entrar nessa mesma regra. Cuidar de primeiro e último capítulo, `prefers-reduced-motion`, folha única no celular e teclado. Decidir com o Felipe se vale também no toque.
+  - Regra de qual é o capítulo de destino em função pura, com teste antes.
+- [ ] **2. Mapa: pin novo.** O atual (`asset-54`) ficou grosso. O novo está em `docs/_pin/pin-novo.webp` (444×444, fundo transparente, desenho em x 131–342 e y 10–434). A ponta fica embaixo à esquerda, em (155, 432): o ponto de ancoragem em `.map-pin` muda, porque hoje é o centro da base. Lugares não visitados (`capitulos` vazio em `LOCAIS_DO_MAPA`) ganham pin diferente: ele sugeriu translúcido, menos saturado ou outra cor, e quer ver opções.
+- [ ] **3. Mundo: teste visual, em commit separado para voltar fácil.** Tirar o selo de dentro da imagem ("Visitado · Ep. 01") e pôr a descrição junto do título, sobre a imagem, como na Campanha. Fora da imagem fica só o registro por episódio. Se ele não gostar, volta como está. O campo `selo` continua em uso no quadro do Mapa e em `tests/mapa.test.ts`. Sem o selo, "citado, ainda não visitado" some do card: mostrar a ele e perguntar se faz falta. Medir o contraste do texto (mínimo 4,5:1).
+- [ ] **4. NPCs: arte do Beaks e do Liafail Mackross** no card e no grafo (hoje usam a inicial). **As duas imagens não chegaram na mensagem: pedir de novo.** Em `docs/_retratos/` há `beaks-p321.png` e `mackross-p321.png`, recortes do livro; só usar se ele disser que são essas. Card em `index.html` (`data-npc="beaks"` e `"liafail"`), retrato em `nodes` de `src/data/npcs.ts` (`img` e `pos` no lugar de `initial`; o token do mapa usa o mesmo retrato, e o Beaks também aparece no grafo de outro NPC). Conferir se o texto da ficha precisa de ajuste: ele pediu para "atualizar a ficha deles".
+
+Ainda sem resposta dele: textos do Mundo, posição dos pins (a da Senhora Dolorosa é aproximada), sensação do canto da folha e se quer push e PR.
+
 ## Estado atual
 
 - Projeto Vite + TypeScript. Site publicado pelo GitHub Pages a cada push na `main` (ver README). Sete áreas: Início, Personagens (livro StPageFlip), Campanha (timeline + diário em overlay), Mapa (pontos de `src/data/mapa.ts`), Mundo (lugares), NPCs (cards com painel de background e grafo de vínculos), Bestiário (carta que vira).
