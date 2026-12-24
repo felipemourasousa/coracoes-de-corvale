@@ -27,11 +27,12 @@ _Avoid_: Card (usado para NPC, lugar e episódio), ficha
 ## Onde acontece
 
 **Lugar**:
-Local visitado ou citado em jogo, descrito na área Mundo.
-_Avoid_: Ponto, cenário
+Local físico visitado ou citado em jogo, descrito na área Mundo e marcado no filtro Locais do mapa. Um momento da campanha (a parada no riacho, o conselho na lareira) não é Lugar.
+_Avoid_: Ponto, cenário, cena
 
-**Cena**:
-Marcador numerado no mapa dos Vales que reúne um trecho da jornada. Pode abranger mais de um lugar: o ponto 1 é Corvale e arredores, com o campo de cevada. É o que aparece no filtro Cenas. O filtro Locais mostra Lugares físicos, sem resumo do que aconteceu.
+**Pin**:
+Marcador de um Lugar no mapa dos Vales. Abre a descrição e os capítulos que se passaram ali.
+_Avoid_: Cena, ponto, losango
 
 **Token**:
 Retrato redondo de um NPC ou de uma criatura no mapa, perto do ponto onde a mesa o encontrou. Sem arte, mostra a inicial.

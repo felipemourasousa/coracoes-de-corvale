@@ -6,10 +6,10 @@ import { HEROES } from './data/personagens';
 import { DIARY_EPISODES } from './data/episodios';
 import { NPC_DATA, TYPE_LABEL } from './data/npcs';
 import { LUGARES } from './data/lugares';
-import { LOCAIS_DO_MAPA, PONTOS_DO_MAPA, type PontoDoMapa } from './data/mapa';
-import { cabecalhoEpisodio, emAberturas } from './paginas';
+import { LOCAIS_DO_MAPA, PONTOS_DO_MAPA, type LocalDoMapa, type PontoDoMapa } from './data/mapa';
+import { cabecalhoEpisodio, emAberturas, inicioDoCapituloVizinho } from './paginas';
 import { atravessaCentro, slotDe } from './carrossel';
-import { ARRASTO_MIN_PX, sentidoDoArrasto } from './arrasto';
+import { ARRASTO_MIN_PX, aproximar, sentidoDoArrasto, type Ponto } from './arrasto';
 import { urlAsset } from './assets';
 
 function elemento(id: string): HTMLElement {
@@ -18,7 +18,13 @@ function elemento(id: string): HTMLElement {
   return el;
 }
 const MOVIMENTO_REDUZIDO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TEMPO_VIRADA_MS = 1500; // virada automática (era 3000, dobrada a pedido do Felipe); arrastar segue no ritmo da mão
+const TEMPO_VIRADA_MS = 1200; // virada automática (era 1500, +25% de velocidade a pedido do Felipe); arrastar segue no ritmo da mão
+/* canto que levanta com o mouse: metade da velocidade que tinha com a virada em 1500.
+   A biblioteca gasta tempo/1000 ms por px, então aqui são 3 ms por px */
+const TEMPO_CANTO_MS = 3000;
+const TEMPO_PASSAGEM_MS = 400; // cada folha na passagem rápida até outro capítulo (dois cliques)
+const DOIS_TOQUES_MS = 400; // intervalo e distância máximos entre os dois toques
+const DOIS_TOQUES_PX = 60;
 const TEMPO_VIRADA_REDUZIDA_MS = 200;
 const LARGURA_MAX_RETRATO_PX = 760;
 const ORNAMENTO =
@@ -63,22 +69,21 @@ interface PaginaDiario {
     return (
       '<article class="' +
       p.classe +
-      '"><div class="place-img' +
-      (p.focoRio ? ' focus-river' : '') +
-      '"><img src="' +
+      '"><div class="place-img"><img src="' +
       p.img +
       '" alt="' +
       p.alt +
-      '" loading="lazy"><div class="veil"></div><span class="visited">' +
-      p.selo +
-      '</span><h3>' +
+      '" loading="lazy"><div class="place-text"><h3>' +
       p.titulo +
-      '</h3></div><div class="place-body">' +
-      p.paras
-        .map(function (t) {
-          return '<p>' + t + '</p>';
+      '</h3><p>' +
+      p.descricao +
+      '</p></div></div><div class="place-body"><dl class="place-log">' +
+      p.historia
+        .map(function (h) {
+          return '<dt>Ep. ' + String(h.ep).padStart(2, '0') + '</dt><dd>' + h.texto + '</dd>';
         })
         .join('') +
+      '</dl>' +
       '</div></article>'
     );
   }).join('');
@@ -102,9 +107,29 @@ function coverHTML(title: string, sub: string, back: boolean): string {
     '</div>'
   );
 }
+/* folhas de cada herói: arte, ficha (história e o que procura) e uma página por episódio */
 function heroSpreads(): Abertura[] {
-  return HEROES.map(function (h, i) {
-    const left =
+  return HEROES.flatMap(function (h, i) {
+    const lista = (itens: string[]) =>
+      '<ul>' + itens.map((item) => '<li>' + item + '</li>').join('') + '</ul>';
+    const folha = (classe: string, marca: string, corpo: string) =>
+      '<div class="pg ' +
+      classe +
+      '"><p class="pg-head">A comitiva · Folha ' +
+      (i + 1) +
+      ' de ' +
+      HEROES.length +
+      marca +
+      '</p><h3>' +
+      h.name +
+      '</h3><p class="epithet">' +
+      h.epithet +
+      '</p>' +
+      corpo +
+      '<span class="pg-num">' +
+      (i + 1) +
+      '</span></div>';
+    const arte =
       '<div class="pg-art">' +
       '<div class="class-row"><img draggable="false" src="' +
       h.icon +
@@ -119,97 +144,45 @@ function heroSpreads(): Abertura[] {
       '<p class="art-cap">' +
       h.caption +
       '</p></div>';
-    const tags = h.tags
-      .map(function (t) {
-        return '<span class="tag">' + t + '</span>';
-      })
-      .join('');
-    const objs = h.objetivos
-      .map(function (o) {
-        return '<li>' + o + '</li>';
-      })
-      .join('');
-    const right =
-      '<div class="pg">' +
-      '<p class="pg-head">A comitiva · Folha ' +
-      (i + 1) +
-      ' de 3</p>' +
-      '<h3>' +
-      h.name +
-      '</h3><p class="epithet">' +
-      h.epithet +
-      '</p>' +
+    const ficha = folha(
+      'pg-ficha',
+      '',
       '<div class="tags">' +
-      tags +
-      '</div>' +
-      '<p>' +
-      h.conceito +
-      '</p>' +
-      '<span class="pg-num">' +
-      (i + 1) +
-      '</span></div>';
-    /* a arte aparece só uma vez (1ª folha); o texto dos episódios segue nas páginas
-       seguintes, frente e verso. Episódio novo = mais uma página de texto aqui. */
-    const procura =
-      '<div class="pg">' +
-      '<p class="pg-head">A comitiva · Folha ' +
-      (i + 1) +
-      ' de 3</p>' +
-      '<h3>' +
-      h.name +
-      '</h3><p class="epithet">' +
-      h.epithet +
-      '</p>' +
-      '<h4>O que procura</h4><ul>' +
-      objs +
-      '</ul>' +
-      '<p class="hand-note">' +
-      h.nota +
-      '</p>' +
-      '<span class="pg-num">' +
-      (i + 1) +
-      '</span></div>';
-    const itens = h.ep02.itens
-      .map(function (o) {
-        return '<li>' + o + '</li>';
-      })
-      .join('');
-    const right2 =
-      '<div class="pg">' +
-      '<p class="pg-head">A comitiva · Folha ' +
-      (i + 1) +
-      ' de 3 · Episódio 02</p>' +
-      '<h3>' +
-      h.name +
-      '</h3><p class="epithet">' +
-      h.epithet +
-      '</p>' +
-      '<h4>O que mudou no Episódio 02</h4><ul>' +
-      itens +
-      '</ul>' +
-      '<p class="hand-note">' +
-      h.ep02.nota +
-      '</p>' +
-      '<span class="pg-num">' +
-      (i + 1) +
-      '</span></div>';
-    return [
-      {
-        name: h.name,
-        leftLabel: h.name + ' · arte',
-        rightLabel: h.name,
-        left: left,
-        right: right,
-      },
-      {
-        name: h.name,
-        leftLabel: h.name + ' · o que procura',
-        rightLabel: h.name + ' · Episódio 02',
-        left: procura,
-        right: right2,
-      },
+        h.tags.map((t) => '<span class="tag">' + t + '</span>').join('') +
+        '</div><p>' +
+        h.conceito +
+        '</p><h4>O que procura</h4>' +
+        lista(h.objetivos),
+    );
+    const paginas = [
+      { label: h.name + ' · arte', html: arte },
+      { label: h.name, html: ficha },
+      ...h.episodios.map(function (ep) {
+        const titulo = 'Episódio ' + String(ep.n).padStart(2, '0');
+        return {
+          label: h.name + ' · ' + titulo,
+          html: folha(
+            '',
+            ' · ' + titulo,
+            '<h4>O que aconteceu no ' +
+              titulo +
+              '</h4>' +
+              lista(ep.itens) +
+              '<p class="hand-note">' +
+              ep.nota +
+              '</p>',
+          ),
+        };
+      }),
     ];
-  }).flat();
+    return emAberturas(paginas).map(([left, right]) => ({
+      name: h.name,
+      leftLabel: left.label,
+      rightLabel: right ? right.label : h.name,
+      left: left.html,
+      right: right ? right.html : '<div class="pg"></div>',
+    }));
+  });
 }
 /* Paginação do diário: a imagem aparece só na abertura do capítulo
    (esquerda, com "Capítulo N" e o título; texto à direita). A continuação
@@ -465,7 +438,8 @@ interface OpcoesLivro {
   width: number;
   height: number;
   minWidth: number;
-  onSpread?: (idx: number) => void;
+  /* páginas em que os capítulos começam: liga os dois cliques que pulam de capítulo */
+  capitulos?: number[];
 }
 interface MetaFolha {
   kind: string;
@@ -477,12 +451,12 @@ class FlipBook {
   el: HTMLElement;
   spreads: Abertura[];
   opts: OpcoesLivro;
-  onSpread: (idx: number) => void;
   pf: PageFlip | null = null;
   current = 0;
   state = 'read';
   pendingPage: number | null = null;
   pendingRefresh = false;
+  destino: number | null = null; /* página que a passagem rápida está buscando */
   lastSize: [number, number] | null = null;
   meta: MetaFolha[] = [];
   pageEls!: NodeListOf<HTMLElement>;
@@ -500,7 +474,6 @@ class FlipBook {
     this.el = el;
     this.spreads = spreads;
     this.opts = opts;
-    this.onSpread = opts.onSpread ?? (() => {});
 
     /* monta as folhas: capa e contracapa duras, miolo macio */
     this.meta = [{ kind: 'cover', label: 'Capa' }];
@@ -561,6 +534,7 @@ class FlipBook {
         true,
       );
     });
+    if (opts.capitulos) this.ligarDoisCliques(opts.capitulos);
     /* folha única no toque: a biblioteca escolhe o sentido por onde o dedo está
      após 250ms, não por onde começou, e virava ao contrário. Aqui ela não recebe
      o arrasto; o toque simples segue com ela, pelo clique que o navegador gera */
@@ -643,18 +617,27 @@ class FlipBook {
     });
     this.pf.on('changeState', (e) => {
       this.state = e.data;
+      /* a biblioteca usa um tempo só; o evento chega antes de cada animação começar */
+      if (!MOVIMENTO_REDUZIDO)
+        this.pf!.getSettings().flippingTime =
+          this.destino !== null
+            ? TEMPO_PASSAGEM_MS
+            : this.busy()
+              ? TEMPO_VIRADA_MS
+              : TEMPO_CANTO_MS;
       /* o vinco central não pode ficar por cima da folha que está sendo virada */
       this.el.classList.toggle(
         'is-flipping',
         this.state === 'flipping' || this.state === 'user_fold',
       );
       this.sync(); /* trava os controles durante a virada e solta ao fim */
-      if (this.state === 'read' && this.pendingRefresh) {
-        this.pendingRefresh = false;
-        this.refresh();
-      }
+      if (this.state !== 'read') return;
+      /* a biblioteca só termina de limpar a virada depois deste evento */
+      if (this.destino !== null) requestAnimationFrame(() => this.passarFolha());
+      else this.refreshPendente();
     });
     this.pf.loadFromHTML(this.pageEls);
+    this.suavizarCanto();
     this.el.classList.add('pf-ready');
     this.el.classList.toggle('is-portrait', this.pf!.getOrientation() === 'portrait');
     this.current = this.pf!.getCurrentPageIndex();
@@ -666,12 +649,139 @@ class FlipBook {
     }
     return true;
   }
+  /* dois cliques: o primeiro vira a folha como sempre e o segundo continua, em ritmo
+     rápido, até o capítulo vizinho. A conta parte de onde o livro estava no primeiro */
+  ligarDoisCliques(inicios: number[]) {
+    let origem: [number, number] | null = null;
+    this.el.addEventListener(
+      'mousedown',
+      (ev) => {
+        /* segundo clique com a folha no ar: sem isto o navegador seleciona a palavra */
+        if (ev.detail > 1) ev.preventDefault();
+        else origem = this.busy() ? null : this.paginasVisiveis();
+      },
+      true,
+    );
+    this.el.addEventListener('dblclick', (ev) => {
+      if (origem) this.pularCapitulo(inicios, origem, ev.clientX);
+    });
+    /* no toque o navegador nem sempre manda dblclick: conta os dois toques aqui */
+    let toque = { x: 0, y: 0, fim: 0, origem: null as [number, number] | null };
+    let toqueAnterior: typeof toque | null = null;
+    this.el.addEventListener(
+      'touchstart',
+      (ev) => {
+        const t = ev.touches[0];
+        const origem = this.busy() ? null : this.paginasVisiveis();
+        toque = { x: t.clientX, y: t.clientY, fim: 0, origem };
+        if (ev.touches.length > 1) toqueAnterior = null; /* zoom com dois dedos */
+      },
+      { capture: true, passive: true },
+    );
+    this.el.addEventListener('touchend', (ev) => {
+      const t = ev.changedTouches[0];
+      const parado = Math.hypot(t.clientX - toque.x, t.clientY - toque.y) < ARRASTO_MIN_PX;
+      if (!parado || ev.touches.length) {
+        toqueAnterior = null;
+        return;
+      }
+      toque.fim = ev.timeStamp;
+      const antes = toqueAnterior;
+      toqueAnterior = toque;
+      if (!antes?.origem || toque.fim - antes.fim > DOIS_TOQUES_MS) return;
+      if (Math.hypot(toque.x - antes.x, toque.y - antes.y) > DOIS_TOQUES_PX) return;
+      ev.preventDefault(); /* sem o clique que viria depois, que viraria mais uma folha */
+      toqueAnterior = null;
+      this.pularCapitulo(inicios, antes.origem, antes.x);
+    });
+  }
+  pularCapitulo(inicios: number[], origem: [number, number], x: number) {
+    if (!this.pf || this.destino !== null) return;
+    const r = this.el.getBoundingClientRect();
+    /* mesma divisão que a biblioteca usa para o clique simples */
+    const meio = this.orientation() === 'portrait' ? 0.4 : 0.5;
+    const sentido = x - r.left > r.width * meio ? 'proxima' : 'anterior';
+    const destino = inicioDoCapituloVizinho(inicios, ...origem, sentido);
+    if (destino === null) return;
+    if (MOVIMENTO_REDUZIDO) {
+      this.jumpToPage(destino);
+      return;
+    }
+    this.destino = destino;
+    this.sync();
+    if (this.state === 'flipping') this.apressarFolha();
+    else this.passarFolha();
+  }
+  /* a folha do primeiro clique, já no ar, acelera de onde está em vez de saltar */
+  apressarFolha() {
+    const render = this.pf!.getRender();
+    if (!render.animation) return;
+    const ritmo = TEMPO_PASSAGEM_MS / TEMPO_VIRADA_MS;
+    render.animation.durationFrame *= ritmo;
+    render.animation.startedAt = render.timer - (render.timer - render.animation.startedAt) * ritmo;
+  }
+  passarFolha() {
+    if (this.destino === null) return;
+    const [primeira, ultima] = this.paginasVisiveis();
+    const falta = this.destino > ultima ? 1 : this.destino < primeira ? -1 : 0;
+    /* chegou, ou o diário foi fechado no meio do caminho */
+    if (!falta || this.el.offsetWidth < 10) {
+      this.destino = null;
+      this.pf!.getSettings().flippingTime = TEMPO_CANTO_MS;
+      this.sync();
+      this.refreshPendente();
+      return;
+    }
+    if (falta > 0) this.pf!.flipNext('bottom');
+    else this.pf!.flipPrev('bottom');
+  }
+  /* primeira e última página à vista; capa e contracapa aparecem sozinhas */
+  paginasVisiveis(): [number, number] {
+    const dupla = this.orientation() === 'landscape' && this.meta[this.current].kind === 'spread';
+    return [this.current, this.current + (dupla ? 1 : 0)];
+  }
+  /* com o canto já levantado, a biblioteca gruda a ponta da folha no mouse na hora.
+     Aqui a ponta anda até ele na mesma velocidade da animação do canto */
+  suavizarCanto() {
+    const flip = this.pf!.getFlipController();
+    const original = flip.showCorner.bind(flip);
+    let alvo: Ponto | null = null;
+    let antes = 0;
+    const andar = (agora: number) => {
+      if (!alvo || !flip.calc || this.state !== 'fold_corner') {
+        alvo = null;
+        return;
+      }
+      const passo = ((agora - antes) * 1000) / TEMPO_CANTO_MS;
+      antes = agora;
+      const ponta = aproximar(flip.calc.getPosition(), alvo, passo);
+      flip.do(ponta);
+      if (ponta === alvo) alvo = null;
+      else requestAnimationFrame(andar);
+    };
+    flip.showCorner = (pos) => {
+      if (this.destino !== null) return; /* entre uma folha e outra da passagem rápida */
+      /* folha voltando: outro movimento do mouse encerraria a animação na hora */
+      if (this.state === 'read' && flip.calc) return;
+      if (this.state !== 'fold_corner' || !flip.isPointOnCorners(pos)) {
+        /* saiu no meio da subida: volta de onde está, sem completar a subida antes */
+        if (this.state === 'fold_corner') this.pf!.getRender().animation = null;
+        original(pos);
+        return;
+      }
+      const parado = !alvo;
+      alvo = this.pf!.getRender().convertToPage(pos);
+      if (!parado) return;
+      antes = performance.now();
+      requestAnimationFrame(andar);
+    };
+  }
   /* recalcula tamanho/orientação ao voltar a ficar visível ou quando o
    contêiner muda de tamanho; no meio da virada, espera a folha pousar */
   refresh() {
     if (!this.ensureInit()) return;
     if (this.el.offsetWidth < 10) return;
-    if (this.state !== 'read') {
+    if (this.state !== 'read' || this.destino !== null) {
       this.pendingRefresh = true;
       return;
     }
@@ -680,10 +790,15 @@ class FlipBook {
     this.el.classList.toggle('is-portrait', this.pf!.getOrientation() === 'portrait');
     this.sync();
   }
+  refreshPendente() {
+    if (!this.pendingRefresh) return;
+    this.pendingRefresh = false;
+    this.refresh();
+  }
   /* virando (automático) ou assentando depois de soltar o canto arrastado:
    nenhum comando novo entra até a folha pousar */
   busy() {
-    return this.state === 'flipping' || this.state === 'user_fold';
+    return this.destino !== null || this.state === 'flipping' || this.state === 'user_fold';
   }
   orientation() {
     return this.pf
@@ -724,7 +839,6 @@ class FlipBook {
         (meta.spread! + 1) +
         '/' +
         this.spreads.length;
-    this.onSpread(meta.kind === 'spread' ? meta.spread! : -1);
   }
   next() {
     if (!this.ensureInit() || this.busy()) return; /* clique repetido não enfileira */
@@ -752,10 +866,6 @@ class FlipBook {
     if (MOVIMENTO_REDUZIDO) this.pf!.turnToPage(page);
     else this.pf!.flip(page, 'bottom');
   }
-  /* abre direto numa abertura (aba do herói, retrato da comitiva) */
-  goToSpread(spreadIdx: number) {
-    this.flipToPage(1 + spreadIdx * 2);
-  }
   /* salto instantâneo, sem virada animada: o diário já nasce aberto no
    capítulo 1, sem passar pela capa fechada */
   jumpToPage(page: number) {
@@ -765,6 +875,7 @@ class FlipBook {
       this.ensureInit();
       return;
     }
+    this.destino = null;
     /* virada que ficou no meio ao fechar terminaria depois do salto, uma folha adiante */
     this.pf!.getRender().finishAnimation();
     this.pf!.turnToPage(page);
@@ -941,25 +1052,22 @@ function scrollToId(id: string | null): void {
 }
 
 /* ============ livros ============ */
-const heroTabs = document.querySelectorAll<HTMLElement>('[data-hero-tab]');
+const ABERTURAS_DOS_HEROIS = heroSpreads();
+/* página da arte de cada herói, que abre a parte dele no livro */
+const PAGINA_DO_HEROI = HEROES.map(
+  (h) => 1 + 2 * ABERTURAS_DOS_HEROIS.findIndex((a) => a.name === h.name),
+);
 const heroBook = new FlipBook(
   elemento('hero-book'),
   elemento('hero-controls'),
-  heroSpreads(),
+  ABERTURAS_DOS_HEROIS,
   'A Comitiva',
   'Uller, Althea e Kelvis · Corações de Corvale',
   {
-    width: 500,
-    height: 720,
+    width: 640,
+    height: 922,
     minWidth: 350,
-    onSpread: function (idx) {
-      heroTabs.forEach(function (t, i) {
-        /* cada herói ocupa duas aberturas (folha e página do Ep. 02) */
-        const ativo = i === Math.floor(idx / 2);
-        t.classList.toggle('active', ativo);
-        t.setAttribute('aria-pressed', ativo ? 'true' : 'false');
-      });
-    },
+    capitulos: PAGINA_DO_HEROI,
   },
 );
 const diaryBook = new FlipBook(
@@ -968,7 +1076,12 @@ const diaryBook = new FlipBook(
   diarySpreads(),
   'Diário da campanha',
   'Corações de Corvale',
-  { width: 930, height: 1432, minWidth: 330 },
+  {
+    width: 930,
+    height: 1432,
+    minWidth: 330,
+    capitulos: Object.values(PAGINA_DO_CAPITULO), // chaves numéricas: já vêm em ordem
+  },
 );
 /* chamado pela navegação quando uma área fica visível (ver goto) */
 function refreshBooks(view: string): void {
@@ -978,7 +1091,7 @@ function openHero(i: number): void {
   goto('personagens');
   setTimeout(
     function () {
-      heroBook.goToSpread(i * 2);
+      heroBook.flipToPage(PAGINA_DO_HEROI[i]);
     },
     MOVIMENTO_REDUZIDO ? 60 : 480,
   );
@@ -986,11 +1099,6 @@ function openHero(i: number): void {
 document.querySelectorAll<HTMLElement>('[data-hero]').forEach(function (b) {
   b.addEventListener('click', function () {
     openHero(parseInt(b.getAttribute('data-hero')!, 10));
-  });
-});
-heroTabs.forEach(function (t) {
-  t.addEventListener('click', function () {
-    heroBook.goToSpread(parseInt(t.getAttribute('data-hero-tab')!, 10) * 2);
   });
 });
 /* ============ carrossel da comitiva ============
@@ -1167,21 +1275,11 @@ document.addEventListener('keydown', function (ev) {
   if (ev.key === 'ArrowLeft') diaryBook.prev();
 });
 
-/* o quadro inteiro do episódio abre o diário; tags e botões mantêm a ação própria */
-document.querySelectorAll<HTMLElement>('.tl-card').forEach(function (card) {
-  const btn = card.querySelector<HTMLElement>('[data-diary]');
-  if (!btn) return;
-  card.addEventListener('click', function (ev) {
-    if ((ev.target as HTMLElement).closest('button, a')) return;
-    btn.click();
-  });
-});
-
 /* ============ mapa: filtros, tokens e quadro ao lado ============
    Passar o mouse mostra o item no quadro. Clicar ou tocar fixa, e o hover em
    outro item é só uma espiada que volta ao fixado: o mouse pode cruzar os
    vizinhos a caminho do botão do quadro. */
-type Filtro = 'cenas' | 'locais' | 'npcs' | 'bestiario';
+type Filtro = 'locais' | 'npcs' | 'bestiario';
 interface ItemDoMapa {
   chave: string;
   html: string;
@@ -1192,10 +1290,10 @@ interface ItemDoMapa {
 const mapInfo = elemento('map-info');
 const mapStage = elemento('map-stage');
 const mapList = elemento('map-list');
-const ITENS: Record<Filtro, ItemDoMapa[]> = { cenas: [], locais: [], npcs: [], bestiario: [] };
+const ITENS: Record<Filtro, ItemDoMapa[]> = { locais: [], npcs: [], bestiario: [] };
 let itemFixado: ItemDoMapa | null = null;
 let itemNaTela: ItemDoMapa | null = null;
-let filtroAtual: Filtro = 'cenas';
+let filtroAtual: Filtro = 'locais';
 
 function botao(classe: string, html: string): HTMLButtonElement {
   const b = document.createElement('button');
@@ -1259,63 +1357,46 @@ function ligarItem(item: ItemDoMapa): void {
   });
 }
 
-function itemCena(ponto: PontoDoMapa): ItemDoMapa {
-  const folhas = ponto.npcs
+const TITULO_DO_CAPITULO = new Map(
+  DIARY_EPISODES.flatMap((ep) => ep.chapters).map((c) => [c.n, c.title]),
+);
+function itemLugar(local: LocalDoMapa): ItemDoMapa {
+  const lugar = LUGARES.find((l) => l.titulo === local.titulo)!;
+  const pino = botao(
+    local.capitulos.length ? 'map-pin' : 'map-pin citado',
+    '<img src="' + urlAsset('/assets/asset-55.webp') + '" alt="" />',
+  );
+  posicionar(pino, local.x, local.y);
+  pino.setAttribute('aria-label', local.titulo);
+  pino.setAttribute('aria-pressed', 'false');
+  mapStage.appendChild(pino);
+  const atalho = botao('map-chip', local.titulo);
+  atalho.setAttribute('aria-pressed', 'false');
+  const capitulos = local.capitulos
     .map(
-      (chave) =>
-        '<li><button type="button" data-npc-ver="' +
-        chave +
-        '"><span>' +
-        NPC_DATA[chave].title.split(',')[0] +
-        '</span></button></li>',
+      (n) =>
+        '<button type="button" data-capitulo="' +
+        n +
+        '">Capítulo ' +
+        n +
+        ': ' +
+        TITULO_DO_CAPITULO.get(n) +
+        '</button>',
     )
     .join('');
-  const botoes = ponto.capitulos
-    .map((n) => '<button type="button" data-capitulo="' + n + '">Ler o capítulo ' + n + '</button>')
-    .join('');
-  const pino = botao('map-point', '');
-  posicionar(pino, ponto.x, ponto.y);
-  pino.setAttribute('aria-label', 'Cena ' + ponto.n + ': ' + ponto.titulo);
-  pino.setAttribute('aria-pressed', 'false');
-  mapStage.appendChild(pino);
-  const atalho = botao('map-chip', '<b>' + ponto.n + '</b> ' + ponto.titulo);
-  atalho.setAttribute('aria-pressed', 'false');
-  return {
-    chave: String(ponto.n),
-    pino,
-    atalho,
-    html:
-      '<p class="map-info-num">Cena ' +
-      ponto.n +
-      '</p><h3>' +
-      ponto.titulo +
-      '</h3><p>' +
-      ponto.resumo +
-      '</p><ul class="map-npcs" aria-label="NPCs do trecho">' +
-      folhas +
-      '</ul><div class="map-actions">' +
-      botoes +
-      '</div>',
-  };
-}
-const CASINHA =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">' +
-  '<path d="M3 11.5 12 4l9 7.5M6 10v10h12V10M10.5 20v-5h3v5" /></svg>';
-function itemLugar(local: (typeof LOCAIS_DO_MAPA)[number]): ItemDoMapa {
-  const lugar = LUGARES.find((l) => l.titulo === local.titulo)!;
-  const pino = botao('map-token map-token-lugar', CASINHA);
-  posicionar(pino, local.x, local.y);
-  pino.setAttribute('aria-label', local.nome);
-  pino.setAttribute('aria-pressed', 'false');
-  mapStage.appendChild(pino);
-  const atalho = botao('map-chip', local.nome);
-  atalho.setAttribute('aria-pressed', 'false');
   return {
     chave: local.titulo,
     pino,
     atalho,
     html:
-      '<p class="map-info-num">Local</p><h3>' + local.nome + '</h3><p>' + lugar.paras[0] + '</p>',
+      '<p class="map-info-num">' +
+      lugar.selo +
+      '</p><h3>' +
+      local.titulo +
+      '</h3><p>' +
+      lugar.descricao +
+      '</p>' +
+      (capitulos && '<div class="map-actions">' + capitulos + '</div>'),
   };
 }
 /* o token usa o mesmo retrato (ou inicial) do centro do grafo de vínculos */
@@ -1366,7 +1447,6 @@ function grupoDeTokens(filtro: Filtro, ponto: PontoDoMapa, itens: ItemDoMapa[]):
   ITENS[filtro].push(...itens);
 }
 PONTOS_DO_MAPA.forEach(function (ponto) {
-  ITENS.cenas.push(itemCena(ponto));
   grupoDeTokens(
     'npcs',
     ponto,
@@ -1416,10 +1496,8 @@ mapInfo.addEventListener('click', function (ev) {
   if (capitulo) openDiary(PAGINA_DO_CAPITULO[Number(capitulo.dataset.capitulo)], capitulo);
   const acao = alvo.closest<HTMLElement>('[data-acao]');
   if (acao) itemNaTela?.abrir?.(acao);
-  const folha = alvo.closest<HTMLElement>('[data-npc-ver]');
-  if (folha) openNpc(folha.dataset.npcVer!, folha);
 });
-filtrarMapa('cenas');
+filtrarMapa('locais');
 
 /* "Ver no mapa" na carta: abre o Mapa já no Bestiário e desce até o token */
 document.querySelectorAll<HTMLElement>('[data-ver-no-mapa]').forEach(function (b) {

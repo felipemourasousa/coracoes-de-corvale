@@ -1,23 +1,48 @@
 # HANDOFF — Corações de Corvale
 
-Atualizado em 2026-12-24. Episódio 02 e as revisões da mesa já estão na `main`. Em andamento: branch local `feat/mapa-bestiario` (aba Mapa e aba Bestiário), com as duas abas **construídas e testadas, sem push**: textos aprovados pelo Felipe.
+Atualizado em 2026-12-24. Na `main` e no ar: Episódio 02, abas Mapa e Bestiário, auditoria de design, diário sem quadro e correção do arrasto no celular (PR #4). Na branch `feat/locais-mundo-campanha`, sem push: a rodada abaixo.
+
+## Rodada de 24/12/2026: diário, mapa, Mundo e Campanha (o que valer aqui substitui o texto mais antigo deste arquivo)
+
+- [x] **Diário e livro de Personagens:** virada de 1500 para 1200 ms; canto que levanta com o mouse na metade da velocidade, sem saltar até o mouse (`suavizarCanto()` em `src/main.ts`, que usa métodos privados da `page-flip` 2.0.7).
+- [x] **Mapa:** sem Cenas e sem losangos numerados; a rota tracejada ficou. Oito locais com pin (`asset-54`), descrição e link por capítulo. O capítulo 2 (riacho) não tem local.
+- [x] **Mundo:** os mesmos oito lugares, com descrição física e uma frase por episódio. Saíram riacho, lareira, mata e névoa e "O que o vale conta". Campo e estrada de cevada viraram "Campos de Cevada".
+- [x] **Campanha:** arte de fundo, resumo curto com gancho (os dois aprovados pelo Felipe), sem tags e sem botão.
+- [ ] Felipe conferir os textos do Mundo, a posição dos pins (a da Senhora Dolorosa é aproximada) e a sensação do canto da folha.
+
+Fontes das descrições: casa dos Tubroot e árvores da seiva vêm da narração do Teuri (colada pelo Felipe em 24/12/2026); Campos de Cevada, Casa da Rosamund e Senhora Dolorosa, da crônica; Corvale, da crônica mais o Cap. I do livro (trinta casas, pomares, corvos); pântanos e Travessia do Sul, só do Cap. I.
+
+## Rodada 2 de 24/12/2026: pedidos do Felipe
+
+Branch `feat/locais-mundo-campanha` (commits locais, sem push; PR só com o ok dele). Site local: `npm run dev -- --port 5199 --strictPort`; se a porta estiver ocupada, pode ser o servidor da sessão anterior ainda no ar. O Felipe aprovou o visual novo dos cards da Campanha.
+
+- [x] **1. Diário: dois cliques passam as folhas até o capítulo vizinho.** Regra em `inicioDoCapituloVizinho()` (`src/paginas.ts`, com teste); passagem em `ligarDoisCliques()` e `passarFolha()` (`src/main.ts`), 400 ms por folha (`TEMPO_PASSAGEM_MS`). No meio do capítulo 1, para trás volta à página 1; no último, para a frente só vira a folha. Com movimento reduzido, salta direto. Vale também com dois toques (pedido do Felipe). Conferido com mouse e com toque emulado de celular e tablet; falta conferir num aparelho real.
+- [x] **2. Mapa: pin novo** (`asset-55`, ponta a 11,4% da esquerda). Não visitado no mesmo vermelho, mais pálido e translúcido (`.map-pin.citado`), como o Felipe pediu. O `asset-54` ficou sem uso; não foi apagado.
+- [x] **3. Mundo: visual aprovado pelo Felipe**, sem o selo. Commit `2839c62`; para voltar, `git revert 2839c62`. Contraste mínimo 8,5:1 de 320 a 1366px.
+- [x] **4. NPCs: arte do Beaks** (`asset-56` card, `asset-57` rosto) **e do Liafail Mackross** (`asset-58` e `asset-59`) no card, no grafo e no mapa. Originais em `docs/_retratos/*-original.webp` (fora do Git). Os textos das fichas não mudaram.
+
+- [x] **5. Personagens sem botões e livro maior** (pedido de 24/12/2026). Saíram as abas e os botões de folha; estes só aparecem com foco de teclado, como no diário. Dois cliques ou toques vão ao herói vizinho (`PAGINA_DO_HEROI`). Arte na largura toda da folha.
+- [x] **6. Folhas dos heróis reorganizadas** (pedido dele): arte; ficha com história e "O que procura"; depois uma página por episódio (`episodios` em `personagens.ts`). Letra em `cqw`: ficha 3,6, episódios 3,9. Texto cabe de 320 a 1920px; em 320px a ficha fica com 11,7px, abaixo do piso de 12,5px.
+- [x] Itens do Episódio 01 dos três heróis aprovados pelo Felipe, escritos a partir da crônica. As notas de mão antigas não mudaram.
+
+Ainda sem resposta dele: textos do Mundo, posição dos pins (a da Senhora Dolorosa é aproximada), sensação do canto da folha, se quer mudar o texto das fichas do Beaks e do Liafail e se quer push e PR.
 
 ## Estado atual
 
-- Projeto Vite + TypeScript. Site publicado pelo GitHub Pages a cada push na `main` (ver README). Sete áreas (na branch): Início, Personagens (livro StPageFlip), Campanha (timeline + diário em overlay), Mapa (pontos de `src/data/mapa.ts`), Mundo (lugares), NPCs (cards com painel de background e grafo de vínculos), Bestiário (carta que vira).
+- Projeto Vite + TypeScript. Site publicado pelo GitHub Pages a cada push na `main` (ver README). Sete áreas: Início, Personagens (livro StPageFlip), Campanha (timeline + diário em overlay), Mapa (pontos de `src/data/mapa.ts`), Mundo (lugares), NPCs (cards com painel de background e grafo de vínculos), Bestiário (carta que vira).
 - **Episódio 01:** capítulos 1–4, páginas 1–22. Crônica trocada pela versão revisada pelo Felipe (PR #2).
 - **Episódio 02 ("Quando a paz dos vales quebrou", jogado em 18/12/2026):** capítulos **5–8**, páginas **23–46** (12 aberturas). Numeração de capítulos e páginas contínua, sem reset (o Ep. 03 começa no capítulo 9). Fim do episódio: o grupo na estrada de volta a Corvale, com a decisão em aberto entre seguir os rastros da criatura ou fazer o ritual na borda do pântano.
 - **Campanha:** a linha da timeline liga todos os episódios (calculada em `src/main.ts`). O quadro inteiro do episódio abre o diário na primeira página dele. O resumo do card é escrito a partir do texto aprovado dos capítulos (regra no README, passo 3 de "Episódio novo").
-- **Personagens:** a arte de cada herói aparece uma vez só (1ª abertura: arte + ficha). A 1ª abertura mostra arte à esquerda e nome, tags e conceito à direita; a 2ª, "O que procura" com a nota do Ep. 01 à esquerda e "O que mudou no Episódio 02" à direita. Montagem em `heroSpreads()` (`src/main.ts`); dados em `src/data/personagens.ts`. Não há mais página em branco: o Ep. 03 pede uma abertura nova no código.
+- **Personagens:** 1ª abertura com a arte e a ficha (tags, história, o que procura); depois uma página por episódio, montada de `episodios` em `src/data/personagens.ts` por `heroSpreads()` (`src/main.ts`). Com número ímpar de episódios, a última página fica em branco.
 - **Sinal da fogueira de folhas verdes:** quem combinou com Beaks foi a Althea (corrigido na crônica do cap. 6, no card/grafo do Beaks e nas notas dos heróis).
 - **Virada de página:** a sombra do vinco central some enquanto a folha vira (classe `is-flipping`), para a folha não ficar por baixo dela.
 - **NPCs (7 cards; a criatura foi para o Bestiário):** Rosamund (antes Rosa), Jade, Lance Tubroot, Willow, A criatura da cevada, Beaks, Aleonora e Liafail Mackross. A criatura usa o nome oficial, Waken Sentry (decisão do Felipe em 23/12/2026). Sem placeholder de "novos rostos".
-- **Mundo:** lugares visitados no Ep. 02 (campo de cevada, vila de Corvale, lareira da cidade, cabana de Rosamund), três lugares citados e não visitados (pântanos do sul, Senhora Dolorosa, Travessia do Sul) e a história de Gwyrdolin no card "O que o vale conta". Na branch, o mapa saiu para a aba Mapa (marcador 3 na cabana de Rosamund, rota de ida e volta do Ep. 02).
+- **Mundo:** lugares visitados no Ep. 02 (campo de cevada, vila de Corvale, lareira da cidade, cabana de Rosamund), três lugares citados e não visitados (pântanos do sul, Senhora Dolorosa, Travessia do Sul) e a história de Gwyrdolin no card "O que o vale conta". O mapa saiu para a aba Mapa (marcador 3 na cabana de Rosamund, rota de ida e volta do Ep. 02).
 - Conteúdo em `src/data/` (episodios, personagens, npcs, lugares); `src/main.ts` é só lógica. Assets em `public/assets/` como `asset-NN`.
 - Arte nova: `asset-39`/`41` (Rosamund, card e rosto), `asset-40`/`42` (Aleonora), `asset-43`/`44` (criatura). A Jade está sem imagem por enquanto (a que estava no card era da Willow).
 - Verificação das revisões (PR #2): `tsc --noEmit` limpo; virada testada no navegador no desktop (botões até a contracapa e volta, cliques repetidos, arrasto e teclado) nos dois livros. Lint, format e build não foram rodados de novo nessa rodada.
 
-## Em andamento: aba Mapa e aba Bestiário (aprovado pelo Felipe em 23/12/2026)
+## Aba Mapa e aba Bestiário (publicadas em 24/12/2026)
 
 O projeto não tem pasta `openspec/`, então a lista de tarefas é esta. Termos em `GLOSSARY.md`.
 
@@ -42,7 +67,7 @@ Imagens limpas em `docs/_carta-waken-sentry/` (`frente.png` e `verso.png`, 636×
 - [x] Bestiário com a carta (`asset-52` frente, `asset-53` verso) e nome Waken Sentry.
 - [x] README e DESIGN.md.
 - [x] `npm test`, type-check, lint e format nos arquivos do projeto, build e conferência em 320, 375, 821, 1000 e 1280px.
-- [x] Felipe aprovou os três resumos das cenas, a introdução da aba Mapa e o verso da carta (23/12/2026). Falta: push e PR.
+- [x] Felipe aprovou os três resumos das cenas, a introdução da aba Mapa e o verso da carta (23/12/2026).
 
 ### Aba Mapa nova e nome na carta (feito em 23/12/2026, aguardando o Felipe ver)
 
@@ -59,7 +84,7 @@ Sem cards gooey, sem "Fios em aberto" (volta como quadro de missões quando as m
 ## Pendências
 
 - **Celular:** Mapa, Bestiário e menu conferidos em 320 e 375px (sem toque real). Ainda não conferidos em tela pequena: cards de NPC, grafos, cards de lugar e páginas extras dos personagens.
-- **Imagens reaproveitadas** nos cards do Mundo, por falta de arte: campo de cevada (arte da estrada), vila de Corvale (arte da casa dos Tubroot) e Travessia do Sul (arte da antiga "cidade de destino").
+- **Imagens reaproveitadas** nos cards do Mundo, por falta de arte: casa dos Tubroot (arte de vila, sem pomar nem celeiro), árvores da seiva (arte de lago) e Travessia do Sul (arte da antiga "cidade de destino").
 - **Arte da criatura:** na imagem ela segura uma lança; a crônica fala em espada.
 - **Imagens guardadas sem uso:** `asset-43` (card antigo da criatura) e `asset-45` a `asset-51` (8 imagens em WebP). Tudo em `public/assets/` é publicado no build; se alguma for de aventura além do que a mesa jogou (páginas 308–420), mover para fora de `public/`. A `asset-45` é a arte completa da Rosamund, da qual saíram os recortes.
 - Posições no mapa (marcador 3, casa dos Tubroot, criatura, cabana de Rosamund) corrigidas pelo Felipe em 23/12/2026. O mapa mostra "South Crossing" e "The Marshes" ao sul, mas não há marcadores deles nem confirmação de que sejam a Travessia do Sul e os pântanos do texto.
@@ -67,7 +92,7 @@ Sem cards gooey, sem "Fios em aberto" (volta como quadro de missões quando as m
 - URL do canal Dados Críticos no YouTube para ligar o convite de acompanhar.
 - **Livro no notebook (1366×768):** o pé do livro dos personagens fica abaixo da dobra (o piso de 720px do `--hero-w` força rolagem). Já era assim.
 - **Arrasto com o mouse em folha única (janela estreita no PC):** a folha só vira se o arrasto passar da borda da página. Comportamento da biblioteca, já existia.
-- O resumo de cada card da timeline ainda é escrito à mão no `index.html`; poderia vir de `episodios.ts` para não duplicar.
+- O resumo de cada card da timeline é escrito à mão no `index.html`; poderia vir de `episodios.ts` para não duplicar.
 
 ## Auditoria de design (feita em 23/12/2026; correções em três rodadas: navegação [feita], visual e texto [feita], letra pequena [2, feita])
 
@@ -88,7 +113,7 @@ Prioridade, da maior para a menor:
 
 Não testado: toque real, leitor de tela, Safari, Firefox, zoom de 200% e contraste dos selos do Mundo.
 
-## Pendências da branch `feat/mapa-bestiario` (commits locais, sem push)
+## Depois do PR #4
 
 1. O Felipe conferir a aba Mapa (filtros Cenas / Locais / NPCs / Bestiário). Se contar como é a casa dos Tubroot, trocar o texto do local (hoje vem do card do Mundo e fala mais de quem mora lá).
 2. Aprovados pelo Felipe em 23/12/2026: os três resumos das cenas, a frase da introdução da aba Mapa e o verso da carta.
@@ -97,6 +122,6 @@ Não testado: toque real, leitor de tela, Safari, Firefox, zoom de 200% e contra
 5. Diário sem quadro nem barra, ocupando a janela, com cabeçalho em cada folha e × no canto (24/12/2026): o Felipe aprovou o plano, falta conferir o resultado.
 6. Revisão final feita em 24/12/2026: testes, lint, build e as sete abas conferidos no build com a base do GitHub Pages, sem erro de carregamento; nenhum texto cortado no diário nem nas fichas, de 320 a 1920px.
 7. Arrasto no celular (folha única) virava ao contrário: corrigido em 24/12/2026, a pedido do Felipe. A `page-flip` escolhia o sentido por onde o dedo estava após 250ms; agora o `FlipBook` trata o arrasto em folha única e a regra fica em `src/arrasto.ts`, com teste. A folha vira ao soltar o dedo, sem acompanhar o movimento. Conferido nos dois livros com toque emulado (arrasto, toque simples, rolagem vertical e pinça); falta toque real.
-8. Push e PR, depois da conferência do Felipe (itens 1, 4 e 5).
+8. PR #4 com merge e publicação feitos em 24/12/2026. Falta conferir o arrasto num celular real.
 
 Depois, na sessão do Episódio 03: seguir o README ("Episódio novo"), com crônica aprovada capítulo a capítulo antes de subir. O Ep. 03 começa na página 47 e no capítulo 9.

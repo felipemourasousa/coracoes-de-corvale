@@ -22,6 +22,18 @@ declare module 'page-flip' {
     showPageCorners?: boolean;
     disableFlipByClick?: boolean;
   }
+  interface Ponto {
+    x: number;
+    y: number;
+  }
+  /* `calc`, `do`, `isPointOnCorners` e o `animation` e o `timer` do render são privados na biblioteca: a versão está
+     travada em 2.0.7 no package.json, conferir aqui antes de atualizar */
+  export interface FlipController {
+    calc: { getPosition(): Ponto } | null;
+    do(pagePos: Ponto): void;
+    isPointOnCorners(globalPos: Ponto): boolean;
+    showCorner(globalPos: Ponto): void;
+  }
   export class PageFlip {
     constructor(el: HTMLElement, settings: PageFlipSettings);
     loadFromHTML(items: NodeListOf<HTMLElement> | HTMLElement[]): void;
@@ -32,7 +44,14 @@ declare module 'page-flip' {
     flipNext(corner?: string): void;
     flipPrev(corner?: string): void;
     turnToPage(page: number): void;
-    getRender(): { finishAnimation(): void };
+    getRender(): {
+      animation: { startedAt: number; durationFrame: number } | null;
+      timer: number;
+      finishAnimation(): void;
+      convertToPage(pos: Ponto): Ponto;
+    };
+    getFlipController(): FlipController;
+    getSettings(): PageFlipSettings;
     getCurrentPageIndex(): number;
     getPageCount(): number;
     getOrientation(): string;

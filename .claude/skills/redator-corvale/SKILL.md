@@ -37,12 +37,12 @@ Prosa de storytelling em terceira pessoa, passado, com costura entre as frases: 
 
 ## Formatos dos outros textos
 
-- **Resumo do card da timeline:** 2 a 4 frases, escrito a partir da crônica aprovada, não da memória da sessão. Percorre os blocos do episódio e termina no que ficou em aberto, dito como fato ("a decisão ficou entre seguir os rastros e fazer o ritual"). Tags grifadas: personagens e NPCs (amarelo), lugares (laranja claro).
+- **Resumo do card da timeline:** 2 ou 3 frases, escrito a partir da crônica aprovada, não da memória da sessão. Dá a ideia geral do episódio e termina num gancho concreto (o último fato antes da virada), sem listar detalhe de cena e sem contar o desfecho. Sem tags.
 - **Nota do herói por episódio:** itens curtos do que a personagem fez, descobriu ou decidiu naquele episódio, mais uma nota de mão em uma ou duas frases. Mantém o texto antigo aprovado e acrescenta.
 - **NPC, `bg`:** 2 parágrafos curtos. Quem é, o que fez na sessão, o que o grupo viu dele. Só fatos jogados. Hoje, no presente; passado só para o que o próprio NPC contou.
 - **NPC, `mystery`:** um parágrafo com o que a mesa ainda não sabe, em frases afirmativas ("O nome dela não foi dito em jogo."). Nada de pergunta retórica.
 - **Vínculos do grafo:** `label` com 1 a 3 palavras (ex.: "ritual e livro", "arco e caderno"); `detail` é um trecho em minúscula, sem ponto final, com o que aconteceu ("viu o arco do pai dele, falou dos antigos costumes e o abraçou"). Tipos: `ajuda` (laranja), `vinculo` (dourado), `misterio` (lilás tracejado). Só ligação que aconteceu em jogo.
-- **Lugares:** visitado ou só mencionado, marcado como tal. Uma a duas frases com o que a sessão mostrou. Legendas de mapa: no máximo duas linhas.
+- **Lugares:** só lugar físico, marcado como visitado ou citado. `descricao`: como o lugar é, em cerca de 3 linhas do card (até uns 220 caracteres); vale o que o Teuri narrou e, na falta, o Cap. I do livro. `historia`: uma frase curta por episódio com o que aconteceu ali.
 - **História do mundo:** só o que foi revelado em jogo, atribuído a quem contou quando importar ("segundo Rosa").
 
 ## Consulta ao livro (referência, não roteiro)
