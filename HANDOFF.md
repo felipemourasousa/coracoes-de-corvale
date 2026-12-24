@@ -69,20 +69,20 @@ Sem cards gooey, sem "Fios em aberto" (volta como quadro de missões quando as m
 - **Arrasto no retrato (celular):** com o mouse, a folha só vira se o arrasto passar da borda da página. Comportamento da biblioteca, já existia; o toque usa swipe e não foi testado com toque real.
 - O resumo de cada card da timeline ainda é escrito à mão no `index.html`; poderia vir de `episodios.ts` para não duplicar.
 
-## Auditoria de design (feita em 23/12/2026; nada mudado no site, Felipe escolhe o que fazer)
+## Auditoria de design (feita em 23/12/2026; correções em três rodadas: navegação [feita], visual e texto [3, 7 e menores], letra pequena [2])
 
 As sete abas foram vistas em 1920, 1366, 375 e 320px; diário, livro, janela de NPC, carta, mapa e carrossel foram abertos em 1366 e 375. Celular emulado no Chromium, sem toque real. Servidor: `npm run dev -- --port 5199 --strictPort`. **Nunca a porta 5173.**
 
 Prioridade, da maior para a menor:
 
-- [ ] 1. **Home não leva à crônica.** "Descer aos Vales" só rola a página; não há botão para o episódio mais recente, nem no fecho que fala do diário.
+- [x] 1. **Home não leva à crônica.** "Descer aos Vales" só rola a página; não há botão para o episódio mais recente, nem no fecho que fala do diário. **Feito:** botão "Ler o Episódio NN" na Home e no fecho (número vem de `episodios.ts`).
 - [ ] 2. **Letra pequena.** Ficha dos heróis: 11px em 1366 e 10,5px em 375 (o piso do `DESIGN.md` no celular é ~12,5px). Verso da carta: texto 12,6/11,4px, subtítulos 10,8/9,8px. O diário está bom (15,3/13,6px). As páginas "O que mudou no Episódio 02" têm meia folha livre; a ficha do Kelvis está cheia, então aumentar a letra dela pede passar parte do texto para outra folha (sem rolagem no livro).
 - [ ] 3. **Título da Home apagado no celular.** Contraste mediano 1,9:1 em 375 e 1,5:1 em 320, já contando a sombra (mínimo 3:1).
-- [ ] 4. **Mapa no celular: ao tocar num ponto diferente, o primeiro toque falha.** O `mouseenter` redesenha o quadro, a altura muda, o mapa desloca e o clique cai fora do pino. No segundo toque a tela rola, mas o quadro para embaixo do cabeçalho (falta `scroll-margin-top`). O `focus` também chama `mostrarItem` antes do clique: a confirmar na correção se precisa do mesmo ajuste. Ver `ligarItem()` em `src/main.ts`.
-- [ ] 5. **O mapa abre sem nenhum ponto à vista** (pontos a ~1230–1320px numa janela de 768). Trocar o filtro não rola até eles, e o botão da Cena 1 não aparece marcado com a Cena 1 aberta.
-- [ ] 6. **Nomes que enganam.** As folhas de NPC no quadro do mapa parecem botões e não são. As tags de NPC da Campanha só abrem o topo da aba NPCs, sem ir à pessoa ("Rosa" nem aparece lá com esse nome). Correção: abrir a janela do NPC nos dois lugares.
+- [x] 4. **Mapa no celular: ao tocar num ponto diferente, o primeiro toque falha.** O `mouseenter` redesenha o quadro, a altura muda, o mapa desloca e o clique cai fora do pino. No segundo toque a tela rola, mas o quadro para embaixo do cabeçalho (falta `scroll-margin-top`). O `focus` também chama `mostrarItem` antes do clique: a confirmar na correção se precisa do mesmo ajuste. Ver `ligarItem()` em `src/main.ts`. **Feito:** toque não espia mais o quadro antes do clique.
+- [x] 5. **O mapa abre sem nenhum ponto à vista** (pontos a ~1230–1320px numa janela de 768). Trocar o filtro não rola até eles, e o botão da Cena 1 não aparece marcado com a Cena 1 aberta. **Feito:** trocar o filtro rola até os pontos (ao abrir a aba, fica no topo) e o botão marcado acompanha o quadro.
+- [x] 6. **Nomes que enganam.** As folhas de NPC no quadro do mapa parecem botões e não são. As tags de NPC da Campanha só abrem o topo da aba NPCs, sem ir à pessoa ("Rosa" nem aparece lá com esse nome). Correção: abrir a janela do NPC nos dois lugares. **Feito:** folhas do mapa e tags da Campanha abrem a janela do NPC.
 - [ ] 7. **Cabeças cortadas** nos cards de Rosamund e Aleonora em 375px.
-- [ ] 8. **Setas do teclado no diário** só funcionam depois de focar o livro; ao abrir, o foco está em "Fechar".
+- [x] 8. **Setas do teclado no diário** só funcionam depois de focar o livro; ao abrir, o foco está em "Fechar". **Feito:** setas valem na janela toda do diário.
 
 Menores: card do Beaks diz que o sinal foi combinado com Uller (é a Althea; `index.html`, perto da linha 868); frase da comitiva na Home quebrada ("e um ferreiro viajante que procura a filha"); "O que o vale conta" com ~162 caracteres por linha; link "Background e vínculos" com contraste 3,95:1 no desktop (mínimo 4,5:1); crédito da Son of Oak na carta com 9,4px e contraste 3,6:1 no celular; botões do livro à esquerda sob título centralizado; cards laterais do carrossel dizem "Abrir a folha", mas o clique só os traz ao centro.
 

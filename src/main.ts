@@ -1115,6 +1115,19 @@ document.querySelectorAll<HTMLElement>('[data-diary]').forEach(function (b) {
     openDiary(PAGINA_DO_EPISODIO[Number(b.getAttribute('data-diary'))], b);
   });
 });
+/* atalhos da Home: o número vem dos dados, então o Episódio 03 não exige mexer aqui */
+const ultimoEp = DIARY_EPISODES[DIARY_EPISODES.length - 1].n;
+document.querySelectorAll<HTMLElement>('[data-ultimo-ep]').forEach(function (b) {
+  b.textContent = 'Ler o Episódio ' + String(ultimoEp).padStart(2, '0');
+  b.addEventListener('click', () => openDiary(PAGINA_DO_EPISODIO[ultimoEp], b));
+});
+/* ao abrir, o foco fica em "Fechar", fora do livro: as setas valem na janela toda.
+   defaultPrevented = o próprio livro já virou a folha */
+document.addEventListener('keydown', function (ev) {
+  if (ev.defaultPrevented || elemento('diary-overlay').hidden) return;
+  if (ev.key === 'ArrowRight') diaryBook.next();
+  if (ev.key === 'ArrowLeft') diaryBook.prev();
+});
 
 /* o quadro inteiro do episódio abre o diário; tags e botões mantêm a ação própria */
 document.querySelectorAll<HTMLElement>('.tl-card').forEach(function (card) {
@@ -1162,24 +1175,32 @@ function mostrarItem(item: ItemDoMapa): void {
   if (item === itemNaTela) return;
   itemNaTela = item;
   mapInfo.innerHTML = item.html;
-  ITENS[filtroAtual].forEach((i) => i.pino.classList.toggle('on', i === item));
-}
-function fixarItem(item: ItemDoMapa | null): void {
-  itemFixado = item;
+  /* o botão marcado é sempre o do item que o quadro está mostrando */
   ITENS[filtroAtual].forEach((i) => {
+    i.pino.classList.toggle('on', i === item);
     i.atalho.setAttribute('aria-pressed', String(i === item));
     /* token que abre janela não é botão de liga e desliga */
     if (!i.abrir) i.pino.setAttribute('aria-pressed', String(i === item));
   });
+}
+function fixarItem(item: ItemDoMapa | null): void {
+  itemFixado = item;
   if (item) mostrarItem(item);
 }
 function ligarItem(item: ItemDoMapa): void {
   [item.pino, item.atalho].forEach(function (b) {
-    b.addEventListener('mouseenter', () => mostrarItem(item));
-    b.addEventListener('focus', () => itemFixado || mostrarItem(item));
+    /* só mouse de verdade e foco de teclado espiam. No toque, redesenhar o quadro
+       antes do clique muda a altura, o mapa anda e o clique cai fora do pino */
+    b.addEventListener('pointerenter', (ev) => ev.pointerType === 'mouse' && mostrarItem(item));
+    b.addEventListener(
+      'focus',
+      () => !itemFixado && b.matches(':focus-visible') && mostrarItem(item),
+    );
+    b.addEventListener(
+      'pointerleave',
+      (ev) => ev.pointerType === 'mouse' && itemFixado && mostrarItem(itemFixado),
+    );
   });
-  item.pino.addEventListener('mouseleave', () => itemFixado && mostrarItem(itemFixado));
-  item.atalho.addEventListener('mouseleave', () => itemFixado && mostrarItem(itemFixado));
   item.pino.addEventListener('click', function () {
     fixarItem(item);
     if (item.abrir) item.abrir(item.pino);
@@ -1202,7 +1223,14 @@ function ligarItem(item: ItemDoMapa): void {
 
 function itemCena(ponto: PontoDoMapa): ItemDoMapa {
   const folhas = ponto.npcs
-    .map((chave) => '<li>' + NPC_DATA[chave].title.split(',')[0] + '</li>')
+    .map(
+      (chave) =>
+        '<li><button type="button" data-npc-ver="' +
+        chave +
+        '"><span>' +
+        NPC_DATA[chave].title.split(',')[0] +
+        '</span></button></li>',
+    )
     .join('');
   const botoes = ponto.capitulos
     .map((n) => '<button type="button" data-capitulo="' + n + '">Ler o capítulo ' + n + '</button>')
@@ -1334,7 +1362,15 @@ function filtrarMapa(filtro: Filtro): void {
   mostrarItem(ITENS[filtro][0]);
 }
 document.querySelectorAll<HTMLElement>('[data-filtro-mapa]').forEach(function (b) {
-  b.addEventListener('click', () => filtrarMapa(b.dataset.filtroMapa as Filtro));
+  b.addEventListener('click', function () {
+    filtrarMapa(b.dataset.filtroMapa as Filtro);
+    /* os pinos ficam bem abaixo do título: leva a página até eles. Em coluna
+       única rola só o necessário, para o quadro sumir o mínimo */
+    ITENS[filtroAtual][0].pino.scrollIntoView({
+      block: window.matchMedia('(min-width: 1001px)').matches ? 'center' : 'nearest',
+      behavior: MOVIMENTO_REDUZIDO ? 'auto' : 'smooth',
+    });
+  });
 });
 mapInfo.addEventListener('click', function (ev) {
   const alvo = ev.target as Element;
@@ -1342,6 +1378,8 @@ mapInfo.addEventListener('click', function (ev) {
   if (capitulo) openDiary(PAGINA_DO_CAPITULO[Number(capitulo.dataset.capitulo)], capitulo);
   const acao = alvo.closest<HTMLElement>('[data-acao]');
   if (acao) itemNaTela?.abrir?.(acao);
+  const folha = alvo.closest<HTMLElement>('[data-npc-ver]');
+  if (folha) openNpc(folha.dataset.npcVer!, folha);
 });
 filtrarMapa('cenas');
 

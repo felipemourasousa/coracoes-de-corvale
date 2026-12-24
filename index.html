@@ -57,12 +57,17 @@
                 <path d="M0 9h12M32 9h12" />
               </svg>
             </div>
-            <button class="scroll-hint" data-scrollto="o-vale">
-              Descer aos Vales
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M5 9l7 7 7-7" />
-              </svg>
-            </button>
+            <div class="hero-actions">
+              <button class="scroll-hint" type="button" data-ultimo-ep>
+                Ler o episódio mais recente
+              </button>
+              <button class="scroll-hint ghost" data-scrollto="o-vale">
+                Descer aos Vales
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 9l7 7 7-7" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
         <div class="story">
@@ -281,6 +286,11 @@
               de cada sessão, o diário ganha um capítulo novo aqui.
             </p>
             <span class="when">Sextas · 20h30 · Dados Críticos</span>
+            <div class="hero-actions">
+              <button class="scroll-hint ghost" type="button" data-ultimo-ep>
+                Ler o episódio mais recente
+              </button>
+            </div>
           </div>
         </section>
       </section>
@@ -372,9 +382,9 @@
                       <button class="ep-tag" data-hero="0">Uller</button>
                       <button class="ep-tag" data-hero="1">Althea</button>
                       <button class="ep-tag" data-hero="2">Kelvis</button>
-                      <button class="ep-tag" data-goto="npcs">Rosa</button>
-                      <button class="ep-tag" data-goto="npcs">Jade</button>
-                      <button class="ep-tag" data-goto="npcs">Lance Tubroot</button>
+                      <button class="ep-tag" data-npc-open="rosa">Rosa</button>
+                      <button class="ep-tag" data-npc-open="jade">Jade</button>
+                      <button class="ep-tag" data-npc-open="lance">Lance Tubroot</button>
                       <button class="ep-tag place" data-goto="mundo">Estrada de cevada</button>
                       <button class="ep-tag place" data-goto="mundo">Árvores da seiva</button>
                     </div>
@@ -423,11 +433,11 @@
                       <button class="ep-tag" data-hero="0">Uller</button>
                       <button class="ep-tag" data-hero="1">Althea</button>
                       <button class="ep-tag" data-hero="2">Kelvis</button>
-                      <button class="ep-tag" data-goto="npcs">Willow</button>
-                      <button class="ep-tag" data-goto="npcs">Rosamund</button>
-                      <button class="ep-tag" data-goto="npcs">Beaks</button>
-                      <button class="ep-tag" data-goto="npcs">Aleonora</button>
-                      <button class="ep-tag" data-goto="npcs">Liafail Mackross</button>
+                      <button class="ep-tag" data-npc-open="willow">Willow</button>
+                      <button class="ep-tag" data-npc-open="rosa">Rosamund</button>
+                      <button class="ep-tag" data-npc-open="beaks">Beaks</button>
+                      <button class="ep-tag" data-npc-open="aleonora">Aleonora</button>
+                      <button class="ep-tag" data-npc-open="liafail">Liafail Mackross</button>
                       <button class="ep-tag place" data-goto="mundo">Campo de cevada</button>
                       <button class="ep-tag place" data-goto="mundo">Vila de Corvale</button>
                       <button class="ep-tag place" data-goto="mundo">Lareira da cidade</button>

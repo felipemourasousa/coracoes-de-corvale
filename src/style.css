@@ -504,8 +504,14 @@ main {
   margin: var(--space-5) auto 0;
   color: var(--fire-2);
 }
-.scroll-hint {
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
   margin-top: var(--space-5);
+}
+.scroll-hint {
   display: inline-flex;
   align-items: center;
   gap: var(--btn-gap);
@@ -521,6 +527,11 @@ main {
   border-radius: var(--btn-radius);
   background: var(--btn-fire-bg);
   box-shadow: 0 12px 26px -12px rgba(198, 90, 30, 0.85);
+}
+.scroll-hint.ghost {
+  border-color: rgba(237, 160, 78, 0.65);
+  background: rgba(15, 41, 32, 0.45);
+  box-shadow: none;
 }
 .scroll-hint svg {
   width: 18px;
@@ -3329,6 +3340,8 @@ nav button:active {
   border: 1px solid rgba(168, 127, 45, 0.55);
   border-radius: 10px;
   background: #fbf5e4;
+  /* a rolagem até o quadro não pode parar atrás do cabeçalho fixo */
+  scroll-margin-top: calc(var(--header-h) + var(--space-4));
 }
 .map-info-num {
   color: var(--fire-ink);
@@ -3357,7 +3370,21 @@ nav button:active {
   list-style: none;
   padding: 0;
 }
-.map-npcs li {
+.map-npcs button {
+  display: flex;
+  align-items: center;
+  min-height: var(--btn-touch-h);
+  cursor: pointer;
+}
+.map-npcs button:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+}
+.map-npcs button:hover span {
+  filter: brightness(1.25);
+}
+/* o recorte fica no span: no botão, cortaria o anel de foco */
+.map-npcs span {
   padding: var(--space-2) var(--space-5);
   background: var(--forest-3);
   color: var(--parchment);
@@ -3564,6 +3591,11 @@ nav button:active {
   }
   .map-figure {
     grid-area: auto;
+  }
+  /* ao rolar até um pino, sobra folga embaixo para o resto do grupo aparecer */
+  .map-point,
+  .map-token {
+    scroll-margin-bottom: 128px;
   }
 }
 @media (min-width: 821px) and (max-width: 1150px) {
