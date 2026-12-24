@@ -430,9 +430,9 @@ function diarySpreads(): Abertura[] {
       '<div class="' +
       cls +
       '">' +
-      '<p class="pg-head">' +
-      page.head +
-      '</p>' +
+      '<p class="pg-head"><span><b>Diário da campanha</b><i>Corações de Corvale</i></span><span>' +
+      page.head!.replace(' · ', '<br />') +
+      '</span></p>' +
       page.body +
       (page.end ? '<div class="chap-end" aria-hidden="true">' + ORNAMENTO + '</div>' : '') +
       foot(page, side) +
@@ -942,7 +942,7 @@ const diaryBook = new FlipBook(
   diarySpreads(),
   'Diário da campanha',
   'Corações de Corvale',
-  { width: 620, height: 955, minWidth: 330 },
+  { width: 930, height: 1432, minWidth: 330 },
 );
 /* chamado pela navegação quando uma área fica visível (ver goto) */
 function refreshBooks(view: string): void {
@@ -1028,6 +1028,10 @@ document.querySelectorAll<HTMLElement>('[data-scrollto]').forEach(function (b) {
 function createPanel(name: string) {
   const overlay = elemento(name + '-overlay');
   const closeBtn = elemento(name + '-close');
+  /* no diário não há quadro: o vazio ao redor do livro também é "fora" */
+  const isOutside = (target: EventTarget | null): boolean =>
+    target === overlay ||
+    (target instanceof Element && target.matches('#diary-overlay :is(.diary-modal, .diary-stage)'));
   let trigger: HTMLElement | null = null;
   let isOpen = false;
   let closeTimer: ReturnType<typeof setTimeout> | undefined;
@@ -1069,17 +1073,17 @@ function createPanel(name: string) {
   let pressed = false,
     released = false;
   overlay.addEventListener('pointerdown', function (ev) {
-    pressed = ev.target === overlay;
+    pressed = isOutside(ev.target);
     released = false;
   });
   overlay.addEventListener('pointerup', function (ev) {
-    released = ev.target === overlay;
+    released = isOutside(ev.target);
   });
   overlay.addEventListener('pointercancel', function () {
     pressed = released = false;
   });
   overlay.addEventListener('click', function (ev) {
-    if (pressed && released && ev.target === overlay) close(false);
+    if (pressed && released && isOutside(ev.target)) close(false);
     pressed = released = false;
   });
   document.addEventListener('keydown', function (ev) {
@@ -1129,7 +1133,7 @@ document.querySelectorAll<HTMLElement>('[data-ultimo-ep]').forEach(function (b) 
   b.textContent = 'Ler o Episódio ' + String(ultimoEp).padStart(2, '0');
   b.addEventListener('click', () => openDiary(PAGINA_DO_EPISODIO[ultimoEp], b));
 });
-/* ao abrir, o foco fica em "Fechar", fora do livro: as setas valem na janela toda.
+/* ao abrir, o foco fica no botão de fechar, fora do livro: as setas valem na janela toda.
    defaultPrevented = o próprio livro já virou a folha */
 document.addEventListener('keydown', function (ev) {
   if (ev.defaultPrevented || elemento('diary-overlay').hidden) return;

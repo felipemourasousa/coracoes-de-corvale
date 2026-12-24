@@ -1054,38 +1054,29 @@
     <!-- diário do episódio em tela maior (overlay) -->
     <div class="diary-overlay" id="diary-overlay" hidden>
       <div class="diary-backdrop" aria-hidden="true"></div>
-      <div class="diary-modal" role="dialog" aria-modal="true" aria-labelledby="diary-modal-title">
-        <div class="diary-modal-head">
-          <div class="diary-head-title">
-            <h3 class="diary-title" id="diary-modal-title">Diário da campanha</h3>
-            <p class="diary-sub">Corações de Corvale</p>
-          </div>
-          <div class="book-controls" id="diary-controls"></div>
-          <button class="book-btn diary-close" id="diary-close" type="button">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.2"
-              aria-hidden="true"
-            >
-              <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
-            <span>Fechar</span>
-          </button>
-        </div>
+      <div class="diary-modal" role="dialog" aria-modal="true" aria-label="Diário da campanha">
+        <button class="diary-x" id="diary-close" type="button" aria-label="Fechar o diário">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
         <div class="book-stage diary-stage">
           <div
             class="book"
             id="diary-book"
             tabindex="0"
             role="region"
-            aria-label="Livro do diário da campanha. Arraste o canto da página, use os botões ou as setas do teclado para virar as folhas."
+            aria-label="Livro do diário da campanha. Clique ou arraste a página, ou use as setas do teclado para virar as folhas."
           ></div>
         </div>
-        <p class="book-hint">
-          Arraste o canto da página para virar, ou use os botões e as setas do teclado.
-        </p>
+        <!-- fora da vista até receber foco: quem usa teclado ou leitor de tela vira por aqui -->
+        <div class="book-controls" id="diary-controls"></div>
       </div>
     </div>
 

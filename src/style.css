@@ -1005,10 +1005,10 @@ main {
 .hero-stage {
   width: min(1000px, 96vw);
 }
-/* controles no cabeçalho: sobra altura para o livro crescer.
-   180px = respiros do overlay/modal + cabeçalho + dica */
+/* o livro ocupa a janela: 24px de respiro na altura e 56px de cada lado para o ×.
+   O piso de 660px mantém as duas folhas em janela muito baixa (aí o painel rola) */
 .diary-stage {
-  width: min(1240px, 100%, max(680px, calc((100svh - 180px) * 1.298)));
+  width: min(100% - 112px, max(660px, calc((100svh - 24px) * 1.298)));
 }
 .book {
   position: relative;
@@ -2043,11 +2043,6 @@ html.npc-lock body {
   opacity: 1;
   transform: none;
 }
-/* cabeçalho único: título, grupo de folha e Fechar na mesma barra.
-   Proximidade: Folha anterior + posição + Virar a folha formam um grupo
-   com gap interno de 8px e posição sem padding lateral sobrando; o Fechar
-   é outro grupo, separado por 24px. Larguras fixas justas nos controles
-   para o rótulo/posição mudarem sem empurrar o título nem quebrar a barra */
 .diary-modal-head {
   align-self: stretch;
   display: flex;
@@ -2076,29 +2071,63 @@ html.npc-lock body {
 .diary-close {
   flex: none;
 }
+/* o livro cabe na janela: sem rolagem, nem a que a folha virando criaria */
+#diary-overlay {
+  padding: var(--space-3);
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+@media (max-height: 532px) {
+  #diary-overlay {
+    overflow-y: auto;
+  }
+}
+#diary-overlay .diary-modal {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
 .diary-modal .diary-stage {
   padding: 0;
 }
-.diary-modal .book-controls {
-  margin-top: 0;
-  flex: none;
-  flex-wrap: nowrap;
-  gap: var(--space-2);
+.diary-x {
+  position: fixed;
+  top: var(--space-1);
+  right: var(--space-1);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--btn-touch-h);
+  height: var(--btn-touch-h);
+  border-radius: 50%;
+  color: #f6ecd2;
+  cursor: pointer;
 }
-#diary-controls .book-btn {
-  width: 162px;
+.diary-x svg {
+  width: 22px;
+  height: 22px;
+}
+.diary-x:focus-visible {
+  outline: 2px solid var(--btn-focus-dark);
+  outline-offset: -2px;
+}
+#diary-controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--space-3);
   justify-content: center;
-  white-space: nowrap;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
 }
-#diary-controls .book-pos {
-  width: 124px;
-  min-width: 0;
-  white-space: nowrap;
+#diary-controls:focus-within {
+  opacity: 1;
 }
-.diary-modal .book-hint {
-  color: #b7a67f;
-  margin-top: var(--space-2);
-  font-size: var(--text-caption);
+#diary-controls > * {
+  background-color: var(--forest);
 }
 .pg-scene.scene-right .scene-title {
   padding: 9cqw 9cqw 8cqw 10cqw;
@@ -2106,35 +2135,59 @@ html.npc-lock body {
 /* livro maior no overlay: os tetos de fonte sobem na mesma proporção,
    para o texto continuar escalando com a folha (paginação intacta) */
 .diary-modal .pg .pg-head {
-  font-size: clamp(10px, 2.55cqw, 17px);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2cqw;
+  margin: -3cqw 0 3cqw;
+  font-size: clamp(10px, 2.3cqw, 21px);
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.pg-head b,
+.pg-head i {
+  display: block;
+}
+.pg-head b {
+  font-family: 'Texturina', serif;
+  font-size: 1.2em;
+  color: var(--forest);
+}
+.pg-head i {
+  font-weight: 400;
+}
+.pg-head span:last-child {
+  text-align: right;
+  text-transform: uppercase;
 }
 .diary-modal .pg-diary p {
-  font-size: clamp(13px, 4cqw, 25px);
+  font-size: clamp(12px, 4cqw, 37px);
 }
 .diary-modal .pg h3 {
-  font-size: clamp(27px, 6.8cqw, 40px);
+  font-size: clamp(27px, 6.8cqw, 60px);
 }
 .diary-modal .pg .hand-note {
-  font-size: clamp(19px, 4.7cqw, 27px);
+  font-size: clamp(19px, 4.7cqw, 40px);
 }
 .diary-modal .pg-foot .foot-title {
-  font-size: clamp(8.5px, 2.2cqw, 15px);
+  font-size: clamp(8.5px, 2.2cqw, 22px);
 }
 .diary-modal .pg-foot .foot-num {
-  font-size: clamp(13px, 3.4cqw, 22px);
+  font-size: clamp(13px, 3.4cqw, 33px);
 }
 .diary-modal .pg-scene .cap-kicker {
-  font-size: clamp(11px, 2.6cqw, 17px);
+  font-size: clamp(11px, 2.6cqw, 26px);
 }
 .diary-modal .pg-scene .scene-title h3 {
-  font-size: clamp(26px, 6.6cqw, 45px);
+  font-size: clamp(26px, 6.6cqw, 68px);
   color: #f7efda;
 }
 .diary-modal .cover h3 {
-  font-size: clamp(28px, 8.5cqw, 54px);
+  font-size: clamp(28px, 8.5cqw, 80px);
 }
 .diary-modal .cover .cover-sub {
-  font-size: clamp(14px, 3.6cqw, 23px);
+  font-size: clamp(14px, 3.6cqw, 34px);
 }
 
 /* mundo */
@@ -3131,8 +3184,9 @@ nav button:active {
   }
 }
 @media (max-width: 760px) {
-  /* diário quase tela cheia em retrato: folha única o maior que couber */
-  .diary-overlay {
+  /* diário quase tela cheia em retrato: folha única o maior que couber;
+     os 104px deixam o × fora do livro */
+  #diary-overlay {
     padding: var(--space-2);
   }
   .diary-modal {
@@ -3152,29 +3206,8 @@ nav button:active {
   .diary-modal .diary-sub {
     font-size: var(--text-caption);
   }
-  /* controles na própria linha, compactos, com a posição centrada abaixo */
-  .diary-modal .book-controls {
-    order: 3;
-    flex: 1 1 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-top: 0;
-  }
-  #diary-controls .book-btn {
-    width: 150px;
-    padding: 10px 12px;
-  }
-  #diary-controls .book-pos {
-    order: 3;
-    flex: 1 1 100%;
-    width: auto;
-    font-size: var(--text-caption);
-  }
   .diary-stage {
-    width: min(100%, max(330px, calc((100svh - 200px) * 0.649)));
-  }
-  .diary-modal .book-hint {
-    margin-top: var(--space-2);
+    width: min(100%, max(330px, calc((100svh - 104px) * 0.649)));
   }
   /* reserva de altura antes da inicialização; depois quem manda é a biblioteca */
   .book {
@@ -3197,12 +3230,6 @@ nav button:active {
   }
   .book-btn {
     padding: 10px 16px;
-  }
-}
-/* tela baixa: a dica sai para o livro caber sem rolar o overlay */
-@media (max-height: 720px) {
-  .diary-modal .book-hint {
-    display: none;
   }
 }
 @media print {
