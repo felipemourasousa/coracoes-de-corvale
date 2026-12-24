@@ -3214,9 +3214,11 @@ nav button:active {
   color: var(--ink-soft);
   line-height: var(--leading-body);
 }
+/* um por linha, todos do tamanho do maior */
 .map-actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-auto-rows: 1fr;
+  width: fit-content;
   gap: var(--space-2);
   margin-top: var(--space-4);
 }
